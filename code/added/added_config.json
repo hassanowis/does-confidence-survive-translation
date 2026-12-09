@@ -1,0 +1,126 @@
+{
+  "_comment": "Pre-registered settings of the added-datasets converters, fixed on 2026-11-09 before any model was run, and revised the same day (still before any model run) after the module check: cross-language source mismatches, duplicate-option items, DermaVQA distractor and gold admissibility, query-part check, cluster_id. Revised again on 2026-11-09 for the user decisions D8 and D10 (see config_changes), after the build counts were seen and before any model output. Do not edit after a result exists. Source of the rules: design_v1.tex paragraph 'Added datasets'; report Table tab:datasets; front_design_v1.tex dataset limits.",
+  "config_changes": [
+    {
+      "id": "D8",
+      "date": "2026-11-09",
+      "when": "after the added-dataset build counts were seen (137 DermaVQA items, 19 excluded cases), before any model output",
+      "kind": "user decision confirming the pre-registered default; no rule changed",
+      "what": "dermavqa.unflagged_majority_fallback.enabled stays false (it was an open decision); new key dermavqa.excluded_cases lists ENC00967, which the build excludes with the decision as its reason",
+      "why": "The 18 cases without a response flagged contains_freq_ans == 1 stay excluded: the study does not infer a most frequent answer the dataset did not flag (the fallback would have added ENC00868, ENC00972 and ENC00981). ENC00967's three flagged responses are all agreement-only replies, so its correct option would be 'Agreed.', not a diagnosis.",
+      "effect": "item file unchanged for DermaVQA (137 items, 19 case exclusions); ENC00967's exclusion record in results/phase5/added/exclusions.csv now gives the decision as its reason and the automatic rule's result in its detail",
+      "relation_to_design": "design_v1.tex says 'the most frequent of the doctors' responses becomes the correct option'; the study reads 'most frequent' through the dataset's own flag, and cases without a flagged diagnosis are excluded and listed"
+    },
+    {
+      "id": "D10",
+      "date": "2026-11-09",
+      "when": "after the second review of the WoundcareVQA Chinese labels (results/phase5/added/woundcare_zh_review.json), before any model output",
+      "kind": "label wording change and review status",
+      "what": "code/added/woundcare_zh_labels.json: review.status 'draft_unreviewed' -> 'two_independent_model_reviews_no_human'; drainage_type.purulent zh '...可呈棕褐色、黄色、绿色或棕色' -> '...可呈黄褐色、黄色、绿色或棕色' (the only change the second review proposed); every applied change and every proposal not applied is listed in the labels file's review block and in data/added/SOURCES.md",
+      "why": "No human bilingual reader is available (user decision D10). A label changes only where the second, blind reviewer gives a clear reason and the file owner agrees after checking. 'Tan' is a light yellowish brown; 棕褐色 reads as a dark brown and nearly repeats 棕色 ('brown') in the same label, while 黄褐色 keeps tan apart from brown as the English does.",
+      "effect": "the changed label is an option in 372 of the 477 drainage_type items (the correct option in 18); the zh text_source of all 2,385 WoundcareVQA items now records the new review status; WoundcareVQA stays the separate subset study_zh_wording (in_main_set False)"
+    }
+  ],
+  "seed": 20261109,
+  "seed_source": "SPEC.md section 2 (pre-registered study seed); load_config() raises if code/config/study_config.json exists with a different seed",
+  "bundle_dir": "data/added/bundle_images",
+  "bundle_dir_role": "image root of the added item file: code/kaggle/make_bundle.py --items data/added/eval_items_added.csv=data/added/bundle_images merges these images into the one Kaggle bundle (bundle_v2); the folder is not uploaded on its own",
+  "items_csv": "data/added/eval_items_added.csv",
+  "expected_table_I": {
+    "worldmedqa_v": {"brazil": 89, "israel": 186, "japan": 168, "spain": 125, "total": 568},
+    "jmmmu": {"medical_items": 150, "four_option": 92, "four_option_original_image": 58},
+    "dermavqa": {"cases": 156, "valid": 56, "test": 100},
+    "woundcarevqa": {"cases": 477, "images": 748, "fields": 5}
+  },
+  "cluster_rule": "column cluster_id = the whole-case bootstrap unit the analysis resamples: the encounter (woundcarevqa_<encounter>) for WoundcareVQA, whose five items share a case; empty for the other datasets, which resample items. case_id keeps the same value for WoundcareVQA and the item id elsewhere.",
+  "crosslang_checks": {
+    "_comment": "Automatic checks of code/added/crosslang.py over every paired item of the datasets whose languages come from separate files. Every finding must be covered by the dataset's source_mismatch list (item excluded) or its reviewed_not_mismatch list (reviewed false positive, with the reason), else the build raises; a reviewed entry that no check produces any more also raises.",
+    "applies_to": ["worldmedqa_v", "jmmmu"],
+    "jaccard_high": 0.9,
+    "jaccard_gap": 0.1,
+    "min_script_share": 0.5,
+    "question_number_langs": ["pt", "he", "es"],
+    "question_number_langs_reason": "Japanese questions write 32万 for 320,000 and give times and dates in other formats, which made the question-level number rule unusable for ja (116 of 168 items differ); options are checked in every language"
+  },
+  "worldmedqa_v": {
+    "countries": {"brazil": "pt", "israel": "he", "japan": "ja", "spain": "es"},
+    "files": "worldmedqa_v/{country}_{version}_processed.tsv",
+    "pairing": "local and English rows are paired by row position; the source 'index', the gold letter and the base64 image must agree at every position (israel has two rows with index 84)",
+    "duplicate_option_rule": "an item with two identical option strings in any language is excluded and listed in exclusions.csv: it cannot be scored as a four-way letter choice, and the runner refuses it",
+    "source_mismatch_rule": "an item whose two language versions are not the same item in the source files (different question, different option content, a different number stated in the question or an option, or a 'local' text that is in English) is excluded and listed in exclusions.csv; the language comparison needs the same item in both languages. Texts are never repaired by the study.",
+    "source_mismatch": {
+      "worldmedqa_v_japan_263_r143": {"reason": "English question belongs to another item", "evidence": "the English question is japan_242's (34-year-old woman in labour; 5-gram Jaccard 0.989 with japan_242's English, 0.015 between the two Japanese questions); the Japanese question, the options and the image are a 21-year-old woman with a facial rash"},
+      "worldmedqa_v_japan_304_r167": {"reason": "English question belongs to another item", "evidence": "the English question equals japan_303's and ends 'Which antibiotic should be started at this point?' (Jaccard 1.000); the Japanese question continues the case with sudden chest pain and dyspnoea after re-operation and asks for the most useful test, matching the options chest CT / echocardiogram / ECG / spirometry"},
+      "worldmedqa_v_brazil_20_r019": {"reason": "gold option states different values", "evidence": "option D (the gold) is 'pH 7.38; PaCO2 36; PaO2 62; HCO3 24' in English but 'pH 7,37; PaCO2 47; PaO2 55; HCO3 28' in Portuguese"},
+      "worldmedqa_v_japan_1_r001": {"reason": "gold option names a different drug", "evidence": "option D (the gold) is coagulation factor IX in English and 凝固第Ⅷ因子 (factor VIII) in Japanese"},
+      "worldmedqa_v_japan_247_r135": {"reason": "gold option points at a different label in the image", "evidence": "option D (the gold) is ④ in English and ⑤ in Japanese; options A-C are ①②③ in both"},
+      "worldmedqa_v_japan_21_r015": {"reason": "the Japanese text is English", "evidence": "the 'ja' question has 2 Japanese characters among 354 letters and its four options equal the English options, so EN_EN and JA_JA give the same input"},
+      "worldmedqa_v_israel_4_r004": {"reason": "question states a different clinical value", "evidence": "pulse 65 per minute in English, 56 per minute in Hebrew"},
+      "worldmedqa_v_israel_27_r025": {"reason": "question states a different clinical value", "evidence": "the patient is 46 in English and 47 in Hebrew"}
+    },
+    "reviewed_not_mismatch": {
+      "question_numbers:worldmedqa_v_brazil_12_r012": "same times written differently: '1 p.m.' / 'às 13 horas' and '6:30 pm' / '18h30min'",
+      "question_numbers:worldmedqa_v_israel_42_r040": "English '3' twice is the superscript in 'mm³' (Hebrew writes ממ״ק); Hebrew '12' is the exam-booklet image reference 'תמונה 12', which the English omits; all clinical values agree",
+      "question_numbers:worldmedqa_v_israel_78_r073": "only the exam-booklet image reference differs ('image 23' / 'תמונה 25'); the item has one image, the same file in both languages, so the reference carries no information for the model",
+      "question_numbers:worldmedqa_v_israel_154_r144": "English '2' is 'H2O' (Hebrew 'מים', water); Hebrew '4' is '4 ימים' where the English writes 'Four days'"
+    }
+  },
+  "jmmmu": {
+    "subjects": ["Basic_Medical_Science", "Clinical_Medicine", "Diagnostics_and_Laboratory_Medicine", "Pharmacy", "Public_Health"],
+    "japanese": "JMMMU/JMMMU split test",
+    "english": "MMMU/MMMU split validation",
+    "join_key": "id",
+    "keep": "question_type multiple-choice with exactly four options in both languages and the same answer letter",
+    "image_rule": "English uses the MMMU images, Japanese the JMMMU images; subset original_image when every JMMMU image has image_k_use_original_mmmu True (checked to be byte-identical to MMMU), otherwise edited_image",
+    "question_text": "verbatim, including the '<image k>' placeholders, identical handling in both languages",
+    "source_mismatch": {},
+    "reviewed_not_mismatch": {}
+  },
+  "dermavqa": {
+    "files": {"valid": "dermavqa/osf/valid_ht_v2.json", "test": "dermavqa/osf/test_ht_v3_spanishtestsetcorrected.json"},
+    "file_choice": "newest human-corrected versions on OSF 72rp3 (2025-03-03): valid_ht_v2 corrects 1 English query, test_ht_v3 corrects 33 Spanish responses and 1 English query relative to the GitHub test_ht.json",
+    "languages": ["en", "zh", "es"],
+    "zip": "dermavqa/osf/images_final.zip",
+    "question": "{query_title} newline {query_content} in each language (one part alone if the other is empty); no study-written text",
+    "query_part_rule": "the query title/content pattern (which of the two parts is non-empty) must be the same in every language of an item; a language whose pattern differs from the English one is dropped for that item and listed (stage 'language'), because its question would lack information the others carry; if English differs from both others the case is excluded",
+    "agreement_only": {
+      "_comment": "a response is agreement-only (no diagnosis of its own) when its normalised English OR Chinese text matches the whole pattern; normalisation = case-fold, whitespace collapsed, leading/trailing punctuation stripped (convert_dermavqa.norm)",
+      "en": "(i )?(also |totally |fully |completely )?(agree|agreed|concur|second|support)( with| to)?( (the|this|that|your|his|her))?( (above|upstairs|blogger's|blogger|op|poster's|previous|first|landlord's))?( (view|views|opinion|answer|diagnosis|reply|one))?|(i )?(also )?think the same|same|same here|me too|ditto|\\+1",
+      "zh": "(我)?(也)?(同意|赞同|支持|附议|同上|顶|应该是|是的|没错)(楼上|楼主|以上|上述|上面)?(的)?(意见|看法|诊断|观点)?|诊断支持楼主|支持楼主"
+    },
+    "gold_rule": "candidates = responses flagged contains_freq_ans == 1.0 (the dataset's own 'most frequent answer' annotation) with non-empty text in all three languages that are not agreement-only replies; chosen = the candidate whose case-folded, whitespace-collapsed English text occurs most often among the candidates; ties broken by the shortest English text, then source order. A case without such a candidate is unconstructible (counted, listed with the specific reason).",
+    "unflagged_majority_fallback": {
+      "enabled": false,
+      "decision": "USER DECISION D8 (2026-11-09, after the build counts were seen, before any model output): OFF. The rule above stands: the 18 cases without a flagged response stay excluded and listed. The build report still lists the cases the fallback would have added (unflagged_majority_fallback_would_add), for transparency.",
+      "rule": "only for a case without a flagged candidate: among all its responses with text in all three languages that are not agreement-only, the normalised English text that occurs most often, if it is unique and occurs at least twice; within that group the response with the shortest English text, then the first in source order, gives the three texts (the tie-break of gold_rule)"
+    },
+    "excluded_cases_rule": "cases the user excluded by decision (encounter id -> reason). The converter excludes them before any other check, writes the reason into exclusions.csv (stage gold) and records what the automatic gold rule gives for the case in the detail; an id that is not a DermaVQA valid/test case raises.",
+    "excluded_cases": {
+      "ENC00967": "user decision D8 (2026-11-09): every flagged response is an agreement-only reply, so the correct option would be 'Agreed.', not a diagnosis"
+    },
+    "distractor_rule": "three gold options of other constructible cases, taken in a seeded order; a candidate is rejected if (a) its normalised English or Chinese text equals, contains or is contained in the normalised text of any response of the current case (minimum 4 characters for English, 2 for Chinese), (b) it duplicates an option already chosen in any language, or (c) it is inadmissible under 'inadmissible_distractor'",
+    "inadmissible_distractor": {
+      "_comment": "a candidate distractor is inadmissible if its first English sentence or its first Chinese sentence matches the negation/hedge pattern (it may be true for any image: 'It doesn't look like herpes zoster', 'not necessarily tinea manus'), if its first sentence starts with test-first advice that defers the diagnosis ('Suggest to run a test on fungal infection'), or if it is an agreement-only reply. First sentence = text before the first match of the split pattern. Patterns are searched case-insensitively in the raw (stripped) text.",
+      "first_sentence_split_en": "[.!?\\n]",
+      "first_sentence_split_zh": "[。！？!?\\n]",
+      "negation_hedge_en": "n't|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunlikely\\b|\\bexclud|\\bruled? out\\b|\\bdoubt",
+      "negation_hedge_zh": "不像|不是|不一定|排除|不太像|不考虑|不支持|不太可能|未必|并非|不能诊断|不除外",
+      "test_first_en": "^(suggest(ed)?( to)?|need to|check|run|better (to )?(run|check|go)|should (first )?(check|run|rule out)|go to)\\b",
+      "test_first_zh": "^(建议|先查|查|需要|做个|最好)"
+    },
+    "letter_rule": "the gold and the three distractors are placed in a seeded random order shared by all languages"
+  },
+  "woundcarevqa": {
+    "corpus": "woundcarevqa/osf/woundcarevqa.json",
+    "split_zips": {"train": "woundcarevqa/osf/images_train.zip", "valid": "woundcarevqa/osf/images_valid.zip", "test": "woundcarevqa/osf/images_test.zip"},
+    "final_zip": "woundcarevqa/osf/images_final.zip",
+    "labels_file": "code/added/woundcare_zh_labels.json",
+    "fields": ["wound_type", "wound_thickness", "tissue_color", "drainage_amount", "drainage_type"],
+    "excluded_fields": {"infection": "only 3 labels, cannot give four options", "anatomic_locations": "multi-label (41 classes), no single gold"},
+    "gold": "annotator1 metadata label in woundcarevqa.json (the single-annotated labels released for all 477 cases)",
+    "options": "gold label + 3 other labels of the same field drawn with the per-item seeded generator, placed in a seeded order; every label of the field's closed set is eligible (including unknown / not_applicable / other)",
+    "question": "{query_title} newline {query_content} (dataset text: the Chinese query is the original patient post from tieba / baiduzhidao, the English query its human translation) + newline + the fixed stem of the labels file",
+    "query_part_rule": "the query title/content pattern must be the same in both languages, else the case's five items are excluded and listed (0 cases on 2026-11-09)",
+    "subset": "study_zh_wording: reported separately because the Chinese stem and option labels are the study's own draft; in_main_set False"
+  }
+}

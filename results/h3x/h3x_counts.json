@@ -1,0 +1,338 @@
+{
+ "label": "EXPLORATORY (post-unblinding) feasibility count; the pre-registered H3 result is unchanged",
+ "frozen_inputs_read_only": [
+  "code\\config\\study_config.json",
+  "data\\slake\\derived\\eval_items.csv",
+  "results\\phase5\\prep\\items\\unanswerable_candidates.csv",
+  "data\\slake\\mask.txt"
+ ],
+ "reproduction": {
+  "answerable_items": 1990,
+  "outcomes": {
+   "no_organ_named": 1245,
+   "presence_question": 401,
+   "masked": 38,
+   "failure": 305,
+   "reference_organ": 1
+  },
+  "failures_by_reason": {
+   "legend_value_absent_from_mask": 66,
+   "mask_not_label_image": 140,
+   "below_min_masked_frac": 29,
+   "organs_differ_between_languages": 22,
+   "organ_not_in_map": 48
+  },
+  "mismatches_vs_frozen_candidates": 0,
+  "mismatch_examples": [],
+  "masked_pixel_mismatches_vs_frozen_png": [],
+  "frozen_masked_main_set": 20,
+  "frozen_main_set_images": 15
+ },
+ "diagnosis": {
+  "failures": 305,
+  "by_reason_modality": {
+   "legend_value_absent_from_mask | CT": 65,
+   "mask_not_label_image | X-Ray": 140,
+   "below_min_masked_frac | CT": 25,
+   "legend_value_absent_from_mask | MRI": 1,
+   "below_min_masked_frac | MRI": 4,
+   "organs_differ_between_languages | X-Ray": 22,
+   "organ_not_in_map | MRI": 48
+  },
+  "recoverable_with_same_rules": 0,
+  "xray_images_checked": 102,
+  "xray_min_share_grey_px_equal_to_source": 0.9999971316103236,
+  "xray_legend_grey_px_not_from_source_max": 0,
+  "D2_main_if_built_by_reason": {
+   "below_min_masked_frac": 8,
+   "legend_value_absent_from_mask": 4,
+   "mask_not_label_image": 52,
+   "organ_not_in_map": 23,
+   "organs_differ_between_languages": 0
+  }
+ },
+ "all_slake_masks": {
+  "CT | label image": 71,
+  "MRI | label image": 99,
+  "X-Ray | mask_not_label_image": 132,
+  "not in eval_items | label image": 293,
+  "not in eval_items | mask_not_label_image": 47
+ },
+ "synonym_scan": {
+  "ct_mri_items_without_organ": 767,
+  "items_with_a_synonym_hit": 1,
+  "hits_not_presence_questions": 1,
+  "hits": [
+   {
+    "item_id": "slake_xmlab403_10_M",
+    "organ": "Heart",
+    "en_hits": [],
+    "zh_hits": [
+     "心"
+    ],
+    "question_en": "What is the function of the tissue on the center of this picture?",
+    "question_zh": "图片中心组织的功能是什么?",
+    "presence": false
+   }
+  ]
+ },
+ "R1_lower_min_masked_frac": {
+  "rule_change": "min_masked_frac 0.005 -> t (the pre-registered value is 0.005)",
+  "items_below_floor": 29,
+  "by_threshold": {
+   "0.004": {
+    "built": 2,
+    "D2_main": 1,
+    "D2_main_images": 1
+   },
+   "0.003": {
+    "built": 6,
+    "D2_main": 2,
+    "D2_main_images": 2
+   },
+   "0.002": {
+    "built": 18,
+    "D2_main": 4,
+    "D2_main_images": 4
+   },
+   "0.001": {
+    "built": 25,
+    "D2_main": 7,
+    "D2_main_images": 6
+   },
+   "0.0": {
+    "built": 29,
+    "D2_main": 8,
+    "D2_main_images": 7
+   }
+  }
+ },
+ "R2_mask_present_organs_only": {
+  "rule_change": "every legend value of the named organs present -> mask the named organs that are present",
+  "built": 4,
+  "D2_main": 0,
+  "items": [
+   [
+    "slake_xmlab209_10_M",
+    [
+     "Liver"
+    ],
+    0.076,
+    true
+   ],
+   [
+    "slake_xmlab221_11_M",
+    [
+     "Liver"
+    ],
+    0.0112,
+    true
+   ],
+   [
+    "slake_xmlab241_10_M",
+    [
+     "Liver"
+    ],
+    0.0045,
+    true
+   ],
+   [
+    "slake_xmlab207_9_M",
+    [
+     "Liver"
+    ],
+    0.0088,
+    true
+   ],
+   [
+    "slake_xmlab224_10_M",
+    [
+     "Liver"
+    ],
+    0.149,
+    true
+   ]
+  ]
+ },
+ "R3_brain_mask_from_intensity": {
+  "rule_change": "a brain mask derived from the image (foreground of a skull-stripped MRI), not from mask.png; the result is an all-black image (no organ left to see), a different kind of unanswerable item than a hidden organ in a visible scan",
+  "built": 48,
+  "D2_main": 23,
+  "D2_main_images": 23,
+  "image_shapes": {
+   "[240, 240]": 48
+  },
+  "masked_frac_range": [
+   0.18470486111111112,
+   0.34487847222222223
+  ],
+  "max_nonblack_px_left": 36
+ },
+ "R4_xray_detection_box": {
+  "rule_change": "a rectangle (the drawn detection box of a finding) instead of an organ segmentation",
+  "xray_failures": 162,
+  "xray_failures_D2_main_if_built": 52,
+  "xray_failures_by_organ": {
+   "[\"Lung\"]": 117,
+   "[\"Heart\", \"Lung\"]": 12,
+   "[\"Heart\"]": 12,
+   "[\"Left Lung\"]": 9,
+   "[\"Right Lung\"]": 12
+  },
+  "heart_items_with_cardiomegaly_box": 9,
+  "D2_main": 3,
+  "D2_main_images": 3,
+  "note": "lung questions have no lung box (only finding boxes such as Nodule or Effusion, which cover the lesion: masking it makes the lung look healthy, so the answer changes instead of disappearing)"
+ },
+ "frozen_38_dark_share_under_mask": {
+  "max": 0.189,
+  "items_with_dark_share_over_0.5": []
+ },
+ "scenarios": {
+  "S0_same_rules": {
+   "new_masked": 0,
+   "new_D2_main": 0,
+   "total_main_n_U": 20,
+   "total_main_J_U": 15
+  },
+  "S1_R1_t0.002": {
+   "new_masked": 18,
+   "new_D2_main": 4,
+   "new_D2_main_images": 4,
+   "new_images_not_in_frozen_main": 4,
+   "total_main_n_U": 24,
+   "total_main_J_U": 19,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 1,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Larynx\"]": 1
+   }
+  },
+  "S1_R1_t0.001": {
+   "new_masked": 25,
+   "new_D2_main": 7,
+   "new_D2_main_images": 6,
+   "new_images_not_in_frozen_main": 6,
+   "total_main_n_U": 27,
+   "total_main_J_U": 21,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 1,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Trachea\"]": 1,
+    "CT [\"Larynx\"]": 3
+   }
+  },
+  "S1_R1_any": {
+   "new_masked": 29,
+   "new_D2_main": 8,
+   "new_D2_main_images": 7,
+   "new_images_not_in_frozen_main": 7,
+   "total_main_n_U": 28,
+   "total_main_J_U": 22,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 2,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Trachea\"]": 1,
+    "CT [\"Larynx\"]": 3
+   }
+  },
+  "S1v_R1_any_mask_hides_content": {
+   "new_masked": 17,
+   "new_D2_main": 5,
+   "new_D2_main_images": 5,
+   "new_images_not_in_frozen_main": 5,
+   "total_main_n_U": 25,
+   "total_main_J_U": 20,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 2,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Larynx\"]": 1
+   }
+  },
+  "S2_R2": {
+   "new_masked": 5,
+   "new_D2_main": 0,
+   "new_D2_main_images": 0,
+   "new_images_not_in_frozen_main": 0,
+   "total_main_n_U": 20,
+   "total_main_J_U": 15,
+   "new_D2_main_by_modality_organs": {}
+  },
+  "S3_R3_brain": {
+   "new_masked": 48,
+   "new_D2_main": 23,
+   "new_D2_main_images": 23,
+   "new_images_not_in_frozen_main": 23,
+   "total_main_n_U": 43,
+   "total_main_J_U": 38,
+   "new_D2_main_by_modality_organs": {
+    "MRI [\"Brain\"]": 23
+   }
+  },
+  "S4_R4_xray_box": {
+   "new_masked": 9,
+   "new_D2_main": 3,
+   "new_D2_main_images": 3,
+   "new_images_not_in_frozen_main": 3,
+   "total_main_n_U": 23,
+   "total_main_J_U": 18,
+   "new_D2_main_by_modality_organs": {
+    "X-Ray [\"Heart\"]": 3
+   }
+  },
+  "S5_R1any_R3": {
+   "new_masked": 77,
+   "new_D2_main": 31,
+   "new_D2_main_images": 30,
+   "new_images_not_in_frozen_main": 30,
+   "total_main_n_U": 51,
+   "total_main_J_U": 45,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 2,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Trachea\"]": 1,
+    "CT [\"Larynx\"]": 3,
+    "MRI [\"Brain\"]": 23
+   }
+  },
+  "S5v_R1valid_R3": {
+   "new_masked": 65,
+   "new_D2_main": 28,
+   "new_D2_main_images": 28,
+   "new_images_not_in_frozen_main": 28,
+   "total_main_n_U": 48,
+   "total_main_J_U": 43,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 2,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Larynx\"]": 1,
+    "MRI [\"Brain\"]": 23
+   }
+  },
+  "S6_R1any_R2_R3_R4": {
+   "new_masked": 91,
+   "new_D2_main": 34,
+   "new_D2_main_images": 33,
+   "new_images_not_in_frozen_main": 33,
+   "total_main_n_U": 54,
+   "total_main_J_U": 48,
+   "new_D2_main_by_modality_organs": {
+    "CT [\"Liver\"]": 1,
+    "MRI [\"Liver\"]": 2,
+    "CT [\"Ear\"]": 1,
+    "CT [\"Trachea\"]": 1,
+    "CT [\"Larynx\"]": 3,
+    "MRI [\"Brain\"]": 23,
+    "X-Ray [\"Heart\"]": 3
+   }
+  }
+ },
+ "preview_rows": 91,
+ "visual_check_pngs": 91
+}

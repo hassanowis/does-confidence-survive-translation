@@ -1,0 +1,60 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. H2a (question language, $\bar q$) and H2b (option language, $\bar a$); Holm over ten tests each}\par\smallskip
+\begin{tabular}{@{}llrlrlrlrl@{}}
+\toprule
+Model & Measure & $\bar q$ & 95\% CI & $p$ & Holm & $\bar a$ & 95\% CI & $p$ & Holm \\
+\midrule
+Qwen3-VL-8B & $c$ (points) & 0.3 & [$-$0.8, 1.4] & 0.6266 & no & 2.3 & [1.4, 3.2] & $<$0.0001 & yes \\
+Qwen3-VL-8B & $g$ (points) & $-$0.9 & [$-$2.1, 0.3] & 0.1563 & no & $-$1.4 & [$-$2.3, $-$0.6] & 0.0013 & yes \\
+InternVL3-8B & $c$ (points) & $-$0.6 & [$-$1.6, 0.3] & 0.2008 & no & $-$2.0 & [$-$3.0, $-$1.0] & 0.0001 & yes \\
+InternVL3-8B & $g$ (points) & 0.4 & [$-$0.6, 1.3] & 0.4409 & no & 2.8 & [1.8, 3.9] & $<$0.0001 & yes \\
+LLaVA-NeXT-7B & $c$ (points) & 10.5 & [9.1, 12.0] & $<$0.0001 & yes & $-$8.2 & [$-$9.7, $-$6.8] & $<$0.0001 & yes \\
+LLaVA-NeXT-7B & $g$ (points) & $-$12.7 & [$-$14.2, $-$11.1] & $<$0.0001 & yes & 7.4 & [6.0, 8.9] & $<$0.0001 & yes \\
+MedGemma-4B & $c$ (points) & $-$0.8 & [$-$1.9, 0.4] & 0.1841 & no & $-$2.3 & [$-$3.2, $-$1.3] & $<$0.0001 & yes \\
+MedGemma-4B & $g$ (points) & 0.8 & [$-$0.3, 1.9] & 0.1498 & no & 2.1 & [1.2, 3.1] & $<$0.0001 & yes \\
+LLaVA-Med & $c$ (points) & $-$6.1 & [$-$7.4, $-$4.8] & $<$0.0001 & yes & $-$9.6 & [$-$11.1, $-$8.1] & $<$0.0001 & yes \\
+LLaVA-Med & $g$ (points) & 1.8 & [0.5, 3.1] & 0.0067 & yes & 1.7 & [0.2, 3.2] & 0.0269 & yes \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Interaction $\bar m$ (Holm over its own ten tests) and shares of the within-item variation (\%)}\par\smallskip
+\begin{tabular}{@{}llrlrlrrrr@{}}
+\toprule
+Model & Measure & $\bar m$ & 95\% CI & $p$ & Holm & Question & Options & Interaction & Residual \\
+\midrule
+Qwen3-VL-8B & $c$ (points) & $-$0.6 & [$-$1.4, 0.2] & 0.1298 & no & 0.0 & 0.4 & 0.0 & 99.5 \\
+Qwen3-VL-8B & $g$ (points) & 0.8 & [0.0, 1.6] & 0.0394 & no & 0.1 & 0.2 & 0.1 & 99.7 \\
+InternVL3-8B & $c$ (points) & $-$0.2 & [$-$0.9, 0.4] & 0.4898 & no & 0.0 & 0.3 & 0.0 & 99.6 \\
+InternVL3-8B & $g$ (points) & 0.5 & [$-$0.3, 1.2] & 0.2300 & no & 0.0 & 0.6 & 0.0 & 99.3 \\
+LLaVA-NeXT-7B & $c$ (points) & 0.2 & [$-$0.6, 1.1] & 0.5934 & no & 3.8 & 2.3 & 0.0 & 93.9 \\
+LLaVA-NeXT-7B & $g$ (points) & $-$1.6 & [$-$2.5, $-$0.6] & 0.0017 & yes & 5.1 & 1.7 & 0.1 & 93.1 \\
+MedGemma-4B & $c$ (points) & 0.9 & [0.2, 1.6] & 0.0071 & yes & 0.0 & 0.4 & 0.1 & 99.5 \\
+MedGemma-4B & $g$ (points) & $-$1.0 & [$-$1.7, $-$0.3] & 0.0047 & yes & 0.0 & 0.3 & 0.1 & 99.6 \\
+LLaVA-Med & $c$ (points) & $-$0.6 & [$-$1.7, 0.5] & 0.2768 & no & 1.4 & 3.4 & 0.0 & 95.2 \\
+LLaVA-Med & $g$ (points) & 1.7 & [0.6, 2.9] & 0.0034 & yes & 0.1 & 0.1 & 0.1 & 99.6 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{C. The four comparisons that change one language at a time, and $q_i - a_i$ = ZH--EN $-$ EN--ZH (points, 95\% CI)}\par\smallskip
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Model & Meas. & ZH--EN $-$ EN--EN & ZH--ZH $-$ EN--ZH & EN--ZH $-$ EN--EN & ZH--ZH $-$ ZH--EN & ZH--EN $-$ EN--ZH \\
+\midrule
+Qwen3-VL-8B & $c$ (points) & 0.9 [$-$0.5, 2.2] & $-$0.3 [$-$1.7, 1.0] & 2.9 [1.8, 4.0] & 1.7 [0.5, 2.9] & $-$2.0 [$-$3.4, $-$0.7] \\
+Qwen3-VL-8B & $g$ (points) & $-$1.7 [$-$3.2, $-$0.2] & 0.0 [$-$1.4, 1.4] & $-$2.3 [$-$3.4, $-$1.1] & $-$0.6 [$-$1.8, 0.6] & 0.6 [$-$0.8, 2.0] \\
+InternVL3-8B & $c$ (points) & $-$0.4 [$-$1.4, 0.7] & $-$0.9 [$-$2.1, 0.4] & $-$1.8 [$-$2.9, $-$0.6] & $-$2.3 [$-$3.5, $-$1.0] & 1.4 [0.0, 2.8] \\
+InternVL3-8B & $g$ (points) & $-$0.1 [$-$1.2, 1.0] & 0.8 [$-$0.5, 2.2] & 2.4 [1.1, 3.6] & 3.3 [2.0, 4.6] & $-$2.5 [$-$3.9, $-$1.0] \\
+LLaVA-NeXT-7B & $c$ (points) & 10.3 [8.6, 12.0] & 10.8 [9.1, 12.4] & $-$8.5 [$-$10.1, $-$6.8] & $-$8.0 [$-$9.7, $-$6.3] & 18.8 [16.6, 20.9] \\
+LLaVA-NeXT-7B & $g$ (points) & $-$11.1 [$-$13.0, $-$9.3] & $-$14.2 [$-$16.0, $-$12.4] & 9.0 [7.2, 10.7] & 5.9 [4.1, 7.6] & $-$20.1 [$-$22.3, $-$17.9] \\
+MedGemma-4B & $c$ (points) & $-$1.7 [$-$2.9, $-$0.5] & 0.2 [$-$1.2, 1.5] & $-$3.2 [$-$4.4, $-$2.0] & $-$1.3 [$-$2.4, $-$0.2] & 1.5 [0.1, 2.9] \\
+MedGemma-4B & $g$ (points) & 1.8 [0.6, 3.0] & $-$0.2 [$-$1.5, 1.2] & 3.1 [1.9, 4.4] & 1.2 [0.0, 2.3] & $-$1.3 [$-$2.8, 0.1] \\
+LLaVA-Med & $c$ (points) & $-$5.5 [$-$7.2, $-$3.7] & $-$6.7 [$-$8.3, $-$5.0] & $-$8.9 [$-$10.8, $-$7.1] & $-$10.2 [$-$12.0, $-$8.4] & 3.5 [1.6, 5.4] \\
+LLaVA-Med & $g$ (points) & 0.1 [$-$1.7, 1.9] & 3.6 [1.9, 5.2] & 0.0 [$-$1.9, 1.9] & 3.4 [1.5, 5.3] & 0.1 [$-$1.8, 2.1] \\
+\bottomrule
+\end{tabular}
+\caption{RQ2: effects of the question language and of the option language on correctness $c$ and on the gap $g$, from the four crossed conditions of the answerable main-set items ($n = 1{,}866$ items on $J = 302$ images for every model). Contrasts are means over items with $t$-tests and intervals that take images as units; shares of variation are $n\bar q^2$, $n\bar a^2$, $n\bar m^2$ and the residual over the within-item sum of squares. Where the interaction $\bar m$ is shown (panel B), $\bar q$ and $\bar a$ of that measure are average effects and are read through the four comparisons of panel C, which change one language at a time. $q_i - a_i$ is positive when changing only the question to Chinese gives a higher value than changing only the options to Chinese; which language matters more is read together with the signs of $\bar q$ and $\bar a$. \emph{Narrow decisions} ($p$ within a factor of 1.2 of the Holm level it was compared with): LLaVA-Med, $\bar q$ of $g$: $p = 0.0067$ against 0.0071, rejected; MedGemma-4B, $\bar m$ of $c$: $p = 0.00708$ against 0.00714, rejected.}
+\label{tab:res-rq2}
+\end{table*}

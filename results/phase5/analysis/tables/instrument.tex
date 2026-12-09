@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & Outside EN--EN & Outside EN--ZH & Outside ZH--EN & Outside ZH--ZH & Above 0.30 & Ties & Skips & Token excl. & Skip $p$ \\
+\midrule
+Qwen3-VL-8B & 0.001 & 0.001 & 0.000 & 0.000 & 0 & 0 & 0 & 0 & 1.0000 \\
+InternVL3-8B & 0.029 & 0.015 & 0.017 & 0.011 & 2 & 0 & 0 & 0 & 1.0000 \\
+LLaVA-NeXT-7B & 0.001 & 0.002 & 0.001 & 0.001 & 0 & 0 & 0 & 0 & 1.0000 \\
+MedGemma-4B & 0.002 & 0.001 & 0.001 & 0.001 & 0 & 0 & 0 & 0 & 1.0000 \\
+LLaVA-Med & 0.121 & 0.167 & 0.111 & 0.144 & 3 & 0 & 0 & 0 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Instrument checks on SLAKE: mean probability mass outside the four letters per condition, items above the outside-mass ceiling of 0.30, items with tied top letters, skipped items, and items left out before the run by the pre-registered token ceiling (\emph{Token excl.}, not skips) over the four conditions, and the two-proportion test of the skip rates in EN--EN and ZH--ZH (on the items left after the token ceiling). Every instrument gate passed on SLAKE (letter-mass floor, outside-mass ceiling, ties, skips, the spelling check of the letters and the skip-balance test; the analysis stops otherwise). Two other gates of the design failed and were accepted as reported deviations (Section~\ref{sec:res-deviations}): the pairing gate (466 clean natively closed pairs against the unchanged threshold of 500); the pilot decline-rate gate of MedGemma-4B (2 of 76 masked answers declined, 0.026, outside the range 0.20 to 0.95).}
+\label{tab:res-instrument}
+\end{table*}

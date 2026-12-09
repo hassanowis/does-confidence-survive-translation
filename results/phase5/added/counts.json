@@ -1,0 +1,162 @@
+[
+ {
+  "dataset": "worldmedqa_v",
+  "items": 558,
+  "items_per_language": {
+   "en": 558,
+   "pt": 86,
+   "he": 184,
+   "ja": 163,
+   "es": 125
+  },
+  "in_main_set": 558,
+  "forward_passes_per_model": 1116,
+  "images_per_item": {
+   "1": 558
+  },
+  "exclusion_records_by_stage": {
+   "cross_language": 8,
+   "options": 2
+  },
+  "per_country": {
+   "brazil": {
+    "language": "pt",
+    "items": 86,
+    "excluded": 3,
+    "table_I": 89,
+    "excluded_by_stage": {
+     "cross_language": 1,
+     "options": 2
+    }
+   },
+   "israel": {
+    "language": "he",
+    "items": 184,
+    "excluded": 2,
+    "table_I": 186,
+    "excluded_by_stage": {
+     "cross_language": 2
+    }
+   },
+   "japan": {
+    "language": "ja",
+    "items": 163,
+    "excluded": 5,
+    "table_I": 168,
+    "excluded_by_stage": {
+     "cross_language": 5
+    }
+   },
+   "spain": {
+    "language": "es",
+    "items": 125,
+    "excluded": 0,
+    "table_I": 125,
+    "excluded_by_stage": {}
+   }
+  },
+  "table_I_total": 568
+ },
+ {
+  "dataset": "jmmmu",
+  "items": 92,
+  "items_per_language": {
+   "en": 92,
+   "ja": 92
+  },
+  "in_main_set": 92,
+  "forward_passes_per_model": 184,
+  "images_per_item": {
+   "1": 90,
+   "3": 2
+  },
+  "exclusion_records_by_stage": {
+   "selection": 58
+  },
+  "original_image": 58,
+  "edited_image": 34,
+  "table_I": {
+   "four_option": 92,
+   "four_option_original_image": 58
+  }
+ },
+ {
+  "dataset": "dermavqa",
+  "items": 137,
+  "items_per_language": {
+   "en": 137,
+   "zh": 137,
+   "es": 136
+  },
+  "in_main_set": 137,
+  "forward_passes_per_model": 410,
+  "images_per_item": {
+   "1": 21,
+   "2": 46,
+   "3": 26,
+   "4": 19,
+   "5": 10,
+   "6": 8,
+   "7": 3,
+   "9": 1,
+   "10": 1,
+   "12": 1,
+   "16": 1
+  },
+  "exclusion_records_by_stage": {
+   "gold": 19,
+   "language": 1
+  },
+  "per_split": {
+   "valid": 47,
+   "test": 90
+  },
+  "table_I": {
+   "cases": 156,
+   "valid": 56,
+   "test": 100
+  },
+  "images": 433,
+  "dropped_languages": [
+   "ENC00946_es"
+  ]
+ },
+ {
+  "dataset": "woundcarevqa",
+  "items": 2385,
+  "items_per_language": {
+   "en": 2385,
+   "zh": 2385
+  },
+  "in_main_set": 0,
+  "forward_passes_per_model": 4770,
+  "images_per_item": {
+   "1": 1485,
+   "2": 530,
+   "3": 325,
+   "4": 30,
+   "5": 5,
+   "6": 5,
+   "9": 5
+  },
+  "exclusion_records_by_stage": {
+   "field": 954
+  },
+  "cases": 477,
+  "clusters": 477,
+  "per_field": {
+   "wound_type": 477,
+   "wound_thickness": 477,
+   "tissue_color": 477,
+   "drainage_amount": 477,
+   "drainage_type": 477
+  },
+  "table_I": {
+   "cases": 477,
+   "images": 748,
+   "fields": 5,
+   "items_if_all_cases": 2385
+  },
+  "images": 748
+ }
+]

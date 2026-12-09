@@ -1,0 +1,4 @@
+item_id,condition,reason,n_input_tokens,ceiling,run_mode,model_key
+dermavqa_ENC00863,EN_EN,over_token_ceiling,16728,16384,main,qwen3_vl_8b
+dermavqa_ENC00863,ZH_ZH,over_token_ceiling,16685,16384,main,qwen3_vl_8b
+dermavqa_ENC00863,ES_ES,over_token_ceiling,16745,16384,main,qwen3_vl_8b

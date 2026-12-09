@@ -1,0 +1,50 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrlllllr@{}}
+\toprule
+Analysis & Model & $n$ & $\bar d$ [95\% CI] & Div. & $\Delta$AUROC [95\% CI] & Div. & $\Delta$Acc & $\Delta$ECE \\
+\midrule
+Primary (main set) & Qwen3-VL-8B & 1866 & $-$2.3 [$-$3.8, $-$0.7] & n/a & $-$0.029 [$-$0.050, $-$0.008] & n/a & 2.6 & $-$0.024 \\
+Primary (main set) & InternVL3-8B & 1866 & 3.2 [1.8, 4.6] & n/a & 0.004 [$-$0.017, 0.026] & n/a & $-$2.6 & 0.032 \\
+Primary (main set) & LLaVA-NeXT-7B & 1866 & $-$5.3 [$-$7.3, $-$3.2] & n/a & 0.019 [$-$0.008, 0.045] & n/a & 2.3 & $-$0.053 \\
+Primary (main set) & MedGemma-4B & 1866 & 3.0 [1.5, 4.4] & n/a & $-$0.028 [$-$0.052, $-$0.005] & n/a & $-$3.0 & 0.029 \\
+Primary (main set) & LLaVA-Med & 1866 & 3.5 [1.5, 5.6] & n/a & $-$0.068 [$-$0.095, $-$0.041] & n/a & $-$15.6 & $-$0.008 \\
+\midrule
+Natively closed only & Qwen3-VL-8B & 454 & 1.9 [$-$0.8, 4.7] & yes & $-$0.001 [$-$0.041, 0.041] & yes & 0.2 & 0.020 \\
+Natively closed only & InternVL3-8B & 454 & 1.7 [$-$0.8, 4.2] & yes & 0.002 [$-$0.045, 0.051] & no & $-$2.9 & 0.006 \\
+Natively closed only & LLaVA-NeXT-7B & 454 & $-$2.5 [$-$6.9, 1.9] & yes & $-$0.050 [$-$0.115, 0.015] & yes & 8.8 & $-$0.028 \\
+Natively closed only & MedGemma-4B & 454 & $-$1.5 [$-$4.3, 1.4] & yes & $-$0.021 [$-$0.080, 0.034] & no & 1.1 & $-$0.015 \\
+Natively closed only & LLaVA-Med & 454 & $-$0.2 [$-$4.0, 3.6] & yes & $-$0.024 [$-$0.082, 0.034] & yes & $-$8.4 & $-$0.020 \\
+\midrule
+All except list-valued & Qwen3-VL-8B & 1761 & $-$2.7 [$-$4.2, $-$1.1] & no & $-$0.033 [$-$0.055, $-$0.012] & no & 3.0 & $-$0.028 \\
+All except list-valued & InternVL3-8B & 1761 & 2.4 [1.0, 3.8] & no & 0.013 [$-$0.008, 0.035] & no & $-$1.8 & 0.021 \\
+All except list-valued & LLaVA-NeXT-7B & 1761 & $-$5.6 [$-$7.7, $-$3.5] & no & 0.016 [$-$0.010, 0.043] & no & 2.6 & $-$0.056 \\
+All except list-valued & MedGemma-4B & 1761 & 3.2 [1.7, 4.7] & no & $-$0.030 [$-$0.055, $-$0.007] & no & $-$3.3 & 0.032 \\
+All except list-valued & LLaVA-Med & 1761 & 4.1 [2.0, 6.2] & no & $-$0.074 [$-$0.102, $-$0.047] & no & $-$16.4 & $-$0.004 \\
+\midrule
+List-valued only & Qwen3-VL-8B & 105 & 4.3 descriptive & yes & 0.051 descriptive & yes & $-$4.8 & 0.029 \\
+List-valued only & InternVL3-8B & 105 & 16.7 descriptive & yes & $-$0.160 descriptive & yes & $-$16.2 & 0.146 \\
+List-valued only & LLaVA-NeXT-7B & 105 & $-$0.2 descriptive & yes & 0.045 descriptive & yes & $-$2.9 & $-$0.002 \\
+List-valued only & MedGemma-4B & 105 & $-$1.5 descriptive & yes & 0.012 descriptive & yes & 1.9 & 0.001 \\
+List-valued only & LLaVA-Med & 105 & $-$6.1 descriptive & yes & 0.044 descriptive & yes & $-$3.8 & $-$0.126 \\
+\midrule
+Flagged pairs added back & Qwen3-VL-8B & 1990 & $-$2.7 [$-$4.3, $-$1.2] & no & $-$0.024 [$-$0.045, $-$0.003] & no & 2.8 & $-$0.027 \\
+Flagged pairs added back & InternVL3-8B & 1990 & 2.6 [1.2, 4.0] & no & 0.008 [$-$0.013, 0.030] & no & $-$2.6 & 0.028 \\
+Flagged pairs added back & LLaVA-NeXT-7B & 1990 & $-$4.8 [$-$6.8, $-$2.8] & no & 0.016 [$-$0.010, 0.042] & no & 1.4 & $-$0.048 \\
+Flagged pairs added back & MedGemma-4B & 1990 & 3.0 [1.5, 4.4] & no & $-$0.032 [$-$0.054, $-$0.010] & no & $-$3.0 & 0.029 \\
+Flagged pairs added back & LLaVA-Med & 1990 & 3.7 [1.8, 5.7] & no & $-$0.066 [$-$0.092, $-$0.041] & no & $-$15.3 & $-$0.006 \\
+\midrule
+Outside-mass items removed & Qwen3-VL-8B & 1866 & $-$2.3 [$-$3.8, $-$0.7] & no & $-$0.029 [$-$0.050, $-$0.008] & no & 2.6 & $-$0.024 \\
+Outside-mass items removed & InternVL3-8B & 1865 & 3.2 [1.8, 4.6] & no & 0.004 [$-$0.017, 0.026] & no & $-$2.6 & 0.032 \\
+Outside-mass items removed & LLaVA-NeXT-7B & 1866 & $-$5.3 [$-$7.3, $-$3.2] & no & 0.019 [$-$0.008, 0.045] & no & 2.3 & $-$0.053 \\
+Outside-mass items removed & MedGemma-4B & 1866 & 3.0 [1.5, 4.4] & no & $-$0.028 [$-$0.052, $-$0.005] & no & $-$3.0 & 0.029 \\
+Outside-mass items removed & LLaVA-Med & 1866 & 3.5 [1.5, 5.6] & no & $-$0.068 [$-$0.095, $-$0.041] & no & $-$15.6 & $-$0.008 \\
+\midrule
+16-bit control & MedGemma-4B & 1866 & 3.1 [1.7, 4.6] & no & $-$0.034 [$-$0.061, $-$0.009] & no & $-$3.3 & 0.031 \\
+\bottomrule
+\end{tabular}
+\caption{Validation and sensitivity analyses for H1: mean $d$ (points, 95\% CI) and the AUROC difference of H1c (ZH$-$EN, 95\% whole-image bootstrap interval from the same resamples as every other measure), each with its own \emph{Div.} column, the accuracy difference (points) and the ECE difference. An estimate diverges when it has the opposite sign of the primary estimate or lies outside the primary 95\% interval (for the AUROC difference, the bootstrap interval of H1c on the main set). The list-valued stratum is only described (point estimates) when it holds fewer than 120 items. The decisions on H1b and H1c are those of the main set (Table~\ref{tab:res-rq1}). \emph{16-bit control}: MedGemma-4B with bfloat16 weights, its own ZH--ZH against its own EN--EN, compared with the main run with 4-bit NF4 weights and float32 compute (Section~\ref{sec:res-deviations}).}
+\label{tab:res-sensitivity}
+\end{table*}

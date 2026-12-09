@@ -1,0 +1,961 @@
+{
+  "config_version": 4,
+  "gates_failed_in_pairing": [
+    "min_clean_closed_pairs"
+  ],
+  "gates_failed_accepted": {
+    "min_clean_closed_pairs": "D12"
+  },
+  "gates_failed_not_accepted": [],
+  "build_kind": "normal",
+  "development_build_with_failed_gates": false,
+  "gates": {
+    "empty_golds_in_kept_pairs": {
+      "count": 0,
+      "status": "passed",
+      "file": "results/phase5/prep/pairing/empty_golds.csv",
+      "rule": "AGENT_BRIEF T1: an empty gold is a data defect; list and raise",
+      "note": "counted over every position pair of the kept images, including the pairs that the answer_type check excludes (version 3)"
+    },
+    "is_list_agreement": {
+      "count": 50,
+      "status": "recorded_pairs_excluded (user decision D11, not a stop)",
+      "file": "results/phase5/prep/pairing/is_list_mismatches.csv",
+      "rule": "a pair whose English and Chinese golds disagree on being a list (list_separators) is excluded at pair level (excluded_reason is_list_mismatch, listed in results/phase5/prep/pairing/is_list_mismatches.csv); the gate entry reports the count but does not stop the build",
+      "decision": "D11 (user_decisions); deviation from AGENT_BRIEF T1 (raise on any disagreement)",
+      "count_over_all_pairs_of_kept_images": 50,
+      "excluded_with_reason_is_list_mismatch": 30,
+      "excluded_earlier_with_another_reason": {
+        "answer_type_mismatch": 20
+      },
+      "count_with_t1_separators": 211,
+      "of_which_also_question_mismatch": 23,
+      "note": "counted over all pairs of the kept images before the question screen"
+    },
+    "min_clean_closed_pairs": {
+      "count": 466,
+      "count_buildable": 454,
+      "count_buildable_at_decision": 454,
+      "count_strict_image_subset": 371,
+      "threshold": 500,
+      "status": "failed",
+      "accepted_by": "D12",
+      "rule": "design_v1.tex: the study stops if fewer than 500 clean natively closed pairs remain",
+      "count_buildable_note": "clean natively closed pairs built into main-set items (answer_type CLOSED); counted by build_items.py after the items are built and written into the gate entry of data/slake/derived/summary.json",
+      "note": "counted on the version-3 pairing (D1); the strict_image subset count is reported beside it and is not a gate",
+      "acceptance": {
+        "id": "D12",
+        "date": "2026-11-10",
+        "status": "confirmed by user decision",
+        "timing": "user decision, after the pairing counts were seen and before any model output",
+        "what": "the pairing gate min_clean_closed_pairs failed: 466 clean natively closed pairs (454 of them buildable into main-set items; strict_image subset 371) against the pre-registered threshold of 500, which stays unchanged. The user accepts continuing: the gate keeps status 'failed' and its values everywhere (pair_summary.json, summary.json, construction_manual.md, bundle GATE_DECISIONS.txt) and gains accepted_by D12; under the gate-acceptance contract (gate_acceptance) the build counts as normal; the primary test H1b uses all main-set answerable items (1,866); the strict_image subset is reported as a sensitivity analysis; the power is recomputed for the real n and J; the study is reported as deviating from the design"
+      }
+    }
+  },
+  "gate_acceptance_rule": "a failed gate keeps status 'failed' and its values in pair_summary.json and summary.json and gains accepted_by naming the decision that accepts it; it is accepted only if exactly one decision of user_decisions names it in values.accepts_failed_gate, that decision's status is exactly accepting_status, and every value of its values.gate_values_at_decision equals the gate's value now. A build counts as NORMAL only if every failed gate is accepted; otherwise it stays a development build (--record-gate-failures, GATES_FAILED.txt, not cleared). A normal build with accepted failures has summary.json cleared_for_main_run true and cleared_by the accepting decisions, and the bundle carries GATE_DECISIONS.txt (failed gate, values, decision id, date) instead of GATES_FAILED.txt; make_bundle.py and the runner read the contract, the analysis reports it",
+  "question_review_status": "second question review merged",
+  "question_review_reviewer": "two independent model reviews (first pass during the build, second blind), no human reader; for the repeated-template combinations, which had no first-pass review, the two reviews are the blind second review and a blind third review by another independent agent",
+  "cleared_for_main_run": true,
+  "cleared_by": [
+    "D12"
+  ],
+  "cleared_for_main_run_scope": "the prep side only (pairing gates, merged question review); the run-time gates of the kaggle module (pilot, reproduction check, letter mass) are separate",
+  "cleared_for_main_run_why_not": [],
+  "cleared_for_main_run_note": "the pairing gate(s) ['min_clean_closed_pairs'] FAILED and stay failed (status and values in gates); cleared only because ['D12'] accept them under the gate-acceptance contract; the study is reported as deviating from the design",
+  "user_decisions_applied_here": [
+    "D1",
+    "D2",
+    "D6",
+    "D10 (first pass and blind second review merged; the repeated-template combinations reviewed blind a third time, so every 'same question' rests on two model reviews; automatic hits not overridable)",
+    "D11",
+    "D12 (gate-acceptance contract: gates, cleared_by, bundle/GATE_DECISIONS.txt)"
+  ],
+  "user_decisions_confirmed_in_config": [
+    "D3",
+    "D4",
+    "D5",
+    "D7",
+    "D9"
+  ],
+  "decisions_recorded_for_other_modules": [
+    "D13 (user decision; analysis: H3 descriptive only)",
+    "D14 (orchestrator decision; runner: the pilot decline-rate gate on all masked twins)"
+  ],
+  "pairing": {
+    "J_kept_images": 303,
+    "pairs_n0": 3411,
+    "J_strict_images": 139,
+    "pairs_in_strict_images": 1282,
+    "attrition": {
+      "note": "pairs formed by position. 'closed' counts position pairs whose English row is CLOSED; from stage 4 on both languages are CLOSED by construction. Version 3 (D1): stage 3 keeps images with equal counts and the same content_type sequence, stage 4 drops position pairs whose answer_type differs. Stages 7-8 were added in config version 2 (question screen, contradictory yes/no golds). 'strict_image_subset' repeats stages 3-9 on the pairs of images that pass the original rule (same content_type AND answer_type sequences): the sensitivity subset of this build.",
+      "1_position_pairs_all_images": {
+        "all": 6832,
+        "closed": 2666,
+        "closed_both_languages": 1964
+      },
+      "2_in_images_with_equal_counts": {
+        "all": 4311,
+        "closed": 1560
+      },
+      "3_content_type_matching_images_kept": {
+        "all": 3411,
+        "closed": 1181,
+        "images": 303
+      },
+      "4_same_answer_type_in_both_languages": {
+        "all": 2924,
+        "closed": 951
+      },
+      "5_non_empty_golds": {
+        "all": 2924,
+        "closed": 951
+      },
+      "6_is_list_agreeing": {
+        "all": 2894,
+        "closed": 951
+      },
+      "7_same_question_in_both_languages": {
+        "all": 2009,
+        "closed": 595
+      },
+      "8_no_contradictory_yes_no_gold": {
+        "all": 2004,
+        "closed": 590
+      },
+      "9_unflagged_clean": {
+        "all": 1880,
+        "closed": 466
+      },
+      "strict_image_subset": {
+        "images": 139,
+        "3_type_matching_images_kept": {
+          "all": 1282,
+          "closed": 504
+        },
+        "4_same_answer_type_in_both_languages": {
+          "all": 1282,
+          "closed": 504
+        },
+        "5_non_empty_golds": {
+          "all": 1282,
+          "closed": 504
+        },
+        "6_is_list_agreeing": {
+          "all": 1281,
+          "closed": 504
+        },
+        "7_same_question_in_both_languages": {
+          "all": 1233,
+          "closed": 477
+        },
+        "8_no_contradictory_yes_no_gold": {
+          "all": 1228,
+          "closed": 472
+        },
+        "9_unflagged_clean": {
+          "all": 1127,
+          "closed": 371
+        }
+      }
+    },
+    "strict_rule_alone": {
+      "J": 139,
+      "pairs_n0": 1282,
+      "clean_natively_closed_pairs": 373,
+      "clean_pairs": 1129,
+      "excluded_by_reason": {
+        "question_mismatch": 45,
+        "contradictory_gold": 5,
+        "is_list_mismatch": 1
+      }
+    },
+    "answer_type_mismatches": 487,
+    "is_list_mismatches_all_kept_pairs": 50,
+    "excluded_pairs_by_reason": {
+      "question_mismatch": 885,
+      "answer_type_mismatch": 487,
+      "is_list_mismatch": 30,
+      "contradictory_gold": 5
+    },
+    "question_review": {
+      "second_review_merged": {
+        "merged_rows": 2895,
+        "pairs_by_final_decision": {
+          "same": 1977,
+          "same_flipped": 90,
+          "same_flipped_framing_disagrees": 0,
+          "different": 796,
+          "review_disagreement": 30,
+          "template_different": 2
+        },
+        "pairs_excluded_by_merged_decision_without_automatic_hit_entering_screen": {
+          "different": 233,
+          "review_disagreement": 28,
+          "template_different": 2
+        },
+        "pairs_first_pass_same_now_excluded_by_merge": 18,
+        "pairs_first_pass_same_now_excluded_by_merge_ids": [
+          "slake_xmlab297_12",
+          "slake_xmlab304_12",
+          "slake_xmlab306_12",
+          "slake_xmlab307_12",
+          "slake_xmlab308_12",
+          "slake_xmlab309_12",
+          "slake_xmlab318_12",
+          "slake_xmlab320_12",
+          "slake_xmlab330_12",
+          "slake_xmlab332_12",
+          "slake_xmlab340_12",
+          "slake_xmlab349_12",
+          "slake_xmlab351_12",
+          "slake_xmlab352_12",
+          "slake_xmlab377_12",
+          "slake_xmlab385_12",
+          "slake_xmlab386_12",
+          "slake_xmlab428_9"
+        ],
+        "pairs_template_different_entering_screen_without_automatic_hit": 2,
+        "flag_review_framing": 0,
+        "flag_review_framing_ids": [],
+        "both_reviews_same_but_automatic_hit": 58,
+        "template_combinations_judged_different": [
+          [
+            "what organ is the black part on the right of the image",
+            "位于图片最右侧的器官是什么"
+          ]
+        ],
+        "template_combinations_excluded_by_the_reviews": [
+          [
+            "what organ is the black part on the right of the image",
+            "位于图片最右侧的器官是什么"
+          ]
+        ],
+        "pairs_template_review_disagreement": 0
+      },
+      "singleton_pairs_all_kept_images": 644,
+      "pairs_needing_review": 1553,
+      "pairs_needing_review_singletons": 468,
+      "pairs_needing_review_repeated_only_outside_strict_images": 1085,
+      "combinations_needing_review": 751,
+      "review_entries": 1554,
+      "review_entries_by_config_version_added": {
+        "2": 105,
+        "3": 1449
+      },
+      "review_entries_naming_a_repeated_template_now": 1086,
+      "review_entries_on_excluded_pairs_before_the_screen": [
+        "slake_xmlab381_13"
+      ],
+      "reviewed_same": 746,
+      "reviewed_different": 808,
+      "overrides_of_automatic_screen": [
+        "slake_xmlab381_3"
+      ],
+      "reviewer": "two independent model reviews (first pass during the build, second blind), no human reader; for the repeated-template combinations, which had no first-pass review, the two reviews are the blind second review and a blind third review by another independent agent",
+      "status": "merged: the blind second review by an independent agent (user decision D10) is merged with the first pass, and for the repeated-template combinations with a blind third review (results/phase5/prep/pairing/question_pair_review_merged.csv, pinned in second_review); the build is marked 'second question review merged'"
+    },
+    "question_mismatch_by_source": {
+      "automatic_concepts_differ": 1014,
+      "automatic_swap": 64,
+      "review_different": 808,
+      "review_same_with_automatic_hit": 58,
+      "review_same_with_automatic_hit_ids": [
+        "slake_xmlab104_8",
+        "slake_xmlab119_7",
+        "slake_xmlab130_6",
+        "slake_xmlab296_4",
+        "slake_xmlab302_4",
+        "slake_xmlab303_4",
+        "slake_xmlab307_7",
+        "slake_xmlab309_8",
+        "slake_xmlab311_4",
+        "slake_xmlab313_3",
+        "slake_xmlab313_4",
+        "slake_xmlab315_8",
+        "slake_xmlab317_4",
+        "slake_xmlab317_9",
+        "slake_xmlab321_4",
+        "slake_xmlab321_9",
+        "slake_xmlab322_4",
+        "slake_xmlab324_4",
+        "slake_xmlab325_4",
+        "slake_xmlab326_4",
+        "slake_xmlab327_4",
+        "slake_xmlab329_4",
+        "slake_xmlab332_3",
+        "slake_xmlab336_3",
+        "slake_xmlab338_4",
+        "slake_xmlab339_4",
+        "slake_xmlab342_4",
+        "slake_xmlab344_4",
+        "slake_xmlab346_4",
+        "slake_xmlab347_4",
+        "slake_xmlab348_7",
+        "slake_xmlab351_4",
+        "slake_xmlab353_3",
+        "slake_xmlab353_7",
+        "slake_xmlab355_13",
+        "slake_xmlab356_4",
+        "slake_xmlab357_4",
+        "slake_xmlab359_3",
+        "slake_xmlab359_4",
+        "slake_xmlab361_4",
+        "slake_xmlab364_13",
+        "slake_xmlab368_4",
+        "slake_xmlab369_4",
+        "slake_xmlab371_4",
+        "slake_xmlab372_4",
+        "slake_xmlab377_7",
+        "slake_xmlab379_7",
+        "slake_xmlab381_3",
+        "slake_xmlab382_3",
+        "slake_xmlab384_4",
+        "slake_xmlab385_4",
+        "slake_xmlab386_4",
+        "slake_xmlab388_3",
+        "slake_xmlab388_4",
+        "slake_xmlab391_3",
+        "slake_xmlab391_4",
+        "slake_xmlab441_7",
+        "slake_xmlab479_1"
+      ],
+      "review_can_override_automatic_screen": false,
+      "merged_review_used": true,
+      "merged_decision_excluding_without_automatic_hit": {
+        "different": 233,
+        "review_disagreement": 28,
+        "template_different": 2
+      },
+      "note": "review_different counts first-pass 'different' verdicts; with the merged review the exclusion follows review_final_decision (merged_decision_excluding_without_automatic_hit)"
+    },
+    "blind_review_files": {
+      "blind": "results/phase5/prep/pairing/question_pairs_blind.csv",
+      "key": "results/phase5/prep/pairing/question_pairs_blind_key.csv",
+      "rows": 795,
+      "by_kind": {
+        "singleton": 468,
+        "repeated_outside_strict_images": 283,
+        "template_sample": 44
+      },
+      "pairs_covered": 2895,
+      "template_population": 44,
+      "template_sample_size_configured": 50,
+      "template_sample_taken": 44,
+      "template_sample_is_census": true,
+      "recomputed_equals_reviewed_files": true,
+      "third_review_rows": 44
+    },
+    "second_review_merge": {
+      "files": {
+        "blind": "results/phase5/prep/pairing/question_pairs_blind.csv",
+        "key": "results/phase5/prep/pairing/question_pairs_blind_key.csv",
+        "second": "results/phase5/prep/pairing/question_pair_review_second.csv",
+        "third_blind": "results/phase5/prep/pairing/question_pairs_blind_templates.csv",
+        "third": "results/phase5/prep/pairing/question_pair_review_third.csv",
+        "merged": "results/phase5/prep/pairing/question_pair_review_merged.csv"
+      },
+      "sha256": {
+        "blind": "85479f55511a3f030f8b759f908d941a5a2815676bdba37f31e92fbeaf1fe459",
+        "key": "4382828db4ffc3cfa4530541f696ff5b5ab101ab7a7587f294c6781ce549ae82",
+        "second": "00e75ec6d45dbc814081e9f16e952eade7a634f5e628aa960921b52d5715b60b",
+        "third_blind": "5e544b153bcd7d132c2205be5ecca4cd65f7c9f16fcd0fa0cd0bd00657df2969",
+        "third": "a8ddbfd0e73c95b6312d283a467d9849c62797f68bad5f857eddd8f0ff61afb7",
+        "merged": "398c85fdcf18c6e8459b82f417249fe9b017d01c8e6b569f7a3af4b41aa85e71"
+      },
+      "second_reviewer": "an independent agent (Claude, a separate session from the first pass), blind: it read only question_pairs_blind.csv (image, slot, content type, both questions, both golds; no first-pass verdict, no screen result, no key, rows in seeded random order) and wrote question_pair_review_second.csv (review_id, verdict, reason; every row with a reason); no human reader",
+      "third_reviewer": "an independent agent that is neither the first-pass nor the second reviewer: a separate Claude session (claude -p) started for this review only, with no tools, no MCP servers and a replaced system prompt, blind: it saw only the instructions and the 44 rows of question_pairs_blind_templates.csv (the template-sample rows of the blind file, same columns and order; no verdict, no key, no screen result) and gave a verdict and a reason for each, copied verbatim into question_pair_review_third.csv; prompt, model and session in results/phase5/prep/pairing/third_review_provenance.json; no human reader",
+      "summary_file": "results/phase5/prep/pairing/question_review_merge_summary.json",
+      "second_review": {
+        "rows": 795,
+        "verdicts": {
+          "same": 345,
+          "same_flipped": 22,
+          "different": 428
+        },
+        "verdicts_by_kind": {
+          "singleton": {
+            "same": 178,
+            "same_flipped": 11,
+            "different": 279
+          },
+          "repeated_outside_strict_images": {
+            "same": 130,
+            "same_flipped": 5,
+            "different": 148
+          },
+          "template_sample": {
+            "same": 37,
+            "same_flipped": 6,
+            "different": 1
+          }
+        },
+        "pairs_covered": 2895
+      },
+      "final_decision_pairs": {
+        "same": 1977,
+        "same_flipped": 90,
+        "same_flipped_framing_disagrees": 0,
+        "different": 796,
+        "review_disagreement": 30,
+        "template_different": 2
+      },
+      "reviewed_kinds": {
+        "pairs": 1554,
+        "combinations": 751,
+        "first_by_second_pairs": {
+          "same": {
+            "same": 705,
+            "same_flipped": 23,
+            "different": 18
+          },
+          "different": {
+            "same": 12,
+            "same_flipped": 0,
+            "different": 796
+          }
+        },
+        "agreements_pairs": 1524,
+        "disagreements_pairs": 30,
+        "disagreements_first_same_second_different": 18,
+        "disagreements_first_different_second_same_or_flipped": 12,
+        "combinations_all_pairs_agree": 735,
+        "combinations_with_a_disagreement": 16,
+        "disagreement_item_ids": [
+          "slake_xmlab247_9",
+          "slake_xmlab297_12",
+          "slake_xmlab297_4",
+          "slake_xmlab304_12",
+          "slake_xmlab306_12",
+          "slake_xmlab306_8",
+          "slake_xmlab307_12",
+          "slake_xmlab308_12",
+          "slake_xmlab309_12",
+          "slake_xmlab318_12",
+          "slake_xmlab320_12",
+          "slake_xmlab321_13",
+          "slake_xmlab322_3",
+          "slake_xmlab330_12",
+          "slake_xmlab332_12",
+          "slake_xmlab332_4",
+          "slake_xmlab340_12",
+          "slake_xmlab341_7",
+          "slake_xmlab349_12",
+          "slake_xmlab351_12",
+          "slake_xmlab352_12",
+          "slake_xmlab354_13",
+          "slake_xmlab377_12",
+          "slake_xmlab385_12",
+          "slake_xmlab386_12",
+          "slake_xmlab393_4",
+          "slake_xmlab394_8",
+          "slake_xmlab401_12",
+          "slake_xmlab428_9",
+          "slake_xmlab478_4"
+        ]
+      },
+      "template_sample": {
+        "combinations": 44,
+        "combinations_judged_different": [
+          "Q0339"
+        ],
+        "pairs_excluded_as_template_different": 2,
+        "pairs_excluded_as_template_different_not_shown": 0,
+        "template_different_item_ids": [
+          "slake_xmlab256_9",
+          "slake_xmlab257_9"
+        ],
+        "combinations_excluded": [
+          "Q0339"
+        ],
+        "pairs_excluded": 2,
+        "pairs_excluded_by_decision": {
+          "different": 0,
+          "review_disagreement": 0,
+          "template_different": 2
+        },
+        "excluded_item_ids": [
+          "slake_xmlab256_9",
+          "slake_xmlab257_9"
+        ]
+      },
+      "third_review": {
+        "rows": 44,
+        "verdicts": {
+          "same": 37,
+          "same_flipped": 6,
+          "different": 1
+        },
+        "second_by_third_combinations": {
+          "same": {
+            "same": 37,
+            "same_flipped": 0,
+            "different": 0
+          },
+          "same_flipped": {
+            "same": 0,
+            "same_flipped": 6,
+            "different": 0
+          },
+          "different": {
+            "same": 0,
+            "same_flipped": 0,
+            "different": 1
+          }
+        },
+        "combinations_both_same_question": 43,
+        "combinations_both_different": 1,
+        "combinations_disagreeing": 0,
+        "combinations_disagreeing_ids": [],
+        "combinations_same_vs_same_flipped": 0,
+        "pairs_of_template_combinations_in_merged_table": 1341,
+        "pairs_listed_in_blind_key": 1341,
+        "pairs_by_final_decision": {
+          "same": 1272,
+          "same_flipped": 67,
+          "same_flipped_framing_disagrees": 0,
+          "different": 0,
+          "review_disagreement": 0,
+          "template_different": 2
+        },
+        "clean_pairs_before_merge": 1237,
+        "clean_natively_closed_pairs_before_merge": 379,
+        "clean_pairs_before_merge_now_excluded": 2,
+        "clean_natively_closed_pairs_before_merge_now_excluded": 0
+      },
+      "excluded_by_the_merge": {
+        "note": "pairs that the build without the second review kept (excluded_reason empty) and the merged decision excludes; an automatic screen hit is applied in pair_slake.py on top of this",
+        "pairs": 20,
+        "combinations": 5,
+        "combination_ids": [
+          "Q0148",
+          "Q0158",
+          "Q0339",
+          "Q0550",
+          "Q0597"
+        ],
+        "pairs_by_decision": {
+          "review_disagreement": 18,
+          "template_different": 2
+        },
+        "pairs_by_item_type": {
+          "open_single": 20
+        },
+        "clean_natively_closed_pairs_lost": 0,
+        "listing_file": "results/phase5/prep/pairing/question_review_merge_excluded.csv"
+      },
+      "same_flipped": {
+        "pairs": 90,
+        "agree_with_framing_rule": 90,
+        "disagree_with_framing_rule": 0,
+        "disagree_item_ids": []
+      },
+      "second_same_on_polarity_flagged_pairs": {
+        "pairs": 0,
+        "item_ids": [],
+        "note": "the second review says 'same' (not flipped) where the framing rule found an opposite framing; reported only, the pair is out of the main set by flag_polarity anyway"
+      },
+      "both_reviews_same_but_automatic_hit": {
+        "pairs": 58,
+        "item_ids": [
+          "slake_xmlab104_8",
+          "slake_xmlab119_7",
+          "slake_xmlab130_6",
+          "slake_xmlab296_4",
+          "slake_xmlab302_4",
+          "slake_xmlab303_4",
+          "slake_xmlab307_7",
+          "slake_xmlab309_8",
+          "slake_xmlab311_4",
+          "slake_xmlab313_3",
+          "slake_xmlab313_4",
+          "slake_xmlab315_8",
+          "slake_xmlab317_4",
+          "slake_xmlab317_9",
+          "slake_xmlab321_4",
+          "slake_xmlab321_9",
+          "slake_xmlab322_4",
+          "slake_xmlab324_4",
+          "slake_xmlab325_4",
+          "slake_xmlab326_4",
+          "slake_xmlab327_4",
+          "slake_xmlab329_4",
+          "slake_xmlab332_3",
+          "slake_xmlab336_3",
+          "slake_xmlab338_4",
+          "slake_xmlab339_4",
+          "slake_xmlab342_4",
+          "slake_xmlab344_4",
+          "slake_xmlab346_4",
+          "slake_xmlab347_4",
+          "slake_xmlab348_7",
+          "slake_xmlab351_4",
+          "slake_xmlab353_3",
+          "slake_xmlab353_7",
+          "slake_xmlab355_13",
+          "slake_xmlab356_4",
+          "slake_xmlab357_4",
+          "slake_xmlab359_3",
+          "slake_xmlab359_4",
+          "slake_xmlab361_4",
+          "slake_xmlab364_13",
+          "slake_xmlab368_4",
+          "slake_xmlab369_4",
+          "slake_xmlab371_4",
+          "slake_xmlab372_4",
+          "slake_xmlab377_7",
+          "slake_xmlab379_7",
+          "slake_xmlab381_3",
+          "slake_xmlab382_3",
+          "slake_xmlab384_4",
+          "slake_xmlab385_4",
+          "slake_xmlab386_4",
+          "slake_xmlab388_3",
+          "slake_xmlab388_4",
+          "slake_xmlab391_3",
+          "slake_xmlab391_4",
+          "slake_xmlab441_7",
+          "slake_xmlab479_1"
+        ],
+        "note": "excluded anyway: D10, a review never overrides an automatic screen hit"
+      }
+    },
+    "flag_review_framing": 0,
+    "clean_natively_closed_pairs": 466,
+    "clean_natively_closed_pairs_strict_image_subset": 371
+  },
+  "answerable": {
+    "pairs_entering": 2004,
+    "built": 1990,
+    "unconstructible": 14,
+    "unconstructible_by_item_type": {
+      "nonbinary_closed": 12,
+      "binary_closed": 2
+    },
+    "built_by_item_type": {
+      "open_single": 1307,
+      "binary_closed": 526,
+      "open_list": 105,
+      "nonbinary_closed": 52
+    },
+    "main_set": 1866,
+    "main_set_by_item_type": {
+      "open_single": 1307,
+      "binary_closed": 442,
+      "open_list": 105,
+      "nonbinary_closed": 12
+    },
+    "main_set_strict_image": 1124,
+    "main_set_strict_image_by_item_type": {
+      "open_single": 681,
+      "binary_closed": 361,
+      "open_list": 73,
+      "nonbinary_closed": 9
+    },
+    "J_main_set_strict_images": 139,
+    "flagged_built": 124,
+    "flag_polarity_built": 84,
+    "flag_order_built": 40,
+    "flag_review_framing_built": 0,
+    "main_set_natively_closed": 454,
+    "J_main_set_images": 302,
+    "n_main_set_items": 1866,
+    "list_valued_built": 105,
+    "list_valued_main_set": 105,
+    "list_stratum_descriptive_only": true,
+    "items_with_substitution": 93,
+    "substituted_slots": 99,
+    "substitution_by_requested_content_type": {
+      "Plane": 49,
+      "Color": 33,
+      "Shape": 17
+    },
+    "list_items_with_substitution": 0,
+    "list_items_with_substitution_share": 0.0,
+    "list_stratum_verdict": "0 of 105 list items (0.0%) use at least one substituted distractor; this is at most 25%.",
+    "distractor_source_pairs": 1412,
+    "distractor_source_pairs_eligible": 1255,
+    "distractor_source_pairs_gold_not_mutual_modal": 78,
+    "distractor_source_pairs_question_pair_seen_once": 86,
+    "candidate_rejections_by_reason_all_open_items": {
+      "contains_or_contained_in_gold": 515,
+      "equals_gold": 1289,
+      "body_region_of_image": 157,
+      "equal_gold_set": 24
+    },
+    "gold_consistent_rule": "descriptive column gold_consistent (not a flag; in_main_set unchanged). Open items: True when the item's (normalised English gold, normalised Chinese gold) pair is the unique mutual mode of both golds among the open source pairs AND occurs at least min_gold_pair_count times; False means that the agreement of the two golds is not supported by frequency (a gold pair seen once, or one that is not each other's usual counterpart), not that it is wrong. Binary and non-binary closed items: True (contradictory yes/no golds are excluded at pairing; a non-binary item is built only when both golds name the same option).",
+    "gold_consistent_main_set": 1762,
+    "gold_not_frequency_supported_main_set_by_item_type": {
+      "open_single": 76,
+      "open_list": 28
+    },
+    "main_set_items_from_reviewed_singleton_question_pairs": 126,
+    "gold_letter_by_item_type": {
+      "binary_closed": {
+        "A": 176,
+        "B": 178,
+        "C": 172
+      },
+      "nonbinary_closed": {
+        "A": 17,
+        "B": 16,
+        "C": 19
+      },
+      "open_list": {
+        "A": 36,
+        "B": 36,
+        "C": 33
+      },
+      "open_single": {
+        "A": 418,
+        "B": 418,
+        "C": 471
+      }
+    },
+    "pool_table": [
+      {
+        "content_type": "Abnormality",
+        "is_list": false,
+        "distinct_candidates": 11,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Abnormality",
+        "is_list": true,
+        "distinct_candidates": 4,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Color",
+        "is_list": false,
+        "distinct_candidates": 2,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "KG",
+        "is_list": false,
+        "distinct_candidates": 9,
+        "naming_a_body_region": 1
+      },
+      {
+        "content_type": "KG",
+        "is_list": true,
+        "distinct_candidates": 6,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Modality",
+        "is_list": false,
+        "distinct_candidates": 5,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Organ",
+        "is_list": false,
+        "distinct_candidates": 13,
+        "naming_a_body_region": 4
+      },
+      {
+        "content_type": "Organ",
+        "is_list": true,
+        "distinct_candidates": 6,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Plane",
+        "is_list": false,
+        "distinct_candidates": 2,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Position",
+        "is_list": false,
+        "distinct_candidates": 25,
+        "naming_a_body_region": 5
+      },
+      {
+        "content_type": "Position",
+        "is_list": true,
+        "distinct_candidates": 7,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Quantity",
+        "is_list": false,
+        "distinct_candidates": 4,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Shape",
+        "is_list": false,
+        "distinct_candidates": 1,
+        "naming_a_body_region": 0
+      },
+      {
+        "content_type": "Size",
+        "is_list": false,
+        "distinct_candidates": 4,
+        "naming_a_body_region": 1
+      }
+    ],
+    "zh_complements_shown": {
+      "不包含": 183,
+      "包含": 121,
+      "是的": 71,
+      "包括": 5,
+      "不包括": 8,
+      "否": 15,
+      "是": 2,
+      "不是": 82,
+      "不存在": 13,
+      "正常": 2,
+      "有异常": 1,
+      "可以": 8,
+      "没有": 2,
+      "不可以": 10,
+      "不健康": 2,
+      "有": 1
+    },
+    "by_modality_main": {
+      "MRI": 660,
+      "X-Ray": 650,
+      "CT": 556
+    }
+  },
+  "unanswerable": {
+    "answerable_items_considered": 1990,
+    "no_organ_named": 1245,
+    "presence_excluded": 401,
+    "reference_organ_excluded": 1,
+    "reference_organ_excluded_ids": [
+      "slake_xmlab19_14_M"
+    ],
+    "candidates_in": 343,
+    "masked_out": 38,
+    "failures": 305,
+    "silhouette_cue_flagged": 17,
+    "silhouette_cue_flagged_by_content_type": {
+      "Position": 14,
+      "Size": 3
+    },
+    "main_set_strict_image": 19,
+    "main_set_rule": "masked twin of a main-set answerable item and silhouette_cue False (D2)",
+    "failures_by_reason": {
+      "mask_not_label_image": 140,
+      "legend_value_absent_from_mask": 66,
+      "organ_not_in_map": 48,
+      "below_min_masked_frac": 29,
+      "organs_differ_between_languages": 22
+    },
+    "masked_by_organs": {
+      "[\"Liver\"]": 27,
+      "[\"Spleen\"]": 5,
+      "[\"Kidney\"]": 3,
+      "[\"Kidney\", \"Liver\"]": 2,
+      "[\"Liver\", \"Spleen\"]": 1
+    },
+    "masked_by_modality": {
+      "MRI": 30,
+      "CT": 8
+    },
+    "main_set": 20,
+    "flagged": 18,
+    "flagged_note": "out of the main set: the answerable twin is flagged, or silhouette_cue (D2), or both",
+    "out_of_main_set_twin_flagged": 1,
+    "J_images_main_set": 15,
+    "masked_frac_distribution": {
+      "min": 0.008785247802734375,
+      "p25": 0.014089089852792246,
+      "median": 0.029541015625,
+      "p75": 0.0769815444946289,
+      "max": 0.148956298828125,
+      "count_below_small_mask_cut_0.01": 1
+    }
+  },
+  "forward_passes_per_model": {
+    "answerable_all_built_x4": 7960,
+    "unanswerable_all_built_x4": 152,
+    "total_x4": 8112,
+    "note": "SPEC: every SLAKE item, both kinds, runs the four crossed conditions"
+  },
+  "eval_items_rows": 2028,
+  "zh_pair_strings_never_a_gold": [
+    "不健康",
+    "有异常"
+  ],
+  "deviations": [
+    "Version 3, D12 (confirmed by user decision, 2026-11-10; user decision, after the pairing counts were seen and before any model output): the gate min_clean_closed_pairs FAILED and stays failed (values {\"count\": 466, \"count_buildable\": 454, \"count_strict_image_subset\": 371, \"threshold\": 500}; threshold pre-registered and unchanged); design_v1.tex says the study stops. What: the pairing gate min_clean_closed_pairs failed: 466 clean natively closed pairs (454 of them buildable into main-set items; strict_image subset 371) against the pre-registered threshold of 500, which stays unchanged. The user accepts continuing: the gate keeps status 'failed' and its values everywhere (pair_summary.json, summary.json, construction_manual.md, bundle GATE_DECISIONS.txt) and gains accepted_by D12; under the gate-acceptance contract (gate_acceptance) the build counts as normal; the primary test H1b uses all main-set answerable items (1,866); the strict_image subset is reported as a sensitivity analysis; the power is recomputed for the real n and J; the study is reported as deviating from the design. Why: the threshold of 500 came from a planning estimate; the primary test H1b uses all 1,866 main-set answerable items, not only the natively closed pairs; the strict_image subset is reported as a sensitivity analysis; the power is recomputed for the real n and J. The gate entry keeps status 'failed' with its values and gains accepted_by D12 (gate-acceptance contract, study_config.json gate_acceptance); this is a normal build (cleared_by D12); recorded in results/phase5/prep/pairing/pair_summary.json, this file (gates), construction_manual.md and bundle/GATE_DECISIONS.txt. In this build: 1866 main-set answerable items on 302 images (1124 on strict images).",
+    "Version 3, user decision D13 (confirmed by user decision, 2026-11-10; user decision, after the pairing counts were seen and before any model output): H3 (declines on the unanswerable items, EN_EN vs ZH_ZH) is DESCRIPTIVE only: its measures are reported with 95% whole-image bootstrap intervals (the study's seed and bootstrap_resamples, the same draws as every other measure) for the main-set masked items and, separately, for the silhouette_cue subset; no hypothesis verdict, no p-value used for a decision, H3 in no Holm family; the report gives the minimum detectable effect at the real n_U and J to show why. The masked set may be extended later (for example from the X-ray colour masks) only by a new decision recorded BEFORE any SLAKE main-run output is inspected, and such items would be a separate run. Why: n_U = 20 main-set masked items on 15 images is far below the planned ~500 (design_v1.tex: n_U = 500); the minimum detectable effect that the analysis reports at the real n_U and J shows the consequence. In this build: 20 main-set masked items on 15 images and 17 silhouette_cue twins (planned about 500). No item changes.",
+    "Orchestrator decision D14 (recorded as an orchestrator decision, not a user decision; 2026-11-10; orchestrator decision, after the pairing counts were seen and before any model output): the pilot decline-rate gate (pilot_decline_min to pilot_decline_max, the two pilot models of D5, EN_EN and ZH_ZH pooled) uses all 38 masked twins: the 20 of the main set, the 17 silhouette_cue twins and the 1 twin out of the main set because its answerable twin is flagged. Why: the pilot gate checks that the decline option works, not a hypothesis, so the analysis subsets (main set, silhouette_cue) do not restrict it. In this build: 38 masked twins = 20 main set + 17 silhouette_cue + 1 out of the main set because the answerable twin is flagged. The gate's range is unchanged; no item changes.",
+    "Chinese list separators: ',' and '，' added to the AGENT_BRIEF T1 set (、 和); with the T1 set 211 pairs disagree on is_list (results/phase5/prep/pairing/is_list_mismatches_t1_separators.csv). Decided after the T1 check failed in exploration; see study_config.json list_separators_note. Accepted by the user as a deviation (D6, 2026-11-09).",
+    "Empty golds are an AGENT_BRIEF T1 raise-gate; here a recorded gate: the default run raises, --record-gate-failures excludes the listed pairs instead (empty golds: 0).",
+    "Version 3, user decision D11 (2026-11-09, after the pairing counts were seen, before any model output): a pair whose English and Chinese golds disagree on being a list is excluded at pair level (is_list_mismatch, listed in results/phase5/prep/pairing/is_list_mismatches.csv) instead of stopping the build (AGENT_BRIEF T1 raises): 50 pairs of the kept images disagree, 30 are excluded with that reason and the rest earlier for another reason ({\"answer_type_mismatch\": 20}).",
+    "Version 3, user decision D1 (2026-11-09, after the pairing counts were seen, before any model output): an image enters if both languages have the same number of questions and the same content_type sequence; a position pair whose answer_type differs is excluded (answer_type_mismatch, 487 pairs, results/phase5/prep/pairing/answer_type_mismatches.csv) and the other pairs of the image stay. design_v1.tex asks for the same sequences of question type AND answer type; the planning estimate (about 280 images) checked only question types, and SLAKE's Chinese answer_type labels disagree with the English ones for the same question. J = 303 images (strict rule 139); the column strict_image marks the images of the original rule, on which the analysis repeats the primary tests.",
+    "Version 3, consequence of D1 found while applying it (2026-11-09, before any model output): the exemption of repeated question combinations from the bilingual review counts repetitions within the strict images only (question_screen.review_required_rule). In the images newly kept by D1 the Chinese questions are often misaligned in a recurring way (e.g. 'What is the effect of the main organ in this picture?' / '拍这样的图像会对身体造成多大的伤害?' 10 times), so a repetition there is no evidence of a template; 1553 pairs needed a verdict (468 singletons, 1085 repeated only outside the strict images). This makes the screen stricter, not weaker.",
+    "Version 3, user decision D10 (2026-11-09): no human bilingual reader is available. A pair counts as the same question only if the reviews say same AND no automatic screen hit, so a review verdict no longer overrides the automatic screen (58 pairs reviewed 'same' are excluded because of an automatic hit, among them slake_xmlab381_3, overridden in version 2). Every question-pair verdict got a blind second review by an independent agent (results/phase5/prep/pairing/question_pairs_blind.csv -> question_pair_review_second.csv).",
+    "Version 3, user decision D10 completed (what: the blind second question review is merged with the first pass; a reviewed pair is the same question only if the first pass says same AND the second review says same or same_flipped, any disagreement excludes it as question_mismatch (review_disagreement), a template combination judged different excludes every pair using it, and a 'same_flipped' verdict the framing rule does not confirm keeps the pair out of the main set; why: no human bilingual reader is available, so two independent model reviews replace the human check; when: 2026-11-09, after the second review was written and before any model output). Reviewer record: question_screen.review_reviewer (it also names the third review of the template combinations, next entry). Effect: 30 reviewed pairs disagree (16 combinations), 1 template combination(s) judged different; 20 pairs that the first-pass build kept are excluded (`{\"review_disagreement\": 18, \"template_different\": 2}`; clean natively closed pairs lost 0); same_flipped verdicts not confirmed by the framing rule: 0. Listing: results/phase5/prep/pairing/question_pair_review_merged.csv and question_review_merge_excluded.csv.",
+    "Version 3, D10 third review of the repeated-template combinations (what: the 44 template combinations, accepted by the repetition rule and never given a first-pass review, get a blind third review by another independent agent (results/phase5/prep/pairing/question_pairs_blind_templates.csv -> question_pair_review_third.csv; prompt, model and session in third_review_provenance.json); for them the second and the third review are the two reviews D10 asks for: both same -> same question, both different -> template_different, one same and one different -> review_disagreement, and an exclusion covers every pair using the combination; why: D10 counts a combination as the same question only if BOTH reviews say same, but after the second review the template combinations rested on one model review plus the repetition rule, and the second review had judged one of them different, so repetition alone is no proof; in the build before this change they covered 1341 pairs listed in the blind key, 1235 clean pairs and 379 clean natively closed pairs; when: 2026-11-09, after the blind second review and before any model output). Effect: third verdicts `{\"same\": 37, \"same_flipped\": 6, \"different\": 1}`; the two reviews agree on 43 combinations as the same question and on 1 as different, and disagree on 0 ([]); excluded template combinations ['Q0339'] with 2 pairs (`{\"different\": 0, \"review_disagreement\": 0, \"template_different\": 2}`); clean pairs of the template combinations before the merge now excluded: 2 (natively closed 0). Recorded as: two independent model reviews (first pass during the build, second blind), no human reader; for the repeated-template combinations, which had no first-pass review, the two reviews are the blind second review and a blind third review by another independent agent.",
+    "Version 3, D10 blind file: the configured sample of 50 repeated-template combinations is a census of 44 because only that many template combinations of the strict images enter the screen unflagged and unreviewed.",
+    "Version 3, user decision D2 (2026-11-09): a masked twin whose question asks where the masked organ is, how big or what shape it is, or compares its size gets silhouette_cue = True and in_main_set = False (a separate subset; the mask outline can still answer it); a masked twin whose mask would cover a reference organ instead of the structure asked about is excluded and listed (results/phase5/prep/items/reference_organ_excluded.csv).",
+    "Three content options + fixed D (design_v1.tex) instead of AGENT_BRIEF T2's gold + three distractors; the T1 list-gold threshold is therefore 3 distinct golds, not 4.",
+    "Every clean pair is used (design_v1.tex), not a stratified 1,000-item sample (AGENT_BRIEF T2 step 1).",
+    "Masking failures below min_masked_frac are listed, not a stop (design_v1.tex), unlike AGENT_BRIEF T2 step 5.",
+    "The seed also orders the distractor candidates of open items (sampling without replacement); design_v1.tex says the seed orders options and breaks ties only.",
+    "Presence questions excluded from masking also cover count questions ('how many', 多少) and observation questions ('observed', 观察), by the same argument ('no'/'0' could be correct once masked).",
+    "Distractor source eligibility (open_items.source_consistency: mutually modal golds and a repeated question pair) was added after the first development build showed distractors whose English and Chinese texts differ (T2 / T1, liver / 脾脏, two KG pairs with different questions); before any model run. Version 2 requires a UNIQUE mutual mode (ties no longer count), which removes 'Upper Right' / 上部.",
+    "Version 2 (after an independent check of the version-1 build, before any model run): a pair-level question screen excludes slots that hold two different questions (concepts named differ, swapped slots, or the bilingual review of a singleton question combination says 'different'). It excluded 41 pairs in the version-2 build (strict image rule; results/phase5/prep/logs/v2_round1/03_pair_slake_recorded.log) and 865 on the version-3 pairing (D1) with the first-pass review only (results/phase5/prep/logs/v3_first_pass/03_pair_slake_recorded.log); in this build (version 3, D1 pairing with the D10 review merge) it excludes 885 pairs (results/phase5/prep/pairing/question_mismatches.csv). The design has no such rule; it follows from its requirement that the two languages ask the same question. The first-pass review verdicts were written by the prep agent (Claude); no human bilingual reader is available (D10), so a blind second review by an independent agent replaces the human check (question_pair_review.csv lists every reviewed pair).",
+    "Version 2: flag_polarity now means opposite question framing (healthy / abnormal) with consistent golds, as design_v1.tex describes ('pairs with opposite questions'). Pairs whose golds contradict once the framing is taken into account (opposite framing with the same gold, the same framing with opposite golds, or opposite golds without opposite framing) are excluded as contradictory_gold (5 pairs; results/phase5/prep/pairing/contradictory_golds.csv) and are not part of the flagged subset. Version 1 flagged every pair with opposite gold polarity and missed opposite framing with the same gold.",
+    "Version 2: a list distractor whose element set equals that of an option already taken (the same list in another order) is skipped; assemble and validate compare element sets.",
+    "Version 2: Position distractors come from body-region answers (Chest, Abdomen, Brain, Neck) for a body-region gold and from the other Position answers otherwise; a candidate naming the image's own body region (location field mapped) is rejected as also correct for the image.",
+    "The is_list count is still taken over all pairs of the kept images before the question screen; its 50 pair(s) include 23 that the question screen also flags as two different questions.",
+    "gold_consistent (extra column) is descriptive only and does not change in_main_set. Version 2 rule (config gold_consistency): open items need a gold pair that is the unique mutual mode and is seen at least twice; False means the agreement is not supported by frequency, not that it is wrong. Every built closed item is True."
+  ],
+  "null_scan": {
+    "eval_items.csv": {
+      "rows": 2028,
+      "nulls": {
+        "item_id": 0,
+        "dataset": 0,
+        "kind": 0,
+        "twin_id": 0,
+        "image_paths": 0,
+        "texts": 0,
+        "conditions": 0,
+        "gold_letter": 0,
+        "item_type": 0,
+        "is_list": 0,
+        "content_type": 0,
+        "answer_type": 0,
+        "modality": 0,
+        "location": 0,
+        "flag_polarity": 0,
+        "flag_order": 0,
+        "in_main_set": 0,
+        "masked_px": 1990,
+        "masked_frac": 1990,
+        "option_rule": 0,
+        "substitution": 0,
+        "img_name": 0,
+        "idx": 0,
+        "gold_en": 0,
+        "gold_zh": 0,
+        "option_sources": 0,
+        "masked_organs": 0,
+        "masked_values": 0,
+        "image_sha256": 0,
+        "gold_consistent": 0,
+        "question_pair_count": 0,
+        "strict_image": 0,
+        "silhouette_cue": 0
+      }
+    }
+  },
+  "null_scan_explanation": "masked_px and masked_frac are empty for every answerable item by design (SPEC: unanswerable only); no other column may hold nulls",
+  "bundle": {
+    "root": "data/slake/derived/bundle",
+    "n_files": 343,
+    "source_images": 302,
+    "masked_images": 38,
+    "sha256_eval_items": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee",
+    "sha256_config": "8b5d2253b961a1263f5be07d040a0ef9d89c5a9c0ed38dfe2f8dd98e5433b211"
+  }
+}

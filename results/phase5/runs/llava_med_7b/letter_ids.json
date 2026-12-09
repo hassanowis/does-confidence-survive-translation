@@ -1,0 +1,124 @@
+{
+  "letter_ids": {
+    "A": 330,
+    "B": 365,
+    "C": 334,
+    "D": 384
+  },
+  "spelling": "space+letter",
+  "tokens": {
+    "A": "▁A",
+    "B": "▁B",
+    "C": "▁C",
+    "D": "▁D"
+  },
+  "alt_letter_ids": {
+    "A": 28741,
+    "B": 28760,
+    "C": 28743,
+    "D": 28757
+  },
+  "alt_tokens": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "alt_source": "context, letter",
+  "standalone_setup_form": " {}",
+  "standalone_setup_ids": {
+    "A": 330,
+    "B": 365,
+    "C": 334,
+    "D": 384
+  },
+  "standalone_candidates": {
+    "A": {
+      "A": [
+        330
+      ],
+      " A": [
+        330
+      ]
+    },
+    "B": {
+      "B": [
+        365
+      ],
+      " B": [
+        365
+      ]
+    },
+    "C": {
+      "C": [
+        334
+      ],
+      " C": [
+        334
+      ]
+    },
+    "D": {
+      "D": [
+        384
+      ],
+      " D": [
+        384
+      ]
+    }
+  },
+  "context_check": {
+    "space+letter": {
+      "A": {
+        "ok": true,
+        "id": 330
+      },
+      "B": {
+        "ok": true,
+        "id": 365
+      },
+      "C": {
+        "ok": true,
+        "id": 334
+      },
+      "D": {
+        "ok": true,
+        "id": 384
+      }
+    },
+    "letter": {
+      "A": {
+        "ok": true,
+        "id": 28741
+      },
+      "B": {
+        "ok": true,
+        "id": 28760
+      },
+      "C": {
+        "ok": true,
+        "id": 28743
+      },
+      "D": {
+        "ok": true,
+        "id": 28757
+      }
+    }
+  },
+  "context_checked_on": {
+    "EN_EN": "slake_xmlab1_0",
+    "EN_ZH": "slake_xmlab1_0",
+    "ZH_EN": "slake_xmlab1_0",
+    "ZH_ZH": "slake_xmlab1_0"
+  },
+  "models_json_expected": {
+    "status": "confirmed",
+    "letter_ids": {
+      "A": 330,
+      "B": 365,
+      "C": 334,
+      "D": 384
+    },
+    "spelling": "space+letter",
+    "source": "results/phase5/kaggle_smoke/model_probe.json (real tokenizer at the pinned revision, transformers 5.22.2)"
+  }
+}

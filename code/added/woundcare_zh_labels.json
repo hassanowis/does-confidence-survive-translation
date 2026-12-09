@@ -1,0 +1,93 @@
+{
+  "_STATUS": "STUDY-AUTHORED CHINESE, REVIEWED BY TWO INDEPENDENT MODEL REVIEWS, NO HUMAN READER. Every 'zh' string below was written by the study (an AI agent on 2026-11-09), not by the WoundcareVQA authors. No human bilingual reader is available (user decision D10, 2026-11-09): the draft was checked by a second, blind model review (results/phase5/added/woundcare_zh_review.json) and changed only where that review gave a clear reason (see review.changes_applied). Items built from this file stay in the separate subset 'study_zh_wording' (in_main_set False) and are reported separately.",
+  "_SOURCE_EN": "Every 'en' string is copied verbatim from the WoundcareVQA paper (Yim et al., J Biomed Inform 170:104888, 2025, author copy osf.io/download/6pz72): the stem from the 'Wound Metadata Classification' prompt in Section 3 (its two first sentences; the response-format sentence and 'Classes: []' are replaced by the lettered options), the option labels from Table B.20 'Used labels'.",
+  "review": {
+    "status": "two_independent_model_reviews_no_human",
+    "reviewer": "two independent model reviews (first pass = drafting agent during the build, second = blind review R1), no human reader",
+    "date": "2026-11-09",
+    "decision": "User decision D10 (2026-11-09, before any model output): no human bilingual reader is available; a label changes only where the second reviewer gives a clear reason; WoundcareVQA stays a separate subset (in_main_set False, subset study_zh_wording).",
+    "second_review_file": "results/phase5/added/woundcare_zh_review.json",
+    "second_review_result": "32 Chinese strings reviewed (stem + 31 option labels): 31 ok, 1 change proposed (drainage_type.purulent). The English stem and all 31 English labels were checked against the paper (Section 3 prompt, Table B.20) and match verbatim.",
+    "notes": "Second review: 31 of 32 Chinese strings ok, 1 changed (drainage_type.purulent: 'tan' rendered as 棕褐色 -> 黄褐色). Two near-overlaps (tissue_color red_moist/red_granular, drainage_amount scant/minimal) are inherited from the English label set and were left unchanged (see limitations).",
+    "changes_applied": [
+      {
+        "field": "drainage_type",
+        "code": "purulent",
+        "en": "Purulent exudate is thick and opaque. It can be tan, yellow, green, or brown in color",
+        "old": "脓性渗出液，浓稠且不透明，可呈棕褐色、黄色、绿色或棕色",
+        "new": "脓性渗出液，浓稠且不透明，可呈黄褐色、黄色、绿色或棕色",
+        "reviewer_reason": "'Tan' is a light yellowish brown, but 棕褐色 means a dark brown, which is wrong and nearly repeats 棕色 ('brown') in the same list; 黄褐色 is the usual Chinese for tan (the class stays purulent either way, so this fixes wording, not class).",
+        "applied_because": "Agreed after checking. Bilingual dictionaries list both 棕褐色 and 黄褐色 for 'tan', so 'wrong' is too strong, but the reviewer's second point holds: the English separates tan (light, yellowish) from brown, while 棕褐色 next to 棕色 reads as two shades of brown. 黄褐色 keeps the four colours apart as the English does. The dataset's own Chinese uses neither word (0 occurrences each in woundcarevqa.json), so it cannot decide the case. The new text stays unique within drainage_type and contains no ASCII character. The class (purulent) is unchanged.",
+        "items_affected": "shown as an option in 372 of 477 drainage_type items, the correct option in 18 (counted on the item file built before the change; the option draw depends on label codes, not texts)"
+      }
+    ],
+    "proposals_not_applied": [],
+    "alternatives_mentioned_not_proposed": [
+      {
+        "field": "wound_type",
+        "code": "pressure",
+        "current": "压力性伤口，通常位于骨隆突处",
+        "alternative": "压力性损伤 or 压疮 instead of 压力性伤口",
+        "why_not_applied": "The reviewer named it as optional and did not propose it (no clear reason under D10): 压力性伤口 mirrors the English 'pressure wound' and a clinician reads it as the same class."
+      },
+      {
+        "field": "wound_thickness",
+        "code": "unstageable",
+        "current": "全层皮肤和组织缺损，被腐肉或焦痂覆盖",
+        "alternative": "掩盖 instead of 覆盖",
+        "why_not_applied": "The reviewer named it as optional and did not propose it (no clear reason under D10): 覆盖 ('covered') is slightly weaker than 'obscured', but the class reads as unstageable either way."
+      }
+    ],
+    "limitations": [
+      "tissue_color red_moist (红色湿润组织) vs red_granular (红色颗粒状组织): both describe healthy granulation, in Chinese as in English (the data dictionary's hypergranulation is named in neither language). Inherited from the English label set, not introduced by the translation; left unchanged so that the Chinese is not more informative than the English. The second review counted both shown together in 201 tissue_color items, the gold being one of the two in 105.",
+      "drainage_amount scant (极少量) vs minimal (少量): the Chinese makes the order of the two grades explicit (as the data dictionary defines it), the English words do not, so this distinction may be slightly easier in Chinese. Kept; to be mentioned as a limitation of the subset. The second review counted both shown together in 184 items, the gold being one of the two in 89."
+    ]
+  },
+  "stem": {
+    "en": "You are a skilled medical doctor reviewing medical images (and associated questions) sent by patients. Classify the wound shown in the image into one of these classes.",
+    "zh": "你是一名经验丰富的医生，正在查看患者发送的医学图像（及相关问题）。请将图像中所示的伤口归入以下类别之一。"
+  },
+  "labels": {
+    "wound_type": {
+      "pressure": {"en": "pressure wound usually over bony prominence", "zh": "压力性伤口，通常位于骨隆突处"},
+      "arterial": {"en": "arterial wound", "zh": "动脉性伤口"},
+      "venous": {"en": "venous wound", "zh": "静脉性伤口"},
+      "surgical": {"en": "post surgical incisions, flaps, grafts", "zh": "术后切口、皮瓣、植皮"},
+      "diabetic": {"en": "diabetic wound", "zh": "糖尿病性伤口"},
+      "traumatic": {"en": "traumatic wound includes skin tears, burns, traumatic injuries", "zh": "创伤性伤口，包括皮肤撕裂伤、烧伤、外伤"},
+      "atypical": {"en": "atypical wound, bullous pemphigoid, pyoderma gangrenosum", "zh": "非典型伤口，如大疱性类天疱疮、坏疽性脓皮病"},
+      "unknown": {"en": "unknown wound", "zh": "类型不明的伤口"}
+    },
+    "wound_thickness": {
+      "stage_I": {"en": "superficial wound, involving only the epidermal layer", "zh": "浅表伤口，仅累及表皮层"},
+      "stage_II": {"en": "partial wound thickness affects the epidermis and may extend into the dermis", "zh": "部分皮层伤口，累及表皮，并可能延伸至真皮"},
+      "stage_III": {"en": "full wound thickness, extends through the dermis and into the adipose tissues", "zh": "全层伤口，穿透真皮并深达脂肪组织"},
+      "stage_IV": {"en": "full wound thickness, extends through the dermis and adipose, exposing muscle, bone, fascia, or tendon", "zh": "全层伤口，穿透真皮和脂肪组织，暴露肌肉、骨骼、筋膜或肌腱"},
+      "unstageable": {"en": "full-thickness skin and tissue loss obscured by slough or eschar", "zh": "全层皮肤和组织缺损，被腐肉或焦痂覆盖"},
+      "not_applicable": {"en": "not applicable", "zh": "不适用"}
+    },
+    "tissue_color": {
+      "pink_white": {"en": "pink white tissue color", "zh": "粉白色组织"},
+      "red_moist": {"en": "red moist tissue color", "zh": "红色湿润组织"},
+      "yellow_brown_grey": {"en": "yellow brown grey tissue color", "zh": "黄色、棕色或灰色组织"},
+      "hard_dry_black": {"en": "hard dry black tissue color", "zh": "坚硬、干燥的黑色组织"},
+      "red_granular": {"en": "red granular tissue color", "zh": "红色颗粒状组织"},
+      "other": {"en": "other tissue color", "zh": "其他组织颜色"}
+    },
+    "drainage_amount": {
+      "no_exudate": {"en": "No exudate", "zh": "无渗出液"},
+      "scant": {"en": "Scant amount of exudate", "zh": "极少量渗出液"},
+      "minimal": {"en": "Minimal amount of exudate", "zh": "少量渗出液"},
+      "moderate": {"en": "Moderate amount of drainage", "zh": "中等量渗液"},
+      "copious": {"en": "Large or copious amount of drainage", "zh": "大量渗液"},
+      "not_applicable": {"en": "not applicable", "zh": "不适用"}
+    },
+    "drainage_type": {
+      "sanguineous": {"en": "sanguineous exudate is fresh bleeding", "zh": "血性渗出液，即新鲜出血"},
+      "serous": {"en": "serous drainage is clear, thin, watery plasma", "zh": "浆液性渗液，为清澈、稀薄、水样的血浆"},
+      "serosanguinous": {"en": "Serosanguineous exudate contains serous drainage with small amounts of blood present", "zh": "浆液血性渗出液，即浆液性渗液中含有少量血液"},
+      "purulent": {"en": "Purulent exudate is thick and opaque. It can be tan, yellow, green, or brown in color", "zh": "脓性渗出液，浓稠且不透明，可呈黄褐色、黄色、绿色或棕色"},
+      "not_applicable": {"en": "not applicable", "zh": "不适用"}
+    }
+  }
+}

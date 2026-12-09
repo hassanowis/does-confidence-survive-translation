@@ -1,0 +1,404 @@
+{
+ "items_total": 3172,
+ "items_in_main_set": 787,
+ "forward_passes_per_model": {
+  "worldmedqa_v": 1116,
+  "jmmmu": 184,
+  "dermavqa": 410,
+  "woundcarevqa": 4770
+ },
+ "exclusion_records": 1042,
+ "exclusions_by_reason": [
+  {
+   "dataset": "dermavqa",
+   "stage": "gold",
+   "reason": "no response flagged contains_freq_ans == 1",
+   "n": 18
+  },
+  {
+   "dataset": "dermavqa",
+   "stage": "gold",
+   "reason": "user decision D8 (2026-11-09): every flagged response is an agreement-only reply, so the correct option would be 'Agreed.', not a diagnosis",
+   "n": 1
+  },
+  {
+   "dataset": "dermavqa",
+   "stage": "language",
+   "reason": "query title/content pattern differs from English (language dropped for this item)",
+   "n": 1
+  },
+  {
+   "dataset": "jmmmu",
+   "stage": "selection",
+   "reason": "not a four-option multiple-choice pair",
+   "n": 58
+  },
+  {
+   "dataset": "worldmedqa_v",
+   "stage": "cross_language",
+   "reason": "languages are not the same item (pre-registered source mismatch)",
+   "n": 8
+  },
+  {
+   "dataset": "worldmedqa_v",
+   "stage": "options",
+   "reason": "two identical option strings in one language",
+   "n": 2
+  },
+  {
+   "dataset": "woundcarevqa",
+   "stage": "field",
+   "reason": "field cannot give a four-option single-answer item",
+   "n": 954
+  }
+ ],
+ "cross_language_source_mismatch_excluded": [
+  "worldmedqa_v_brazil_20_r019",
+  "worldmedqa_v_israel_27_r025",
+  "worldmedqa_v_israel_4_r004",
+  "worldmedqa_v_japan_1_r001",
+  "worldmedqa_v_japan_21_r015",
+  "worldmedqa_v_japan_247_r135",
+  "worldmedqa_v_japan_263_r143",
+  "worldmedqa_v_japan_304_r167"
+ ],
+ "bundle_images": 1869,
+ "bundle_bytes": 577154015,
+ "max_image_width": 4608,
+ "max_image_height": 4608,
+ "max_image_pixels": 15925248,
+ "seed": 20261109,
+ "seed_checked_against_study_config": true,
+ "config_changes": [
+  {
+   "id": "D8",
+   "date": "2026-11-09",
+   "when": "after the added-dataset build counts were seen (137 DermaVQA items, 19 excluded cases), before any model output",
+   "kind": "user decision confirming the pre-registered default; no rule changed",
+   "what": "dermavqa.unflagged_majority_fallback.enabled stays false (it was an open decision); new key dermavqa.excluded_cases lists ENC00967, which the build excludes with the decision as its reason",
+   "why": "The 18 cases without a response flagged contains_freq_ans == 1 stay excluded: the study does not infer a most frequent answer the dataset did not flag (the fallback would have added ENC00868, ENC00972 and ENC00981). ENC00967's three flagged responses are all agreement-only replies, so its correct option would be 'Agreed.', not a diagnosis.",
+   "effect": "item file unchanged for DermaVQA (137 items, 19 case exclusions); ENC00967's exclusion record in results/phase5/added/exclusions.csv now gives the decision as its reason and the automatic rule's result in its detail",
+   "relation_to_design": "design_v1.tex says 'the most frequent of the doctors' responses becomes the correct option'; the study reads 'most frequent' through the dataset's own flag, and cases without a flagged diagnosis are excluded and listed"
+  },
+  {
+   "id": "D10",
+   "date": "2026-11-09",
+   "when": "after the second review of the WoundcareVQA Chinese labels (results/phase5/added/woundcare_zh_review.json), before any model output",
+   "kind": "label wording change and review status",
+   "what": "code/added/woundcare_zh_labels.json: review.status 'draft_unreviewed' -> 'two_independent_model_reviews_no_human'; drainage_type.purulent zh '...可呈棕褐色、黄色、绿色或棕色' -> '...可呈黄褐色、黄色、绿色或棕色' (the only change the second review proposed); every applied change and every proposal not applied is listed in the labels file's review block and in data/added/SOURCES.md",
+   "why": "No human bilingual reader is available (user decision D10). A label changes only where the second, blind reviewer gives a clear reason and the file owner agrees after checking. 'Tan' is a light yellowish brown; 棕褐色 reads as a dark brown and nearly repeats 棕色 ('brown') in the same label, while 黄褐色 keeps tan apart from brown as the English does.",
+   "effect": "the changed label is an option in 372 of the 477 drainage_type items (the correct option in 18); the zh text_source of all 2,385 WoundcareVQA items now records the new review status; WoundcareVQA stays the separate subset study_zh_wording (in_main_set False)"
+  }
+ ],
+ "converter_stats": {
+  "worldmedqa_v": {
+   "per_country": {
+    "brazil": {
+     "local_rows": 89,
+     "english_rows": 89,
+     "items": 86,
+     "excluded_pairing": 0,
+     "excluded_duplicate_options": 2,
+     "excluded_source_mismatch": 1,
+     "duplicate_source_index": 0
+    },
+    "israel": {
+     "local_rows": 186,
+     "english_rows": 186,
+     "items": 184,
+     "excluded_pairing": 0,
+     "excluded_duplicate_options": 0,
+     "excluded_source_mismatch": 2,
+     "duplicate_source_index": 1
+    },
+    "japan": {
+     "local_rows": 168,
+     "english_rows": 168,
+     "items": 163,
+     "excluded_pairing": 0,
+     "excluded_duplicate_options": 0,
+     "excluded_source_mismatch": 5,
+     "duplicate_source_index": 0
+    },
+    "spain": {
+     "local_rows": 125,
+     "english_rows": 125,
+     "items": 125,
+     "excluded_pairing": 0,
+     "excluded_duplicate_options": 0,
+     "excluded_source_mismatch": 0,
+     "duplicate_source_index": 0
+    }
+   },
+   "crosslang": {
+    "detections": [
+     {
+      "key": "question_numbers:worldmedqa_v_brazil_12_r012",
+      "evidence": "question: numbers only in en {'1': 1, '6': 1}, only in pt {'13': 1, '18': 1}"
+     },
+     {
+      "key": "option_numbers:worldmedqa_v_brazil_20_r019:D",
+      "evidence": "option D: numbers only in en {'24': 1, '36': 1, '62': 1, '738': 1}, only in pt {'28': 1, '47': 1, '55': 1, '737': 1}; en 'pH 7.38; PaCO2 36 mmHg; PaO2 62 mmHg; HCO3 24 mEq/L.' / pt 'pH 7,37; PaCO2 47 mmHg; PaO2 55 mmHg; HCO3 28 mEq/L.'"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_4_r004",
+      "evidence": "question: numbers only in en {'65': 1}, only in he {'56': 1}"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_27_r025",
+      "evidence": "question: numbers only in en {'46': 1}, only in he {'47': 1}"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_42_r040",
+      "evidence": "question: numbers only in en {'3': 2}, only in he {'12': 1}"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_78_r073",
+      "evidence": "question: numbers only in en {'23': 1}, only in he {'25': 1}"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_154_r144",
+      "evidence": "question: numbers only in en {'2': 1}, only in he {'4': 1}"
+     },
+     {
+      "key": "near_duplicate_question:worldmedqa_v_japan_242_r134|worldmedqa_v_japan_263_r143",
+      "evidence": "question 5-gram Jaccard en 0.989, ja 0.015"
+     },
+     {
+      "key": "near_duplicate_question:worldmedqa_v_japan_302_r165|worldmedqa_v_japan_304_r167",
+      "evidence": "question 5-gram Jaccard en 0.980, ja 0.861"
+     },
+     {
+      "key": "near_duplicate_question:worldmedqa_v_japan_303_r166|worldmedqa_v_japan_304_r167",
+      "evidence": "question 5-gram Jaccard en 1.000, ja 0.860"
+     },
+     {
+      "key": "option_numbers:worldmedqa_v_japan_1_r001:D",
+      "evidence": "option D: numbers only in en {'9': 1}, only in ja {'8': 1}; en 'Administration of coagulation factor IX' / ja '凝固第Ⅷ因子製剤投与'"
+     },
+     {
+      "key": "script:worldmedqa_v_japan_21_r015",
+      "evidence": "ja question: own-script share 0.005649717514124294 (< 0.5)"
+     },
+     {
+      "key": "option_numbers:worldmedqa_v_japan_247_r135:D",
+      "evidence": "option D: numbers only in en {'4': 1}, only in ja {'5': 1}; en '④' / ja '⑤'"
+     }
+    ],
+    "covered_by_source_mismatch": 9,
+    "reviewed_false_positives": [
+     {
+      "key": "question_numbers:worldmedqa_v_brazil_12_r012",
+      "review": "same times written differently: '1 p.m.' / 'às 13 horas' and '6:30 pm' / '18h30min'"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_42_r040",
+      "review": "English '3' twice is the superscript in 'mm³' (Hebrew writes ממ״ק); Hebrew '12' is the exam-booklet image reference 'תמונה 12', which the English omits; all clinical values agree"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_78_r073",
+      "review": "only the exam-booklet image reference differs ('image 23' / 'תמונה 25'); the item has one image, the same file in both languages, so the reference carries no information for the model"
+     },
+     {
+      "key": "question_numbers:worldmedqa_v_israel_154_r144",
+      "review": "English '2' is 'H2O' (Hebrew 'מים', water); Hebrew '4' is '4 ימים' where the English writes 'Four days'"
+     }
+    ]
+   }
+  },
+  "jmmmu": {
+   "per_subject": {
+    "Basic_Medical_Science": {
+     "items": 30,
+     "kept": 11,
+     "original_image": 10,
+     "edited_image": 1,
+     "excluded": 19
+    },
+    "Clinical_Medicine": {
+     "items": 30,
+     "kept": 20,
+     "original_image": 20,
+     "edited_image": 0,
+     "excluded": 10
+    },
+    "Diagnostics_and_Laboratory_Medicine": {
+     "items": 30,
+     "kept": 20,
+     "original_image": 20,
+     "edited_image": 0,
+     "excluded": 10
+    },
+    "Pharmacy": {
+     "items": 30,
+     "kept": 13,
+     "original_image": 7,
+     "edited_image": 6,
+     "excluded": 17
+    },
+    "Public_Health": {
+     "items": 30,
+     "kept": 28,
+     "original_image": 1,
+     "edited_image": 27,
+     "excluded": 2
+    }
+   },
+   "flag_vs_bytes_mismatch": 0,
+   "crosslang": {
+    "detections": [],
+    "covered_by_source_mismatch": 0,
+    "reviewed_false_positives": []
+   },
+   "medical_items": 150,
+   "four_option": 92,
+   "four_option_original_image": 58
+  },
+  "dermavqa": {
+   "cases": 156,
+   "per_split": {
+    "valid": 56,
+    "test": 100
+   },
+   "with_gold": 137,
+   "items": 137,
+   "excluded_cases": 19,
+   "excluded_cases_by_reason": {
+    "no response flagged contains_freq_ans == 1": 18,
+    "user decision D8 (2026-11-09): every flagged response is an agreement-only reply, so the correct option would be 'Agreed.', not a diagnosis": 1
+   },
+   "dropped_languages": [
+    "ENC00946_es"
+   ],
+   "images": 433,
+   "distractor_rejections": {
+    "equal_or_contains_case_response_en": 24,
+    "equal_or_contains_case_response_zh": 3,
+    "duplicate_option": 2,
+    "inadmissible_agreement_only": 0,
+    "inadmissible_negation_or_hedge": 22,
+    "inadmissible_test_first_advice": 6
+   },
+   "inadmissible_gold_texts_in_distractor_pool": {
+    "ENC00872": "negation_or_hedge",
+    "ENC00873": "test_first_advice",
+    "ENC00886": "negation_or_hedge",
+    "ENC00895": "negation_or_hedge",
+    "ENC00910": "negation_or_hedge",
+    "ENC00923": "test_first_advice",
+    "ENC00969": "negation_or_hedge",
+    "ENC00978": "negation_or_hedge",
+    "ENC00993": "negation_or_hedge"
+   },
+   "gold_from_repeated_text_group": 89,
+   "gold_from_single_response_tiebreak": 48,
+   "gold_from_unflagged_majority_fallback": 0,
+   "unflagged_majority_fallback_enabled": false,
+   "unflagged_majority_fallback_decision": "USER DECISION D8 (2026-11-09, after the build counts were seen, before any model output): OFF. The rule above stands: the 18 cases without a flagged response stay excluded and listed. The build report still lists the cases the fallback would have added (unflagged_majority_fallback_would_add), for transparency.",
+   "unflagged_majority_fallback_would_add": [
+    {
+     "encounter_id": "ENC00868",
+     "chosen_index": 3,
+     "group_count": 11,
+     "text_en": "Chronic eczema"
+    },
+    {
+     "encounter_id": "ENC00972",
+     "chosen_index": 0,
+     "group_count": 4,
+     "text_en": "onychomycosis"
+    },
+    {
+     "encounter_id": "ENC00981",
+     "chosen_index": 5,
+     "group_count": 2,
+     "text_en": "keratolysis exfoliativa"
+    }
+   ],
+   "user_excluded_cases": {
+    "ENC00967": {
+     "reason": "user decision D8 (2026-11-09): every flagged response is an agreement-only reply, so the correct option would be 'Agreed.', not a diagnosis",
+     "automatic_gold_rule": "flagged responses are agreement-only replies"
+    }
+   },
+   "mean_en_chars_gold": 40.0,
+   "mean_en_chars_distractors": 39.7
+  },
+  "woundcarevqa": {
+   "cases": 477,
+   "cases_built": 477,
+   "per_split": {
+    "train": 279,
+    "test": 93,
+    "valid": 105
+   },
+   "query_source_forum": {
+    "tieba": 336,
+    "baiduzhidao": 141
+   },
+   "images": 748,
+   "items": 2385,
+   "items_per_field": {
+    "wound_type": 477,
+    "wound_thickness": 477,
+    "tissue_color": 477,
+    "drainage_amount": 477,
+    "drainage_type": 477
+   },
+   "excluded_cases_query_part": [],
+   "exclusion_records": 954,
+   "gold_label_counts": {
+    "wound_type": {
+     "traumatic": 407,
+     "unknown": 42,
+     "pressure": 4,
+     "surgical": 7,
+     "arterial": 1,
+     "atypical": 15,
+     "venous": 1
+    },
+    "wound_thickness": {
+     "stage_II": 159,
+     "stage_I": 169,
+     "not_applicable": 53,
+     "unstageable": 78,
+     "stage_III": 11,
+     "stage_IV": 7
+    },
+    "tissue_color": {
+     "red_moist": 134,
+     "pink_white": 244,
+     "other": 19,
+     "yellow_brown_grey": 28,
+     "red_granular": 20,
+     "hard_dry_black": 32
+    },
+    "drainage_amount": {
+     "scant": 94,
+     "no_exudate": 262,
+     "not_applicable": 13,
+     "minimal": 58,
+     "moderate": 35,
+     "copious": 15
+    },
+    "drainage_type": {
+     "serosanguinous": 61,
+     "not_applicable": 277,
+     "serous": 45,
+     "sanguineous": 76,
+     "purulent": 18
+    }
+   },
+   "zh_wording_review_status": "two_independent_model_reviews_no_human",
+   "zh_wording_reviewer": "two independent model reviews (first pass = drafting agent during the build, second = blind review R1), no human reader",
+   "zh_wording_changes_applied": [
+    "drainage_type.purulent"
+   ],
+   "zh_wording_proposals_not_applied": []
+  }
+ },
+ "image_root": "data/added/bundle_images",
+ "make_bundle_items_arg": "--items data/added/eval_items_added.csv=data/added/bundle_images",
+ "item_file_sha256": "3d4f872088198ff0488d233649c68ce6c874408fbd01a2dea04ad6645caf4c9b",
+ "bundle_manifest_sha256": "8413fbb281278695d65766704bd8540651c30e417b9d183351ad57b1c7dc8853"
+}

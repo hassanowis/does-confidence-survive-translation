@@ -1,0 +1,134 @@
+{
+  "letter_ids": {
+    "A": 362,
+    "B": 425,
+    "C": 356,
+    "D": 422
+  },
+  "spelling": "space+letter",
+  "tokens": {
+    "A": "ĠA",
+    "B": "ĠB",
+    "C": "ĠC",
+    "D": "ĠD"
+  },
+  "alt_letter_ids": {
+    "A": 32,
+    "B": 33,
+    "C": 34,
+    "D": 35
+  },
+  "alt_tokens": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "alt_source": "standalone single-token spelling with other ids",
+  "standalone_setup_form": " {}",
+  "standalone_setup_ids": {
+    "A": 362,
+    "B": 425,
+    "C": 356,
+    "D": 422
+  },
+  "standalone_candidates": {
+    "A": {
+      "A": [
+        32
+      ],
+      " A": [
+        362
+      ]
+    },
+    "B": {
+      "B": [
+        33
+      ],
+      " B": [
+        425
+      ]
+    },
+    "C": {
+      "C": [
+        34
+      ],
+      " C": [
+        356
+      ]
+    },
+    "D": {
+      "D": [
+        35
+      ],
+      " D": [
+        422
+      ]
+    }
+  },
+  "context_check": {
+    "space+letter": {
+      "A": {
+        "ok": true,
+        "id": 362
+      },
+      "B": {
+        "ok": true,
+        "id": 425
+      },
+      "C": {
+        "ok": true,
+        "id": 356
+      },
+      "D": {
+        "ok": true,
+        "id": 422
+      }
+    },
+    "letter": {
+      "A": {
+        "ok": false,
+        "tail": [
+          16141,
+          55648
+        ]
+      },
+      "B": {
+        "ok": false,
+        "tail": [
+          16141,
+          81268
+        ]
+      },
+      "C": {
+        "ok": false,
+        "tail": [
+          16141,
+          55992
+        ]
+      },
+      "D": {
+        "ok": false,
+        "tail": [
+          16141,
+          63843
+        ]
+      }
+    }
+  },
+  "context_checked_on": {
+    "EN_EN": "slake_xmlab1_6_M",
+    "ZH_ZH": "slake_xmlab1_6_M"
+  },
+  "models_json_expected": {
+    "status": "confirmed",
+    "letter_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422
+    },
+    "spelling": "space+letter",
+    "source": "results/phase5/kaggle_smoke/model_probe.json (real tokenizer at the pinned revision, transformers 5.22.2)"
+  }
+}

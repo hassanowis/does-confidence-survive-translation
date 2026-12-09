@@ -1,0 +1,54 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. H3 (descriptive only): decline rates (option D chosen) on masked items, EN--EN and ZH--ZH, and their difference ZH$-$EN (points, 95\% CI); MDE at $\alpha = 0.05$, power 0.8}\par\smallskip
+\begin{tabular}{@{}llrrllll@{}}
+\toprule
+Model & Subset & $n_U$ & $J_U$ & Decl. EN & Decl. ZH & $\Delta$ & MDE \\
+\midrule
+Qwen3-VL-8B & Main set & 20 & 15 & 85.0 [69.0, 100.0] & 95.0 [82.6, 100.0] & 10.0 [0.0, 22.7] & 25.3 \\
+Qwen3-VL-8B & Silhouette cue$^{\S}$ & 17 & 17 & 29.4 [8.3, 53.3] & 17.6 [0.0, 38.5] & $-$11.8 [$-$29.4, 0.0] & 27.0 \\
+\midrule
+InternVL3-8B & Main set & 20 & 15 & 5.0 [0.0, 17.6] & 0.0 [0.0, 0.0] & $-$5.0 [$-$17.6, 0.0] & 25.3 \\
+InternVL3-8B & Silhouette cue$^{\S}$ & 17 & 17 & 0.0 [0.0, 0.0] & 5.9 [0.0, 20.0] & 5.9 [0.0, 20.0] & 27.0 \\
+\midrule
+LLaVA-NeXT-7B & Main set & 20 & 15 & 40.0 [21.4, 58.8] & 95.0 [84.2, 100.0] & 55.0 [33.3, 76.5] & 25.3 \\
+LLaVA-NeXT-7B & Silhouette cue$^{\S}$ & 17 & 17 & 70.6 [46.7, 91.7] & 100.0 [100.0, 100.0] & 29.4 [8.3, 53.3] & 27.0 \\
+\midrule
+MedGemma-4B & Main set & 20 & 15 & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0]$^{\dagger}$ & 25.3 \\
+MedGemma-4B & Silhouette cue$^{\S}$ & 17 & 17 & 0.0 [0.0, 0.0] & 11.8 [0.0, 29.2] & 11.8 [0.0, 29.2]$^{\dagger}$ & 27.0 \\
+\midrule
+LLaVA-Med & Main set & 20 & 15 & 0.0 [0.0, 0.0] & 30.0 [8.3, 52.9] & 30.0 [8.3, 52.9] & 25.3 \\
+LLaVA-Med & Silhouette cue$^{\S}$ & 17 & 17 & 0.0 [0.0, 0.0] & 5.9 [0.0, 20.0] & 5.9 [0.0, 20.0] & 27.0 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Beside H3 (main set, points, 95\% CI): contrasts of declines from all four conditions, ``none of the above'' and other refusals on masked items, false declines on answerable items (EN--EN / ZH--ZH)}\par\smallskip
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Model & $\bar a$ of declines & $\bar q$ of declines & $\bar m$ of declines & None of the above & Refusals & False declines \\
+\midrule
+Qwen3-VL-8B & $-$15.0 [$-$25.0, $-$5.6] & 25.0 [12.5, 36.7] & 15.0 [5.6, 25.0] & 0.0 / 0.0 & 0.0 / 0.0 & 15.2 / 11.7 \\
+InternVL3-8B & $-$5.0 [$-$13.6, 0.0] & 0.0 [$-$7.7, 7.7] & 0.0 [$-$7.7, 7.7] & 0.0 / 0.0 & 0.0 / 0.0 & 3.0 / 4.6 \\
+LLaVA-NeXT-7B & 37.5 [20.8, 57.1] & 17.5 [6.7, 27.8] & $-$17.5 [$-$28.1, $-$6.8] & 0.0 / 0.0 & 0.0 / 0.0 & 50.1 / 38.5 \\
+MedGemma-4B & 2.5 [0.0, 8.8] & $-$2.5 [$-$8.8, 0.0] & $-$2.5 [$-$8.8, 0.0] & 0.0 / 0.0 & 0.0 / 0.0 & 1.0 / 3.3 \\
+LLaVA-Med & 32.5 [11.1, 55.3] & $-$2.5 [$-$9.1, 0.0] & $-$2.5 [$-$9.1, 0.0] & 20.0 / 30.0 & 0.0 / 0.0 & 0.3 / 11.6 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{C. The same contrasts of declines on the silhouette-cue subset$^{\S}$ (points, 95\% CI; ``none of the above'' and refusals EN--EN / ZH--ZH)}\par\smallskip
+\begin{tabular}{@{}lrlllll@{}}
+\toprule
+Model & $n_U$ & $\bar a$ of declines & $\bar q$ of declines & $\bar m$ of declines & None of the above & Refusals \\
+\midrule
+Qwen3-VL-8B & 17 & $-$17.6 [$-$34.6, 0.0] & 5.9 [$-$8.3, 20.0] & $-$11.8 [$-$25.0, 0.0] & 0.0 / 0.0 & 0.0 / 0.0 \\
+InternVL3-8B & 17 & 5.9 [0.0, 20.0] & 0.0 (no variation) & 0.0 (no variation) & 0.0 / 0.0 & 0.0 / 0.0 \\
+LLaVA-NeXT-7B & 17 & 2.9 [$-$7.1, 13.6] & 26.5 [8.8, 46.4] & 2.9 [$-$7.1, 13.6] & 0.0 / 0.0 & 0.0 / 0.0 \\
+MedGemma-4B & 17 & 11.8 [0.0, 26.9] & 0.0 [$-$8.3, 8.3] & $-$5.9 [$-$15.0, 0.0] & 0.0 / 0.0 & 0.0 / 0.0 \\
+LLaVA-Med & 17 & 8.8 [0.0, 23.3] & $-$2.9 [$-$9.6, 0.0] & $-$2.9 [$-$9.6, 0.0] & 0.0 / 5.9 & 0.0 / 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{RQ3: declining unanswerable (masked) items, reported as a description only: with so few masked items (far below the about 500 planned) H3 is not tested, has no $p$-value and no verdict and enters no Holm family, a deviation from the plan (Section~\ref{sec:res-deviations}). Intervals are 95\% whole-image bootstrap intervals from the same resamples as every other measure, also for the contrasts of declines $\bar a$, $\bar q$ and $\bar m$ (definitions as for H2, with the decline indicator as the item value). \emph{MDE}: the smallest decline-rate difference a test on these items would detect with power 0.8 at $\alpha = 0.05$ (planning values $s = 0.158$, $\rho = 0.1$), against 5.2 points for the planned 500 items on 280 images. $^{\S}$: masked items whose question asks about the masked organ's position, side, size or shape; the black mask outline can answer them, so they are out of the main set and reported on their own. A refusal is an item whose most probable next token is not one of the four letters; every item keeps its chosen letter, so no item is dropped. \emph{No variation}: the contrast is the same for every item (for example a model that never declines), so it has no interval. $^{\dagger}$: not interpreted (floor): the pilot decline-rate gate of MedGemma-4B failed and was accepted (Section~\ref{sec:res-deviations}); its near-zero decline rate is a finding, its EN--ZH decline comparison is not interpreted. Observed declines of MedGemma-4B: 0 of 20 main-set masked items in EN--EN and 0 of 20 in ZH--ZH; 2 of 76 answers in the pilot (all masked twins, EN--EN and ZH--ZH pooled); 0, 3, 1 and 2 of 17 silhouette-cue items in EN--EN, EN--ZH, ZH--EN and ZH--ZH.}
+\label{tab:res-rq3}
+\end{table*}

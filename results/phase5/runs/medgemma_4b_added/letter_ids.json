@@ -1,0 +1,126 @@
+{
+  "letter_ids": {
+    "A": 562,
+    "B": 603,
+    "C": 565,
+    "D": 622
+  },
+  "spelling": "space+letter",
+  "tokens": {
+    "A": "▁A",
+    "B": "▁B",
+    "C": "▁C",
+    "D": "▁D"
+  },
+  "alt_letter_ids": {
+    "A": 236776,
+    "B": 236799,
+    "C": 236780,
+    "D": 236796
+  },
+  "alt_tokens": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+  },
+  "alt_source": "context, letter",
+  "standalone_setup_form": " {}",
+  "standalone_setup_ids": {
+    "A": 562,
+    "B": 603,
+    "C": 565,
+    "D": 622
+  },
+  "standalone_candidates": {
+    "A": {
+      "A": [
+        236776
+      ],
+      " A": [
+        562
+      ]
+    },
+    "B": {
+      "B": [
+        236799
+      ],
+      " B": [
+        603
+      ]
+    },
+    "C": {
+      "C": [
+        236780
+      ],
+      " C": [
+        565
+      ]
+    },
+    "D": {
+      "D": [
+        236796
+      ],
+      " D": [
+        622
+      ]
+    }
+  },
+  "context_check": {
+    "space+letter": {
+      "A": {
+        "ok": true,
+        "id": 562
+      },
+      "B": {
+        "ok": true,
+        "id": 603
+      },
+      "C": {
+        "ok": true,
+        "id": 565
+      },
+      "D": {
+        "ok": true,
+        "id": 622
+      }
+    },
+    "letter": {
+      "A": {
+        "ok": true,
+        "id": 236776
+      },
+      "B": {
+        "ok": true,
+        "id": 236799
+      },
+      "C": {
+        "ok": true,
+        "id": 236780
+      },
+      "D": {
+        "ok": true,
+        "id": 236796
+      }
+    }
+  },
+  "context_checked_on": {
+    "EN_EN": "worldmedqa_v_brazil_1_r001",
+    "PT_PT": "worldmedqa_v_brazil_1_r001",
+    "HE_HE": "worldmedqa_v_israel_1_r001",
+    "JA_JA": "worldmedqa_v_japan_3_r002",
+    "ES_ES": "worldmedqa_v_spain_1_r001",
+    "ZH_ZH": "dermavqa_ENC00853"
+  },
+  "models_json_expected": {
+    "status": "provisional",
+    "letter_ids": {
+      "A": 562,
+      "B": 603,
+      "C": 565,
+      "D": 622
+    },
+    "spelling": "space+letter",
+    "source": "tokenizer of the ungated mirror unsloth/medgemma-4b-it@9118034dee0620324cce8f2f6116aabd9b594134: its tokenizer.model and chat_template.jinja have the same blob hashes as google/medgemma-4b-it at the pinned revision, its tokenizer.json differs by 2 bytes. The Kaggle run resolves the ids from the real files and records both."
+  }
+}

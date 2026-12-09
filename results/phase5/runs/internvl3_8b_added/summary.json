@@ -1,0 +1,701 @@
+{
+  "status": "complete",
+  "run_mode": "main",
+  "model_key": "internvl3_8b",
+  "model_id": "OpenGVLab/InternVL3-8B-hf",
+  "revision": "259a3b64a14623c0ec91a045cb43f7c5af5fa6af",
+  "precision": "nf4",
+  "tasks": 6480,
+  "predicted": 6433,
+  "skipped": 0,
+  "excluded_over_token_ceiling": 47,
+  "excluded_items": 19,
+  "remaining": 0,
+  "not_run_dropped_datasets": 0,
+  "new_this_session": 6433,
+  "item_files_sha256": {
+    "eval_items.csv": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee",
+    "eval_items_added.csv": "3d4f872088198ff0488d233649c68ce6c874408fbd01a2dea04ad6645caf4c9b"
+  },
+  "grouping": "dataset:condition",
+  "per_group": {
+    "dermavqa:EN_EN": {
+      "expected": 137,
+      "excluded_over_token_ceiling": 9,
+      "expected_after_exclusions": 128,
+      "rows": 128,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.11115400660733418,
+      "outside_mass_median": 0.09479140095984634,
+      "outside_mass_p95": 0.3229273993792264,
+      "above_ceiling": 8,
+      "above_ceiling_share": 0.0625,
+      "letter_mass_min": 0.6190987807725002,
+      "letter_mass_mean": 0.8888459933926658,
+      "alt_spelling_mass_mean": 0.00012014594266742174,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.6796875,
+      "decline_rate": 0.203125,
+      "mean_confidence": 0.7860719671655897
+    },
+    "dermavqa:ES_ES": {
+      "expected": 136,
+      "excluded_over_token_ceiling": 9,
+      "expected_after_exclusions": 127,
+      "rows": 127,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.09785711235589203,
+      "outside_mass_median": 0.08772432035407574,
+      "outside_mass_p95": 0.21295544934728097,
+      "above_ceiling": 1,
+      "above_ceiling_share": 0.007874015748031496,
+      "letter_mass_min": 0.6324193521382427,
+      "letter_mass_mean": 0.9021428876441079,
+      "alt_spelling_mass_mean": 4.0786053492959505e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.6220472440944882,
+      "decline_rate": 0.2125984251968504,
+      "mean_confidence": 0.7645245669232165
+    },
+    "dermavqa:ZH_ZH": {
+      "expected": 137,
+      "excluded_over_token_ceiling": 9,
+      "expected_after_exclusions": 128,
+      "rows": 128,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.06629249910171475,
+      "outside_mass_median": 0.05098269974923292,
+      "outside_mass_p95": 0.14630933955953154,
+      "above_ceiling": 1,
+      "above_ceiling_share": 0.0078125,
+      "letter_mass_min": 0.6194466133044254,
+      "letter_mass_mean": 0.9337075008982852,
+      "alt_spelling_mass_mean": 2.455979630197945e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.640625,
+      "decline_rate": 0.2109375,
+      "mean_confidence": 0.7898951965171993
+    },
+    "jmmmu:EN_EN": {
+      "expected": 92,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 92,
+      "rows": 92,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.044598609301405245,
+      "outside_mass_median": 0.024759920881762876,
+      "outside_mass_p95": 0.11387305639459873,
+      "above_ceiling": 2,
+      "above_ceiling_share": 0.021739130434782608,
+      "letter_mass_min": 0.4885720885523204,
+      "letter_mass_mean": 0.9554013906985948,
+      "alt_spelling_mass_mean": 0.00028886059815148304,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.5652173913043478,
+      "decline_rate": 0.18478260869565216,
+      "mean_confidence": 0.747847880948477
+    },
+    "jmmmu:JA_JA": {
+      "expected": 92,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 92,
+      "rows": 92,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.033576758915962936,
+      "outside_mass_median": 0.02589759824742005,
+      "outside_mass_p95": 0.07693908647547439,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.7882493722523182,
+      "letter_mass_mean": 0.966423241084037,
+      "alt_spelling_mass_mean": 1.6201498786704684e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.5217391304347826,
+      "decline_rate": 0.15217391304347827,
+      "mean_confidence": 0.7097281019734581
+    },
+    "worldmedqa_v:EN_EN": {
+      "expected": 558,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 558,
+      "rows": 558,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.03099389709880461,
+      "outside_mass_median": 0.021176959529427497,
+      "outside_mass_p95": 0.09439578855128655,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.7482383675101866,
+      "letter_mass_mean": 0.9690061029011954,
+      "alt_spelling_mass_mean": 0.00012005758390678232,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.5017921146953405,
+      "decline_rate": 0.1863799283154122,
+      "mean_confidence": 0.7404821492229429
+    },
+    "worldmedqa_v:ES_ES": {
+      "expected": 125,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 125,
+      "rows": 125,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.04379004968711477,
+      "outside_mass_median": 0.04104905173788098,
+      "outside_mass_p95": 0.08984926297196563,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.8779931575184692,
+      "letter_mass_mean": 0.9562099503128852,
+      "alt_spelling_mass_mean": 2.7271544913577128e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.52,
+      "decline_rate": 0.232,
+      "mean_confidence": 0.7207894175887855
+    },
+    "worldmedqa_v:HE_HE": {
+      "expected": 184,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 184,
+      "rows": 184,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.058354796150726126,
+      "outside_mass_median": 0.04988228967137759,
+      "outside_mass_p95": 0.12861280819914042,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.7756704243108694,
+      "letter_mass_mean": 0.941645203849274,
+      "alt_spelling_mass_mean": 9.774419328379889e-06,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.30434782608695654,
+      "decline_rate": 0.17391304347826086,
+      "mean_confidence": 0.638834646036509
+    },
+    "worldmedqa_v:JA_JA": {
+      "expected": 163,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 163,
+      "rows": 163,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.031490175915137426,
+      "outside_mass_median": 0.02978587618482842,
+      "outside_mass_p95": 0.0630940288555162,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.8819420944661827,
+      "letter_mass_mean": 0.9685098240848626,
+      "alt_spelling_mass_mean": 2.6982235108681683e-06,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.6134969325153374,
+      "decline_rate": 0.34355828220858897,
+      "mean_confidence": 0.7308015839620174
+    },
+    "worldmedqa_v:PT_PT": {
+      "expected": 86,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 86,
+      "rows": 86,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.05124499450603032,
+      "outside_mass_median": 0.05087463996514896,
+      "outside_mass_p95": 0.086483826396791,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.8934698413486588,
+      "letter_mass_mean": 0.9487550054939697,
+      "alt_spelling_mass_mean": 5.3839402979215295e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.5232558139534884,
+      "decline_rate": 0.23255813953488372,
+      "mean_confidence": 0.7092045589406838
+    },
+    "woundcarevqa:EN_EN": {
+      "expected": 2385,
+      "excluded_over_token_ceiling": 10,
+      "expected_after_exclusions": 2375,
+      "rows": 2375,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.0917426625936948,
+      "outside_mass_median": 0.07554081605914642,
+      "outside_mass_p95": 0.21155044004924425,
+      "above_ceiling": 29,
+      "above_ceiling_share": 0.012210526315789474,
+      "letter_mass_min": 0.49284610216885505,
+      "letter_mass_mean": 0.9082573374063052,
+      "alt_spelling_mass_mean": 4.429643096710313e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.4905263157894737,
+      "decline_rate": 0.2593684210526316,
+      "mean_confidence": 0.6728934798530607
+    },
+    "woundcarevqa:ZH_ZH": {
+      "expected": 2385,
+      "excluded_over_token_ceiling": 10,
+      "expected_after_exclusions": 2375,
+      "rows": 2375,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.01781223136090826,
+      "outside_mass_median": 0.013382251422072944,
+      "outside_mass_p95": 0.044511882889383306,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.8091512570036473,
+      "letter_mass_mean": 0.9821877686390917,
+      "alt_spelling_mass_mean": 1.0094401016087433e-05,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.536,
+      "decline_rate": 0.24252631578947367,
+      "mean_confidence": 0.7149492013001454
+    }
+  },
+  "two_proportion_skip_tests": {
+    "dermavqa:EN_EN_vs_ZH_ZH": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        128,
+        128
+      ],
+      "outside_mass_mean_diff": 0.04486150750561943
+    },
+    "dermavqa:EN_EN_vs_ES_ES": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        128,
+        127
+      ],
+      "outside_mass_mean_diff": 0.013296894251442148
+    },
+    "jmmmu:EN_EN_vs_JA_JA": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        92,
+        92
+      ],
+      "outside_mass_mean_diff": 0.01102185038544231
+    },
+    "worldmedqa_v:EN_EN_vs_ES_ES": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        558,
+        125
+      ],
+      "outside_mass_mean_diff": -0.012796152588310163
+    },
+    "worldmedqa_v:EN_EN_vs_HE_HE": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        558,
+        184
+      ],
+      "outside_mass_mean_diff": -0.027360899051921517
+    },
+    "worldmedqa_v:EN_EN_vs_JA_JA": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        558,
+        163
+      ],
+      "outside_mass_mean_diff": -0.0004962788163328166
+    },
+    "worldmedqa_v:EN_EN_vs_PT_PT": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        558,
+        86
+      ],
+      "outside_mass_mean_diff": -0.020251097407225707
+    },
+    "woundcarevqa:EN_EN_vs_ZH_ZH": {
+      "p": 1.0,
+      "binding": false,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        2375,
+        2375
+      ],
+      "outside_mass_mean_diff": 0.07393043123278654
+    }
+  },
+  "early_spelling_check": {
+    "decided_per_worker": true,
+    "n_workers": 2,
+    "passes": 100,
+    "failures": [],
+    "failures_stopping": [],
+    "dropped_datasets": {},
+    "added_failure_scope": "model x dataset",
+    "fatal": true,
+    "applied": true,
+    "per_worker": {
+      "w0": {
+        "passes": 50,
+        "groups": {
+          "worldmedqa_v:EN_EN": {
+            "rows": 25,
+            "letter_mass_mean": 0.9648266945314729,
+            "alt_spelling_mass_mean": 0.00032317487928320204
+          },
+          "worldmedqa_v:PT_PT": {
+            "rows": 25,
+            "letter_mass_mean": 0.9524256346216419,
+            "alt_spelling_mass_mean": 4.91381356456733e-05
+          }
+        },
+        "failures": [],
+        "failures_stopping": [],
+        "dropped_datasets": {},
+        "added_failure_scope": "model x dataset",
+        "fatal": true,
+        "applied": true
+      },
+      "w1": {
+        "passes": 50,
+        "groups": {
+          "worldmedqa_v:EN_EN": {
+            "rows": 25,
+            "letter_mass_mean": 0.9458737703951735,
+            "alt_spelling_mass_mean": 0.00020960093580452025
+          },
+          "worldmedqa_v:PT_PT": {
+            "rows": 25,
+            "letter_mass_mean": 0.9445969325107981,
+            "alt_spelling_mass_mean": 5.6862658403469696e-05
+          }
+        },
+        "failures": [],
+        "failures_stopping": [],
+        "dropped_datasets": {},
+        "added_failure_scope": "model x dataset",
+        "fatal": true,
+        "applied": true
+      }
+    }
+  },
+  "early_dropped_datasets_stats": {},
+  "checks_decided": true,
+  "check_failures": [],
+  "check_failures_stopping": [],
+  "dropped_model_datasets": {},
+  "added_failure_scope": "model x dataset",
+  "checks_note": "all checks decided on the complete run",
+  "gates": {
+    "bundle_content_id": "566cad35b46b50a0",
+    "prep_pairing_gates_failed": [
+      "min_clean_closed_pairs"
+    ],
+    "prep_gates_accepted": [
+      "min_clean_closed_pairs"
+    ],
+    "prep_gates_accepted_by": [
+      "D12"
+    ],
+    "prep_gates_not_accepted": [],
+    "development_build": false,
+    "development_reasons": [],
+    "evidence_files": [
+      "gates/evidence/internvl3_8b__stateless.json",
+      "gates/evidence/llava_med_7b__stateless.json",
+      "gates/evidence/llava_next_7b__stateless.json",
+      "gates/evidence/medgemma_4b__pilot.json",
+      "gates/evidence/medgemma_4b__stateless.json",
+      "gates/evidence/qwen3_vl_8b__pilot.json",
+      "gates/evidence/qwen3_vl_8b__repro.json",
+      "gates/evidence/qwen3_vl_8b__stateless.json"
+    ],
+    "evidence_problems": [],
+    "override_reason": null,
+    "pilot_models": [
+      "qwen3_vl_8b",
+      "medgemma_4b"
+    ],
+    "pilot_gates_accepted": [
+      {
+        "gate": "pilot_decline_rate:medgemma_4b",
+        "model_key": "medgemma_4b",
+        "evidence": "gates/evidence/medgemma_4b__pilot.json",
+        "status": "failed",
+        "values": {
+          "model_key": "medgemma_4b",
+          "decline_rate": 0.02631578947368421,
+          "rows": 76,
+          "n_declined": 2,
+          "range": [
+            0.2,
+            0.95
+          ],
+          "summary_sha256": "c644e0704123306c82761623eabf6eac2852928f2dff50f109383c6750fe6749",
+          "bundle_content_id": "72209f075bf34e36",
+          "item_files_sha256": {
+            "eval_items.csv": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee"
+          }
+        },
+        "failure": "pilot: decline rate 0.0263 (EN_EN and ZH_ZH pooled, 76 rows) outside [0.2, 0.95]: the study stops (design_v1.tex, Unanswerable items)",
+        "accepted_by": [
+          "D17"
+        ],
+        "decisions": {
+          "D17": {
+            "id": "D17",
+            "status": "confirmed by user decision",
+            "date": "2026-11-11",
+            "timing": "user decision after the medgemma_4b pilot on bundle 72209f075bf34e36 (runner 1.5.0) and before any main, fp16_control or added run",
+            "topic": "failed pilot decline-rate gate of medgemma_4b accepted",
+            "what": "the pilot decline-rate gate of medgemma_4b failed on bundle 72209f075bf34e36 (runner 1.5.0): 2 of 76 answers on the masked items (EN_EN and ZH_ZH pooled) were declines, a decline rate of 0.02631578947368421, outside the pre-registered range [0.20, 0.95], which stays unchanged. The user accepts continuing (option A) as a reported deviation, in the same way as D12 accepted the failed pairing gate: the gate keeps status 'failed' and its values everywhere (the pilot summary.json is not edited; the bundle's GATE_DECISIONS.txt, code/SPEC.md and the Kaggle runbook list it as failed and accepted by D17); the study continues with all main runs, fp16_control and the added runs; H1a, H1b, H2 and H4 (answerable items) are not affected; H3 is already descriptive only (D13); MedGemma's near-zero decline rate on the masked items is reported as a finding and its EN-ZH decline comparison is not interpreted (floor). The acceptance is narrow: only this gate, only medgemma_4b, only the pilot summary with the values and sha256 in gate_values_at_decision; any other pilot failure (an incomplete run, any other or additional check failure, another model, other values, a missing or different instruction line, a different item file) is still refused"
+          }
+        }
+      }
+    ],
+    "pilot_gates_accepted_by": [
+      "D17"
+    ],
+    "prompt_instruction_line": "Answer with the option's letter from the given choices directly."
+  },
+  "input_limits_status": {
+    "status": "confirmed",
+    "datasets_other_than_slake": [
+      "dermavqa",
+      "jmmmu",
+      "worldmedqa_v",
+      "woundcarevqa"
+    ]
+  },
+  "prompt_instruction_line": "Answer with the option's letter from the given choices directly.",
+  "prompt_instruction_line_sha1": "05d40751f3951f98f58cab3ce30aa8e9fef7444e",
+  "prompt_instruction_line_decision": "D16",
+  "session_hours": 4.651307729880015,
+  "multi_gpu": {
+    "n_gpus_setting": "auto",
+    "visible_gpus": 2,
+    "n_workers": 2,
+    "cpu_test_workers": null,
+    "runner_version": "1.5.1",
+    "n_workers_started": 2,
+    "assignment_rule": "round-robin by item: the items with passes left, in task order, item k -> worker k mod n; every condition of an item on the same worker; resumed sessions re-split the items with keys left",
+    "assignment": [
+      {
+        "worker": 0,
+        "gpu_index": 0,
+        "gpu_name": "Tesla T4",
+        "items": 1586,
+        "passes": 3240
+      },
+      {
+        "worker": 1,
+        "gpu_index": 1,
+        "gpu_name": "Tesla T4",
+        "items": 1586,
+        "passes": 3240
+      }
+    ],
+    "consolidated_earlier_shards": {
+      "earlier_shards": 0
+    },
+    "workers": [
+      {
+        "worker": 0,
+        "gpu_index": 0,
+        "gpu_name": "Tesla T4",
+        "items": 1586,
+        "passes_assigned": 3240,
+        "pid": 233,
+        "exit_code": 0,
+        "state": "finished",
+        "started_at": 1794529539.4078853,
+        "loaded_at": 1794529608.2525156,
+        "ended_at": 1794543651.8482382,
+        "wall_seconds": 14112.440352916718,
+        "load_seconds": 50.7,
+        "gpu_memory_after_load_gb": 5.73,
+        "peak_gpu_memory_gb": 8.79,
+        "gpu_device_memory_after_load": {
+          "free_gb": 9.17,
+          "total_gb": 15.636,
+          "reserved_gb": 6.34,
+          "max_reserved_gb": 6.34,
+          "max_allocated_gb": 6.277
+        },
+        "gpu_device_memory_at_end": {
+          "free_gb": 0.942,
+          "total_gb": 15.636,
+          "reserved_gb": 14.527,
+          "max_reserved_gb": 14.527,
+          "max_allocated_gb": 8.788
+        },
+        "torch_threads": 2,
+        "cpu_count": 4,
+        "new_rows": 3213,
+        "excluded_new": 27,
+        "stopped_for_time": false,
+        "stop_reason": null,
+        "mean_latency_s": 4.355686077773293,
+        "gpu_seen_by_worker": {
+          "cuda_available": true,
+          "torch": "2.14.1+cu126",
+          "torch_cuda": "12.6",
+          "device_count": 1,
+          "devices": [
+            "Tesla T4"
+          ],
+          "capability": [
+            7,
+            5
+          ],
+          "total_memory_gb": 15.64,
+          "bf16_supported": true
+        },
+        "terminated": false,
+        "killed": false
+      },
+      {
+        "worker": 1,
+        "gpu_index": 1,
+        "gpu_name": "Tesla T4",
+        "items": 1586,
+        "passes_assigned": 3240,
+        "pid": 235,
+        "exit_code": 0,
+        "state": "finished",
+        "started_at": 1794529539.413085,
+        "loaded_at": 1794529662.2713182,
+        "ended_at": 1794545803.4878688,
+        "wall_seconds": 16264.074783802032,
+        "load_seconds": 44.9,
+        "gpu_memory_after_load_gb": 5.73,
+        "peak_gpu_memory_gb": 8.8,
+        "gpu_device_memory_after_load": {
+          "free_gb": 9.17,
+          "total_gb": 15.636,
+          "reserved_gb": 6.34,
+          "max_reserved_gb": 6.34,
+          "max_allocated_gb": 6.277
+        },
+        "gpu_device_memory_at_end": {
+          "free_gb": 5.56,
+          "total_gb": 15.636,
+          "reserved_gb": 9.909,
+          "max_reserved_gb": 9.909,
+          "max_allocated_gb": 8.802
+        },
+        "torch_threads": 2,
+        "cpu_count": 4,
+        "new_rows": 3220,
+        "excluded_new": 20,
+        "stopped_for_time": false,
+        "stop_reason": null,
+        "mean_latency_s": 4.9959110611714195,
+        "gpu_seen_by_worker": {
+          "cuda_available": true,
+          "torch": "2.14.1+cu126",
+          "torch_cuda": "12.6",
+          "device_count": 1,
+          "devices": [
+            "Tesla T4"
+          ],
+          "capability": [
+            7,
+            5
+          ],
+          "total_memory_gb": 15.64,
+          "bf16_supported": true
+        },
+        "terminated": false,
+        "killed": false
+      }
+    ],
+    "merge": {
+      "rows_added": 6433,
+      "skips_added": 0,
+      "excluded_added": 47,
+      "rows_already_in_run_files": 0,
+      "per_shard": {
+        "w0": {
+          "predicted": 3213,
+          "skipped": 0,
+          "excluded": 27,
+          "cut_tails_moved": 0
+        },
+        "w1": {
+          "predicted": 3220,
+          "skipped": 0,
+          "excluded": 20,
+          "cut_tails_moved": 0
+        }
+      }
+    },
+    "workers_wall_seconds": 16281.59660577774
+  }
+}

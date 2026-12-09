@@ -1,0 +1,56 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. H3: decline-rate difference ZH$-$EN (points, 95\% CI)}\par\smallskip
+\begin{tabular}{@{}llrll@{}}
+\toprule
+Analysis & Model & $n_U$ & $\Delta$Decl. [95\% CI] & Diverges \\
+\midrule
+Primary (main set) & Qwen3-VL-8B & 20 & 10.0 [0.0, 22.7] & n/a \\
+Primary (main set) & InternVL3-8B & 20 & $-$5.0 [$-$17.6, 0.0] & n/a \\
+Primary (main set) & LLaVA-NeXT-7B & 20 & 55.0 [33.3, 76.5] & n/a \\
+Primary (main set) & MedGemma-4B & 20 & 0.0 [0.0, 0.0]$^{\dagger}$ & n/a \\
+Primary (main set) & LLaVA-Med & 20 & 30.0 [8.3, 52.9] & n/a \\
+\midrule
+Flagged pairs added back & Qwen3-VL-8B & 21 & 9.5 [0.0, 22.2] & no \\
+Flagged pairs added back & InternVL3-8B & 21 & $-$4.8 [$-$16.7, 0.0] & no \\
+Flagged pairs added back & LLaVA-NeXT-7B & 21 & 57.1 [35.7, 78.3] & no \\
+Flagged pairs added back & MedGemma-4B & 21 & 0.0 [0.0, 0.0]$^{\dagger}$ & no \\
+Flagged pairs added back & LLaVA-Med & 21 & 28.6 [7.7, 50.0] & no \\
+\midrule
+Masked share below 0.01 & Qwen3-VL-8B & 0 & n/a & n/a \\
+Masked share below 0.01 & InternVL3-8B & 0 & n/a & n/a \\
+Masked share below 0.01 & LLaVA-NeXT-7B & 0 & n/a & n/a \\
+Masked share below 0.01 & MedGemma-4B & 0 & n/a & n/a \\
+Masked share below 0.01 & LLaVA-Med & 0 & n/a & n/a \\
+\midrule
+Outside-mass items removed & Qwen3-VL-8B & 20 & 10.0 [0.0, 22.7] & no \\
+Outside-mass items removed & InternVL3-8B & 20 & $-$5.0 [$-$17.6, 0.0] & no \\
+Outside-mass items removed & LLaVA-NeXT-7B & 20 & 55.0 [33.3, 76.5] & no \\
+Outside-mass items removed & MedGemma-4B & 20 & 0.0 [0.0, 0.0]$^{\dagger}$ & no \\
+Outside-mass items removed & LLaVA-Med & 20 & 30.0 [8.3, 52.9] & no \\
+\midrule
+Silhouette-cue items (own subset)$^{\S}$ & Qwen3-VL-8B & 17 & $-$11.8 [$-$29.4, 0.0] & n/a \\
+Silhouette-cue items (own subset)$^{\S}$ & InternVL3-8B & 17 & 5.9 [0.0, 20.0] & n/a \\
+Silhouette-cue items (own subset)$^{\S}$ & LLaVA-NeXT-7B & 17 & 29.4 [8.3, 53.3] & n/a \\
+Silhouette-cue items (own subset)$^{\S}$ & MedGemma-4B & 17 & 11.8 [0.0, 29.2]$^{\dagger}$ & n/a \\
+Silhouette-cue items (own subset)$^{\S}$ & LLaVA-Med & 17 & 5.9 [0.0, 20.0] & n/a \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Image-level against item-level tests ($p$-values)}\par\smallskip
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+Model & H1a image & H1a item & H1b image & H1b item & SE ratio & H1c image & H1c item & Holm differs \\
+\midrule
+Qwen3-VL-8B & 0.0004 & 0.0005 & 0.0040 & 0.0025 & 1.05 & 0.0052 & 0.0050 & no \\
+InternVL3-8B & 0.0006 & 0.0004 & $<$0.0001 & $<$0.0001 & 0.97 & 0.7242 & 0.7297 & no \\
+LLaVA-NeXT-7B & 0.0170 & 0.0478 & $<$0.0001 & $<$0.0001 & 0.90 & 0.1702 & 0.2005 & no \\
+MedGemma-4B & 0.0002 & $<$0.0001 & $<$0.0001 & $<$0.0001 & 1.00 & 0.0172 & 0.0205 & no \\
+LLaVA-Med & $<$0.0002 & $<$0.0001 & 0.0009 & 0.0012 & 0.96 & $<$0.0002 & $<$0.0001 & no \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity analyses for the descriptive H3 (no test, Section~\ref{sec:res-deviations}: estimates and 95\% intervals only), and the image-level tests of the design against tests that treat items as independent (McNemar for H1a, the item-level $t$-test for H1b, for H1c a $z$-test of the AUROC difference with a leave-one-item-out jackknife standard error, which needs no random draw; H3 has no test at either level). \emph{SE ratio}: image-level over item-level standard error of $\bar d$. \emph{Holm differs}: whether Holm's method over the models on the item-level $p$-values gives another decision than on the image-level ones (H1a; H1b, test of $\mu_d = 0$; H1c). \emph{Masked share below 0.01}: no main-set masked item has a masked share below 0.01 (the smallest is 0.0105), so the row is empty; 1 silhouette-cue item (smallest share 0.0088) lies below it. $^{\S}$: masked items whose question asks about the masked organ's position, side, size or shape; the black mask outline can answer them, so they are out of the main set and are described here as their own subset. $^{\dagger}$: not interpreted (floor): the pilot decline-rate gate of MedGemma-4B failed and was accepted (Section~\ref{sec:res-deviations}); its EN--ZH decline comparison on the masked items is not interpreted. Observed declines of MedGemma-4B: 0 of 20 main-set masked items in EN--EN and 0 of 20 in ZH--ZH; 2 of 76 answers in the pilot (all masked twins, EN--EN and ZH--ZH pooled); 0, 3, 1 and 2 of 17 silhouette-cue items in EN--EN, EN--ZH, ZH--EN and ZH--ZH.}
+\label{tab:res-sensitivity-h3}
+\end{table*}

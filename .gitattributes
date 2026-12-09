@@ -1,0 +1,6 @@
+# keep every file byte for byte: the study checks sha256 values of its config and item files
+* -text
+
+# data and outputs of the study, not source code
+data/** linguist-generated
+results/** linguist-generated

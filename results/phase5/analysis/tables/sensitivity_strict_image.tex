@@ -1,0 +1,71 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. H1a and H1b (with TOST) on the strict-image subset (points)}\par\smallskip
+\begin{tabular}{@{}lrrlllllrl@{}}
+\toprule
+Model & $n$ & $J$ & $\Delta$Acc [95\% CI] & $p$ & Holm & $\bar d$ [95\% CI] & $p$ & TOST $p$ & Class \\
+\midrule
+Qwen3-VL-8B & 1124 & 139 & 3.9 [2.2, 5.7] & $<$0.0002 & yes & $-$3.4 [$-$5.4, $-$1.5] & 0.0006 & 0.0557 & different; not important \\
+InternVL3-8B & 1124 & 139 & $-$0.4 [$-$1.8, 1.1] & 0.6564 & no & 1.2 [$-$0.3, 2.7] & 0.1044 & $<$0.0001 & equivalent; H1a cond. not met \\
+LLaVA-NeXT-7B & 1124 & 139 & 4.5 [2.0, 7.1] & 0.0002 & yes & $-$7.0 [$-$9.8, $-$4.3] & $<$0.0001 & 0.9263 & different; not important \\
+MedGemma-4B & 1124 & 139 & $-$1.9 [$-$3.7, $-$0.1] & 0.0432 & no & 2.1 [0.3, 3.9] & 0.0228 & 0.0008 & equivalent; H1a cond. not met \\
+LLaVA-Med & 1124 & 139 & $-$11.7 [$-$14.2, $-$9.3] & $<$0.0002 & yes & $-$0.4 [$-$3.0, 2.2] & 0.7562 & 0.0003 & equivalent; H1a cond. met \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. H1c (AUROC difference, paired image bootstrap) and H4 on the strict-image subset}\par\smallskip
+\begin{tabular}{@{}llrlrl@{}}
+\toprule
+Model & $\Delta$AUROC [95\% CI] & $p$ & Holm & H4 $p$ & Holm \\
+\midrule
+Qwen3-VL-8B & $-$0.035 [$-$0.064, $-$0.007] & 0.0166 & yes & 0.7870 & no \\
+InternVL3-8B & 0.002 [$-$0.024, 0.028] & 0.8906 & no & 0.9603 & no \\
+LLaVA-NeXT-7B & 0.019 [$-$0.015, 0.053] & 0.2852 & no & 0.9992 & no \\
+MedGemma-4B & $-$0.043 [$-$0.076, $-$0.011] & 0.0088 & yes & 0.0795 & no \\
+LLaVA-Med & $-$0.079 [$-$0.112, $-$0.047] & $<$0.0002 & yes & 1.0000 & no \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{C. H2 contrasts and the interaction on the strict-image subset (points; $p$, Holm over ten tests each)}\par\smallskip
+\begin{tabular}{@{}lrllllll@{}}
+\toprule
+Model & $n$ & $\bar q$ ($c$) & $\bar a$ ($c$) & $\bar m$ ($c$) & $\bar q$ ($g$) & $\bar a$ ($g$) & $\bar m$ ($g$) \\
+\midrule
+Qwen3-VL-8B & 1124 & 1.2 (0.0867, no) & 2.7 ($<$0.0001, yes) & $-$0.7 (0.1458, no) & $-$1.6 (0.0598, no) & $-$1.9 (0.0003, yes) & 1.4 (0.0069, no) \\
+InternVL3-8B & 1124 & 0.8 (0.1878, no) & $-$1.1 (0.0576, no) & 0.0 (0.9141, no) & $-$0.8 (0.1638, no) & 2.1 (0.0007, yes) & 0.0 (0.9970, no) \\
+LLaVA-NeXT-7B & 1124 & 13.3 ($<$0.0001, yes) & $-$8.8 ($<$0.0001, yes) & 0.1 (0.8636, no) & $-$14.8 ($<$0.0001, yes) & 7.8 ($<$0.0001, yes) & $-$1.4 (0.0173, no) \\
+MedGemma-4B & 1124 & $-$1.1 (0.1336, no) & $-$0.8 (0.1200, no) & 0.5 (0.1637, no) & 1.2 (0.0813, no) & 0.9 (0.1178, no) & $-$0.4 (0.2806, no) \\
+LLaVA-Med & 1124 & $-$6.2 ($<$0.0001, yes) & $-$5.5 ($<$0.0001, yes) & $-$1.4 (0.0520, no) & 1.5 (0.1032, no) & $-$1.9 (0.0318, no) & 2.6 (0.0006, yes) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{D. Power of the subset (MDE in points at $\alpha = 0.05$ / at Holm's strictest level; H2 at 0.005; TOST power at $\mu_d = 0$)}\par\smallskip
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Model & MDE H1a = H1b plan. & MDE H2 plan. & TOST power plan. & MDE H1a obs. & MDE H1b obs. & TOST power obs. \\
+\midrule
+Qwen3-VL-8B & 4.3 / 5.3 & 5.7 & 0.886 / 0.632 & 2.5 / 3.1 & 2.7 / 3.3 & 0.999 / 0.994 \\
+InternVL3-8B & 4.3 / 5.3 & 5.7 & 0.886 / 0.632 & 2.0 / 2.4 & 2.1 / 2.6 & 1.000 / 1.000 \\
+LLaVA-NeXT-7B & 4.3 / 5.3 & 5.7 & 0.886 / 0.632 & 3.8 / 4.7 & 4.0 / 4.9 & 0.947 / 0.790 \\
+MedGemma-4B & 4.3 / 5.3 & 5.7 & 0.886 / 0.632 & 2.6 / 3.2 & 2.6 / 3.2 & 1.000 / 0.999 \\
+LLaVA-Med & 4.3 / 5.3 & 5.7 & 0.886 / 0.632 & 3.7 / 4.6 & 3.7 / 4.5 & 0.973 / 0.873 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{E. Estimates that diverge from the main set}\par\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model & Diverging estimates \\
+\midrule
+Qwen3-VL-8B & none \\
+InternVL3-8B & H1a, H1b, H2 $\bar q$ (correctness), H2 $\bar q$ (gap), H4 $\Delta$ ZH \\
+LLaVA-NeXT-7B & H1a, H2 $\bar q$ (correctness), H2 $\bar q$ (gap) \\
+MedGemma-4B & H2 $\bar a$ (correctness), H2 $\bar a$ (gap) \\
+LLaVA-Med & H1a, H1b, H2 $\bar a$ (correctness), H2 $\bar a$ (gap), H4 $\Delta$ EN, H4 $\Delta$ ZH \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity analysis on the strict-image subset: the answerable main-set items of the images that pass the original image-level pairing rule (equal question counts and the same question-type and answer-type sequences in both languages). The tests repeat those of Tables~\ref{tab:res-rq1}, \ref{tab:res-rq2} and \ref{tab:res-rq4} with their own Holm families over the models; the decisions of the study are those of the main set. Panel E lists the estimates with the opposite sign of the main estimate or outside its 95\% interval, among H1a, H1b, H1c, the H2 contrasts $\bar q$ and $\bar a$ and the interaction $\bar m$ (each for correctness and the gap), and the two H4 risk differences $\Delta$ EN and $\Delta$ ZH (agreement minus the EN or the ZH confidence baseline). In panel D, \emph{plan.} is the design's formula with its planning values ($s = 0.158$, $\rho = 0.1$, SD($d$) $= \sqrt{s}$) at the subset's $n$ and $J$, and \emph{obs.} the same formula with the values observed after the run (not part of the design, for comparison only).}
+\label{tab:res-strict-image}
+\end{table*}

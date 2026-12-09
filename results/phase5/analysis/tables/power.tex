@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. The design's formula with its planning values ($s = 0.158$, $\rho = 0.1$, SD($d$) $= \sqrt{s}$) at the real $n$ and $J$}\par\smallskip
+\begin{tabular}{@{}lrrrrllllrrl@{}}
+\toprule
+Model & $n$ & $J$ & $b$ & DEFF & MDE H1a & MDE H1b & MDE H2 & TOST power & MDE H3 & H1c half-w. & H4 half-w. EN / ZH \\
+\midrule
+Qwen3-VL-8B & 1866 & 302 & 6.18 & 1.518 & 3.2 / 3.9 & 3.2 / 3.9 & 4.1 & 0.994 / 0.963 & 25.3 & 0.0210 & 0.0078 / 0.0090 \\
+InternVL3-8B & 1866 & 302 & 6.18 & 1.518 & 3.2 / 3.9 & 3.2 / 3.9 & 4.1 & 0.994 / 0.963 & 25.3 & 0.0215 & 0.0089 / 0.0095 \\
+LLaVA-NeXT-7B & 1866 & 302 & 6.18 & 1.518 & 3.2 / 3.9 & 3.2 / 3.9 & 4.1 & 0.994 / 0.963 & 25.3 & 0.0264 & 0.0250 / 0.0273 \\
+MedGemma-4B & 1866 & 302 & 6.18 & 1.518 & 3.2 / 3.9 & 3.2 / 3.9 & 4.1 & 0.994 / 0.963 & 25.3 & 0.0233 & 0.0092 / 0.0098 \\
+LLaVA-Med & 1866 & 302 & 6.18 & 1.518 & 3.2 / 3.9 & 3.2 / 3.9 & 4.1 & 0.994 / 0.963 & 25.3 & 0.0272 & 0.0187 / 0.0172 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Computed after the run from the observed values (for comparison only)}\par\smallskip
+\begin{tabular}{@{}lrrlrrlll@{}}
+\toprule
+Model & $s$ obs. & $\rho$ obs. & MDE H1a obs. & SD($d$) & $\rho_d$ obs. & MDE H1b obs. & MDE H2 obs. ($c$: $q$ / $a$; $g$: $q$ / $a$) & TOST power obs. \\
+\midrule
+Qwen3-VL-8B & 0.098 & 0.005 & 2.0 / 2.5 & 32.5 & 0.012 & 2.2 / 2.7 & 2.0 / 1.6; 2.1 / 1.6 & 1.000 / 1.000 \\
+InternVL3-8B & 0.099 & 0.014 & 2.1 / 2.6 & 32.0 & 0.026 & 2.2 / 2.7 & 1.9 / 1.9; 1.9 / 2.0 & 1.000 / 1.000 \\
+LLaVA-NeXT-7B & 0.242 & $-$0.048 & 2.8 / 3.4 & 50.0 & $-$0.033 & 3.0 / 3.6 & 2.7 / 2.6; 2.9 / 2.6 & 0.998 / 0.987 \\
+MedGemma-4B & 0.105 & 0.009 & 2.2 / 2.6 & 32.2 & 0.006 & 2.1 / 2.6 & 2.1 / 1.8; 2.1 / 1.9 & 1.000 / 1.000 \\
+LLaVA-Med & 0.244 & $-$0.008 & 3.1 / 3.8 & 47.2 & $-$0.007 & 3.0 / 3.7 & 2.3 / 2.9; 2.4 / 3.0 & 0.998 / 0.985 \\
+\bottomrule
+\end{tabular}
+\caption{Sample size and power recomputed for the real $n$ and $J$, which differ from the plan (Section~\ref{sec:res-deviations}). Panel A applies the formula of the design, $(z_{1-\alpha/2} + z_{0.8})\sqrt{s\,\mathrm{DEFF}/n}$ with $\mathrm{DEFF} = 1 + (b - 1)\rho$ and $b = n/J$, with its planning values at the real $n$ and $J$; for the planned $n = 3{,}080$ on $J = 280$ images the same formula gives 2.8 / 3.5 points for H1a and H1b, 3.7 points for H2 at 0.005 and a TOST power of 0.999 / 0.991. Panel B uses the values observed after the run instead (the share $s$ of items whose correctness differs, the intraclass correlations $\rho$ of the item differences, SD($d$), and for the TOST power the observed image-level standard error of $\bar d$); it is not part of the design and is given for comparison only. MDEs are in points at power 0.8, at $\alpha = 0.05$ / at Holm's strictest level over the models; H2 at 0.005, the first level of its ten tests; TOST power at $\mu_d = 0$ at $\alpha = 0.05$ / at Holm's strictest level. \emph{MDE H3}: at $\alpha = 0.05$ only, on the main-set masked items; H3 is descriptive (Section~\ref{sec:res-deviations}) and in no Holm family. For H1c and H4 the half-widths of the 95\% intervals are given (H4: risk difference of agreement against the EN / ZH confidence baseline). SD($d$) is in points.}
+\label{tab:res-power}
+\end{table*}

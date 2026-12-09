@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/slake/imgs/
+data/slake/*.json
+data/slake/imgs.zip
+data/added/raw/
+data/added/extracted/
+data/added/bundle_images/
+data/added/eval_items_added.csv

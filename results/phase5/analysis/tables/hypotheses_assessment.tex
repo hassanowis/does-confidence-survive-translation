@@ -1,0 +1,64 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Hyp. & Model & Estimate [95\% CI] & $p$ & Holm rejects & Verdict & Strict-image subset [95\% CI]; Holm \\
+\midrule
+H1a & Qwen3-VL-8B & $\Delta$Acc 2.6 [1.1, 4.0] & 0.0004 & yes (0.0167) & Supported & 3.9 [2.2, 5.7]; yes \\
+H1a & InternVL3-8B & $\Delta$Acc $-$2.6 [$-$4.0, $-$1.3] & 0.0006 & yes (0.0250) & Supported & $-$0.4 [$-$1.8, 1.1]; no \\
+H1a & LLaVA-NeXT-7B & $\Delta$Acc 2.3 [0.4, 4.2] & 0.0170 & yes (0.0500) & Supported & 4.5 [2.0, 7.1]; yes \\
+H1a & MedGemma-4B & $\Delta$Acc $-$3.0 [$-$4.5, $-$1.5] & 0.0002 & yes (0.0125) & Supported & $-$1.9 [$-$3.7, $-$0.1]; no \\
+H1a & LLaVA-Med & $\Delta$Acc $-$15.6 [$-$17.7, $-$13.7] & $<$0.0002 & yes (0.0100) & Supported & $-$11.7 [$-$14.2, $-$9.3]; yes \\
+\midrule
+H1b & Qwen3-VL-8B & $\bar d$ $-$2.3 [$-$3.8, $-$0.7] & 0.0040 & yes / yes & Supported; within margin; H1a cond. not met & $-$3.4 [$-$5.4, $-$1.5]; different; not important \\
+H1b & InternVL3-8B & $\bar d$ 3.2 [1.8, 4.6] & $<$0.0001 & yes / yes & Supported; within margin; H1a cond. not met & 1.2 [$-$0.3, 2.7]; equivalent; H1a cond. not met \\
+H1b & LLaVA-NeXT-7B & $\bar d$ $-$5.3 [$-$7.3, $-$3.2] & $<$0.0001 & yes / no & Supported (different); not important & $-$7.0 [$-$9.8, $-$4.3]; different; not important \\
+H1b & MedGemma-4B & $\bar d$ 3.0 [1.5, 4.4] & $<$0.0001 & yes / yes & Supported; within margin; H1a cond. not met & 2.1 [0.3, 3.9]; equivalent; H1a cond. not met \\
+H1b & LLaVA-Med & $\bar d$ 3.5 [1.5, 5.6] & 0.0009 & yes / no & Supported (different); not important & $-$0.4 [$-$3.0, 2.2]; equivalent; H1a cond. met \\
+\midrule
+H1c & Qwen3-VL-8B & $\Delta$AUROC $-$0.029 [$-$0.050, $-$0.008] & 0.0052 & yes (0.0125) & Supported & $-$0.035 [$-$0.064, $-$0.007]; yes \\
+H1c & InternVL3-8B & $\Delta$AUROC 0.004 [$-$0.017, 0.026] & 0.7242 & no (0.0500) & Not supported & 0.002 [$-$0.024, 0.028]; no \\
+H1c & LLaVA-NeXT-7B & $\Delta$AUROC 0.019 [$-$0.008, 0.045] & 0.1702 & no (0.0250) & Not supported & 0.019 [$-$0.015, 0.053]; no \\
+H1c & MedGemma-4B & $\Delta$AUROC $-$0.028 [$-$0.052, $-$0.005] & 0.0172 & no (0.0167) & Not supported & $-$0.043 [$-$0.076, $-$0.011]; yes \\
+H1c & LLaVA-Med & $\Delta$AUROC $-$0.068 [$-$0.095, $-$0.041] & $<$0.0002 & yes (0.0100) & Supported & $-$0.079 [$-$0.112, $-$0.047]; yes \\
+\midrule
+H2a & Qwen3-VL-8B & $\bar q$ (c) 0.3 [$-$0.8, 1.4] & 0.6266 & no & Not supported & 1.2 [$-$0.2, 2.7]; no \\
+H2a & Qwen3-VL-8B & $\bar q$ (g) $-$0.9 [$-$2.1, 0.3] & 0.1563 & no & Not supported & $-$1.6 [$-$3.2, 0.1]; no \\
+H2a & InternVL3-8B & $\bar q$ (c) $-$0.6 [$-$1.6, 0.3] & 0.2008 & no & Not supported & 0.8 [$-$0.4, 1.9]; no \\
+H2a & InternVL3-8B & $\bar q$ (g) 0.4 [$-$0.6, 1.3] & 0.4409 & no & Not supported & $-$0.8 [$-$2.0, 0.3]; no \\
+H2a & LLaVA-NeXT-7B & $\bar q$ (c) 10.5 [9.1, 12.0] & $<$0.0001 & yes & Supported & 13.3 [11.5, 15.2]; yes \\
+H2a & LLaVA-NeXT-7B & $\bar q$ (g) $-$12.7 [$-$14.2, $-$11.1] & $<$0.0001 & yes & Supported (average effect; interaction shown) & $-$14.8 [$-$16.8, $-$12.8]; yes \\
+H2a & MedGemma-4B & $\bar q$ (c) $-$0.8 [$-$1.9, 0.4] & 0.1841 & no & Not supported (average effect; interaction shown) & $-$1.1 [$-$2.5, 0.3]; no \\
+H2a & MedGemma-4B & $\bar q$ (g) 0.8 [$-$0.3, 1.9] & 0.1498 & no & Not supported (average effect; interaction shown) & 1.2 [$-$0.2, 2.6]; no \\
+H2a & LLaVA-Med & $\bar q$ (c) $-$6.1 [$-$7.4, $-$4.8] & $<$0.0001 & yes & Supported & $-$6.2 [$-$7.9, $-$4.5]; yes \\
+H2a & LLaVA-Med & $\bar q$ (g) 1.8 [0.5, 3.1] & 0.0067 & yes & Supported (average effect; interaction shown) & 1.5 [$-$0.3, 3.2]; no \\
+\midrule
+H2b & Qwen3-VL-8B & $\bar a$ (c) 2.3 [1.4, 3.2] & $<$0.0001 & yes & Supported & 2.7 [1.6, 3.7]; yes \\
+H2b & Qwen3-VL-8B & $\bar a$ (g) $-$1.4 [$-$2.3, $-$0.6] & 0.0013 & yes & Supported & $-$1.9 [$-$2.9, $-$0.9]; yes \\
+H2b & InternVL3-8B & $\bar a$ (c) $-$2.0 [$-$3.0, $-$1.0] & 0.0001 & yes & Supported & $-$1.1 [$-$2.3, 0.0]; no \\
+H2b & InternVL3-8B & $\bar a$ (g) 2.8 [1.8, 3.9] & $<$0.0001 & yes & Supported & 2.1 [0.9, 3.2]; yes \\
+H2b & LLaVA-NeXT-7B & $\bar a$ (c) $-$8.2 [$-$9.7, $-$6.8] & $<$0.0001 & yes & Supported & $-$8.8 [$-$10.7, $-$6.9]; yes \\
+H2b & LLaVA-NeXT-7B & $\bar a$ (g) 7.4 [6.0, 8.9] & $<$0.0001 & yes & Supported (average effect; interaction shown) & 7.8 [5.8, 9.8]; yes \\
+H2b & MedGemma-4B & $\bar a$ (c) $-$2.3 [$-$3.2, $-$1.3] & $<$0.0001 & yes & Supported (average effect; interaction shown) & $-$0.8 [$-$1.8, 0.2]; no \\
+H2b & MedGemma-4B & $\bar a$ (g) 2.1 [1.2, 3.1] & $<$0.0001 & yes & Supported (average effect; interaction shown) & 0.9 [$-$0.2, 2.0]; no \\
+H2b & LLaVA-Med & $\bar a$ (c) $-$9.6 [$-$11.1, $-$8.1] & $<$0.0001 & yes & Supported & $-$5.5 [$-$7.1, $-$3.9]; yes \\
+H2b & LLaVA-Med & $\bar a$ (g) 1.7 [0.2, 3.2] & 0.0269 & yes & Supported (average effect; interaction shown) & $-$1.9 [$-$3.6, $-$0.2]; no \\
+\midrule
+H3 & Qwen3-VL-8B & $\Delta$Decl. 10.0 [0.0, 22.7] & none & not tested & Descriptive only & not in the subset analysis \\
+H3 & InternVL3-8B & $\Delta$Decl. $-$5.0 [$-$17.6, 0.0] & none & not tested & Descriptive only & not in the subset analysis \\
+H3 & LLaVA-NeXT-7B & $\Delta$Decl. 55.0 [33.3, 76.5] & none & not tested & Descriptive only & not in the subset analysis \\
+H3 & MedGemma-4B & $\Delta$Decl. 0.0 [0.0, 0.0]$^{\dagger}$ & none & not tested & Descriptive only; not interpreted (floor) & not in the subset analysis \\
+H3 & LLaVA-Med & $\Delta$Decl. 30.0 [8.3, 52.9] & none & not tested & Descriptive only & not in the subset analysis \\
+\midrule
+H4 & Qwen3-VL-8B & max $\Delta$risk 0.001 [$-$0.008, 0.010] & 0.5914 & no (0.0125) & Not supported & max $\Delta$risk 0.004 [$-$0.007, 0.014]; no \\
+H4 & InternVL3-8B & max $\Delta$risk 0.007 [$-$0.001, 0.017] & 0.9661 & no (0.0167) & Not supported & max $\Delta$risk 0.007 [$-$0.001, 0.016]; no \\
+H4 & LLaVA-NeXT-7B & max $\Delta$risk 0.049 [0.023, 0.073] & 1.0000 & no (0.0250) & Not supported & max $\Delta$risk 0.057 [0.021, 0.085]; no \\
+H4 & MedGemma-4B & max $\Delta$risk 0.000 [$-$0.008, 0.010] & 0.5870 & no (0.0100) & Not supported & max $\Delta$risk $-$0.008 [$-$0.020, 0.003]; no \\
+H4 & LLaVA-Med & max $\Delta$risk 0.079 [0.060, 0.098] & 1.0000 & no (0.0500) & Not supported & max $\Delta$risk 0.058 [0.035, 0.081]; no \\
+\bottomrule
+\end{tabular}
+\caption{Assessment of the hypotheses against the findings, per model. Shares are in percentage points. The decision is Holm's method over the models (over ten tests for H2a and H2b); for H1b the two columns are the test of $\mu_d = 0$ and the equivalence test against $\pm 5$ points. A test that does not reject is not evidence of no effect: its interval shows the effects the data still allow. H3 is described only (no $p$-value, no Holm family, no verdict): too few masked items remain (Section~\ref{sec:res-deviations}). \emph{Strict-image subset}: the same test on the images that pass the original pairing rule, with its own Holm families (sensitivity analysis; the pairing gate of 500 clean natively closed pairs failed and was accepted, Section~\ref{sec:res-deviations}; the decisions are those of the main set). \emph{Holm rejects} gives the level the $p$-value was compared with in brackets. For H4 the estimate is the larger of the two risk differences (agreement minus a confidence baseline) with its 95\% interval. \emph{Average effect; interaction shown}: the interaction $\bar m$ of that measure is shown, so the effect is read through the four comparisons that change one language at a time (Table~\ref{tab:res-rq2}). $^{\dagger}$: not interpreted (floor): the pilot decline-rate gate of MedGemma-4B failed and was accepted (Section~\ref{sec:res-deviations}); its EN--ZH decline comparison on the masked items is not interpreted. Observed declines of MedGemma-4B: 0 of 20 main-set masked items in EN--EN and 0 of 20 in ZH--ZH; 2 of 76 answers in the pilot (all masked twins, EN--EN and ZH--ZH pooled); 0, 3, 1 and 2 of 17 silhouette-cue items in EN--EN, EN--ZH, ZH--EN and ZH--ZH.}
+\label{tab:res-assessment}
+\end{table*}

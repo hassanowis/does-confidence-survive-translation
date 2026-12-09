@@ -1,0 +1,292 @@
+{
+  "task": "R1: independent second review of the WoundcareVQA Chinese stem and option labels (decision D10)",
+  "date": "2026-11-09",
+  "reviewer": "second independent model review (blind to the drafter's reasoning), no human reader",
+  "proposed_review_block_for_labels_file": {
+    "status": "two_independent_model_reviews_no_human",
+    "reviewer": "two independent model reviews (first pass = drafting agent during the build, second = blind review R1), no human reader",
+    "date": "2026-11-09",
+    "notes": "Second review: 31 of 32 Chinese strings ok, 1 changed (drainage_type.purulent: 'tan' rendered as 棕褐色 (dark brown) -> 黄褐色). Two near-overlaps (tissue_color red_moist/red_granular, drainage_amount scant/minimal) are inherited from the English label set and were left unchanged."
+  },
+  "reviewed_file": "code/added/woundcare_zh_labels.json",
+  "sources_checked": [
+    "data/added/raw/woundcarevqa/osf/woundcarevqa-jbi-2025.pdf (Section 3 'Wound Metadata Classification' prompt; Table B.20 'Used labels')",
+    "data/added/raw/woundcarevqa/osf/data_dictionary.txt (class definitions used as labelling guidelines)",
+    "data/added/raw/woundcarevqa/osf/README_woundcarevqa_dataset.md",
+    "data/added/raw/woundcarevqa/osf/woundcarevqa.json (gold label counts; how the dataset's own nursing/medical translators render wound terms in Chinese)",
+    "code/added/convert_woundcare.py and data/added/eval_items_added.csv (how often each label is shown as an option)"
+  ],
+  "english_check": "The English stem matches the first two sentences of the paper's Section 3 prompt and all 31 English labels match Table B.20 verbatim (checked on a pdftotext extraction of the paper).",
+  "method": "Each Chinese string was judged against the English label shown to the model and against the data-dictionary definition of the class: would a Chinese clinician read it as the same class, is it the standard clinical Chinese term, is it ambiguous, and does it overlap with another option of the same field. Verdict 'change' only where there is a clear reason (decision D10).",
+  "counts": {
+    "zh_strings_reviewed": 32,
+    "stem": 1,
+    "option_labels": 31,
+    "ok": 31,
+    "change": 1,
+    "exact_duplicate_zh_texts_within_a_field": 0,
+    "near_overlaps_within_a_field_introduced_by_translation": 0,
+    "near_overlaps_within_a_field_inherited_from_english": 2
+  },
+  "stem": {
+    "en": "You are a skilled medical doctor reviewing medical images (and associated questions) sent by patients. Classify the wound shown in the image into one of these classes.",
+    "zh_draft": "你是一名经验丰富的医生，正在查看患者发送的医学图像（及相关问题）。请将图像中所示的伤口归入以下类别之一。",
+    "verdict": "ok",
+    "zh_suggested": null,
+    "reason": "Faithful to the paper prompt: 经验丰富 is the idiomatic Chinese for 'skilled' in a role prompt, and 医学图像（及相关问题） and 归入以下类别之一 match 'medical images (and associated questions)' and 'into one of these classes'."
+  },
+  "labels": {
+    "wound_type": {
+      "pressure": {
+        "en": "pressure wound usually over bony prominence",
+        "zh_draft": "压力性伤口，通常位于骨隆突处",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "骨隆突处 is the standard Chinese nursing term for bony prominence, and 压力性伤口 mirrors the English 'pressure wound'; a clinician reads it as 压力性损伤/压疮, so the class is the same."
+      },
+      "arterial": {
+        "en": "arterial wound",
+        "zh_draft": "动脉性伤口",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal and unambiguous; clinical Chinese more often says 动脉性溃疡, but 伤口 keeps the English register and the class does not change."
+      },
+      "venous": {
+        "en": "venous wound",
+        "zh_draft": "静脉性伤口",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal and unambiguous (compare 静脉性溃疡); same class."
+      },
+      "surgical": {
+        "en": "post surgical incisions, flaps, grafts",
+        "zh_draft": "术后切口、皮瓣、植皮",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "术后切口, 皮瓣 and 植皮 are the standard terms for post-surgical incisions, flaps and (skin) grafts; like the English, the label lists examples without the word 'wound'."
+      },
+      "diabetic": {
+        "en": "diabetic wound",
+        "zh_draft": "糖尿病性伤口",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Matches 'diabetic wound'; the more usual 糖尿病足溃疡 would add a location (foot) that the English label does not state."
+      },
+      "traumatic": {
+        "en": "traumatic wound includes skin tears, burns, traumatic injuries",
+        "zh_draft": "创伤性伤口，包括皮肤撕裂伤、烧伤、外伤",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "皮肤撕裂伤 is the standard Chinese term for 'skin tear', 烧伤 is the clinical umbrella term that also covers scalds (烫伤, frequent in the Chinese posts), and 外伤 = traumatic injuries."
+      },
+      "atypical": {
+        "en": "atypical wound, bullous pemphigoid, pyoderma gangrenosum",
+        "zh_draft": "非典型伤口，如大疱性类天疱疮、坏疽性脓皮病",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "大疱性类天疱疮 and 坏疽性脓皮病 are the standard Chinese disease names; 如 (e.g.) only makes explicit that they are examples, as the data dictionary says ('bullous pemphigoid, pyoderma gangrenosum, etc')."
+      },
+      "unknown": {
+        "en": "unknown wound",
+        "zh_draft": "类型不明的伤口",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "'Wound of unclear type' is the natural Chinese for 'unknown wound' in a wound-type list; a literal 未知伤口 would read oddly."
+      }
+    },
+    "wound_thickness": {
+      "stage_I": {
+        "en": "superficial wound, involving only the epidermal layer",
+        "zh_draft": "浅表伤口，仅累及表皮层",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "浅表 and 仅累及表皮层 exactly match 'superficial, involving only the epidermal layer'."
+      },
+      "stage_II": {
+        "en": "partial wound thickness affects the epidermis and may extend into the dermis",
+        "zh_draft": "部分皮层伤口，累及表皮，并可能延伸至真皮",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "部分皮层 is the standard Chinese term for partial thickness (as in 部分皮层缺失 in Chinese pressure-injury staging); the rest is literal."
+      },
+      "stage_III": {
+        "en": "full wound thickness, extends through the dermis and into the adipose tissues",
+        "zh_draft": "全层伤口，穿透真皮并深达脂肪组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "全层 is the standard term for full thickness and 穿透真皮并深达脂肪组织 matches 'through the dermis and into the adipose tissues'."
+      },
+      "stage_IV": {
+        "en": "full wound thickness, extends through the dermis and adipose, exposing muscle, bone, fascia, or tendon",
+        "zh_draft": "全层伤口，穿透真皮和脂肪组织，暴露肌肉、骨骼、筋膜或肌腱",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal and complete; it reads clearly deeper than stage_III, as in the English."
+      },
+      "unstageable": {
+        "en": "full-thickness skin and tissue loss obscured by slough or eschar",
+        "zh_draft": "全层皮肤和组织缺损，被腐肉或焦痂覆盖",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "腐肉 (slough) and 焦痂 (eschar) are the standard wound-care terms and are not confused with 结痂 (an ordinary scab); 覆盖 'covered' is a little weaker than 'obscured' (掩盖), but a clinician reads the unstageable (不可分期) class either way."
+      },
+      "not_applicable": {
+        "en": "not applicable",
+        "zh_draft": "不适用",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Standard rendering of 'not applicable'."
+      }
+    },
+    "tissue_color": {
+      "pink_white": {
+        "en": "pink white tissue color",
+        "zh_draft": "粉白色组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Mirrors the English compound 'pink white'; a clinician reads it as pale-pink new epithelium, the class the data dictionary defines ('pink or pearly white'), and 粉红色或白色组织 would follow the dictionary but not the English label the model sees."
+      },
+      "red_moist": {
+        "en": "red moist tissue color",
+        "zh_draft": "红色湿润组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal; 红色湿润 is how Chinese wound care describes granulating tissue."
+      },
+      "yellow_brown_grey": {
+        "en": "yellow brown grey tissue color",
+        "zh_draft": "黄色、棕色或灰色组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Lists the three slough colours, as the English and the data dictionary ('yellow, brown or grey') do."
+      },
+      "hard_dry_black": {
+        "en": "hard dry black tissue color",
+        "zh_draft": "坚硬、干燥的黑色组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal; reads as necrotic tissue, the class the data dictionary defines."
+      },
+      "red_granular": {
+        "en": "red granular tissue color",
+        "zh_draft": "红色颗粒状组织",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal; Chinese textbooks describe healthy granulation as 鲜红、湿润、颗粒状, so it sits close to red_moist, but the same closeness exists between the English 'red moist' and 'red granular' (the dictionary's hypergranulation is named in neither language)."
+      },
+      "other": {
+        "en": "other tissue color",
+        "zh_draft": "其他组织颜色",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Literal rendering of 'other tissue color'; in a list of colours it reads as 'another tissue colour', and it is no more ambiguous than the English."
+      }
+    },
+    "drainage_amount": {
+      "no_exudate": {
+        "en": "No exudate",
+        "zh_draft": "无渗出液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "无渗出液 = no exudate."
+      },
+      "scant": {
+        "en": "Scant amount of exudate",
+        "zh_draft": "极少量渗出液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "极少量 (very small) correctly ranks scant below minimal, as the data dictionary defines (scant = moist, nothing measurable on the dressing; minimal = under 25% of the bandage)."
+      },
+      "minimal": {
+        "en": "Minimal amount of exudate",
+        "zh_draft": "少量渗出液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "少量 is the standard Chinese grade for a small amount and keeps the scant < minimal order, whereas a literal 微量 (trace) would sound as small as or smaller than 极少量."
+      },
+      "moderate": {
+        "en": "Moderate amount of drainage",
+        "zh_draft": "中等量渗液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "中等量 = moderate amount; 渗液 mirrors the English switch from 'exudate' to 'drainage' and means the same as 渗出液 (the dataset's own translators use both)."
+      },
+      "copious": {
+        "en": "Large or copious amount of drainage",
+        "zh_draft": "大量渗液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "大量 covers both 'large' and 'copious'."
+      },
+      "not_applicable": {
+        "en": "not applicable",
+        "zh_draft": "不适用",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Standard rendering of 'not applicable'."
+      }
+    },
+    "drainage_type": {
+      "sanguineous": {
+        "en": "sanguineous exudate is fresh bleeding",
+        "zh_draft": "血性渗出液，即新鲜出血",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "血性渗出液 is the standard term and 即新鲜出血 = 'is fresh bleeding'."
+      },
+      "serous": {
+        "en": "serous drainage is clear, thin, watery plasma",
+        "zh_draft": "浆液性渗液，为清澈、稀薄、水样的血浆",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "浆液性渗液 is the standard term; 清澈、稀薄、水样的血浆 is literal."
+      },
+      "serosanguinous": {
+        "en": "Serosanguineous exudate contains serous drainage with small amounts of blood present",
+        "zh_draft": "浆液血性渗出液，即浆液性渗液中含有少量血液",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "浆液血性渗出液 is the standard Chinese term for serosanguineous exudate, and it stays distinct from both 浆液性 and 血性."
+      },
+      "purulent": {
+        "en": "Purulent exudate is thick and opaque. It can be tan, yellow, green, or brown in color",
+        "zh_draft": "脓性渗出液，浓稠且不透明，可呈棕褐色、黄色、绿色或棕色",
+        "verdict": "change",
+        "zh_suggested": "脓性渗出液，浓稠且不透明，可呈黄褐色、黄色、绿色或棕色",
+        "reason": "'Tan' is a light yellowish brown, but 棕褐色 means a dark brown, which is wrong and nearly repeats 棕色 ('brown') in the same list; 黄褐色 is the usual Chinese for tan (the class stays purulent either way, so this fixes wording, not class)."
+      },
+      "not_applicable": {
+        "en": "not applicable",
+        "zh_draft": "不适用",
+        "verdict": "ok",
+        "zh_suggested": null,
+        "reason": "Standard rendering of 'not applicable'."
+      }
+    }
+  },
+  "within_field_overlap": {
+    "wound_type": "none: the 8 Chinese labels name different classes, exactly as in English",
+    "wound_thickness": "none: stage_III, stage_IV and unstageable all start with 全层 but are separated by depth or by slough/eschar, exactly as in English",
+    "tissue_color": "inherited near-overlap red_moist (红色湿润组织) vs red_granular (红色颗粒状组织): both describe what a clinician calls healthy granulation in either language; it is not introduced by the translation",
+    "drainage_amount": "inherited near-overlap scant (极少量) vs minimal (少量): two adjacent grades; the Chinese makes the order explicit, while the English words 'scant' and 'minimal' do not order themselves by everyday meaning",
+    "drainage_type": "none: 血性, 浆液性, 浆液血性 and 脓性 are four standard, distinct classes"
+  },
+  "usage_counts_from_eval_items_added_csv": {
+    "drainage_type_purulent_shown_as_option_items": 372,
+    "drainage_type_items": 477,
+    "drainage_type_purulent_gold_cases": 18,
+    "tissue_color_items_showing_both_red_moist_and_red_granular": 201,
+    "of_which_gold_is_one_of_the_two": 105,
+    "drainage_amount_items_showing_both_scant_and_minimal": 184,
+    "of_which_gold_is_one_of_the_two_amounts": 89
+  },
+  "notes": [
+    "Only one change is proposed: drainage_type.purulent, 棕褐色 -> 黄褐色 for 'tan'. That label is shown as an option in 372 of 477 drainage_type items (gold in 18 cases), so the file owner should apply it before the build is frozen. The new text stays unique within its field.",
+    "tissue_color red_moist vs red_granular is an inherited ambiguity of the English label set (the dictionary's 'hypergranulation' is named in neither language). Both labels are shown together in 201 tissue_color items, and the gold is one of the two in 105 of them. Do not fix this by adding 过度肉芽 to the Chinese: that would make the Chinese more informative than the English. Report tissue_color accuracy with this caveat.",
+    "drainage_amount scant vs minimal: the Chinese 极少量 < 少量 order follows the data dictionary and is clearer than the English 'scant' vs 'minimal'. This may make that distinction slightly easier in Chinese. Both labels are shown together in 184 items, and the gold is one of the two in 89 of them. Keep the wording and mention this in the subset's limitations.",
+    "Every term checked against the dataset's own Chinese, which bilingual nursing/medical translators wrote. They use 渗出液, 渗液 and 渗出 interchangeably and use 腐肉 for slough, 焦痂 for eschar and 肉芽 for granulation. They keep 焦痂 (eschar) separate from 结痂 (scab, 76 occurrences), so the draft's 焦痂 in 'unstageable' is the right choice.",
+    "Optional, not proposed because there is no clear reason under D10: 压力性损伤 or 压疮 instead of 压力性伤口 (pressure); 掩盖 instead of 覆盖 (unstageable).",
+    "There are no exact duplicate Chinese texts within any field (checked by script), and no Chinese string contains ASCII characters. 不适用 appears in three fields, but each item shows options from only one field.",
+    "This review is a model review, not a human one. The labels file's review block should be set by its owner as given in proposed_review_block_for_labels_file. This reviewer did not edit code/added/woundcare_zh_labels.json."
+  ]
+}

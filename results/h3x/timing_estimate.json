@@ -1,0 +1,795 @@
+{
+ "label": "EXPLORATORY H3 extension: compute estimate from the real Phase 5 runs",
+ "models": {
+  "qwen3_vl_8b": {
+   "rows": 8112,
+   "mean_latency_s_all": 0.8199532914201184,
+   "mean_latency_s_masked": 0.37824078947368417,
+   "masked_rows": 152,
+   "weights_download_s": 80.4,
+   "model_load_s_per_worker": [
+    66.3,
+    53.4
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 0.832,
+    "1": 0.839
+   },
+   "passes_phase_wall_h": 0.9845210283332401,
+   "notebook_total_h": 1.106111111111111
+  },
+  "internvl3_8b": {
+   "rows": 8112,
+   "mean_latency_s_all": 1.3247814718934912,
+   "mean_latency_s_masked": 0.5386782894736842,
+   "masked_rows": 152,
+   "weights_download_s": 79.7,
+   "model_load_s_per_worker": [
+    54.4,
+    38.0
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 1.366,
+    "1": 1.313
+   },
+   "passes_phase_wall_h": 1.5780346553855473,
+   "notebook_total_h": 1.7010555555555555
+  },
+  "llava_next_7b": {
+   "rows": 8112,
+   "mean_latency_s_all": 2.3349124630177513,
+   "mean_latency_s_masked": 1.6100756578947368,
+   "masked_rows": 152,
+   "weights_download_s": 69.6,
+   "model_load_s_per_worker": [
+    44.5,
+    32.0
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 2.365,
+    "1": 2.332
+   },
+   "passes_phase_wall_h": 2.69821636431747,
+   "notebook_total_h": 2.9618055555555554
+  },
+  "medgemma_4b": {
+   "rows": 8112,
+   "mean_latency_s_all": 3.327776540927022,
+   "mean_latency_s_masked": 3.3575684210526315,
+   "masked_rows": 152,
+   "weights_download_s": 45.6,
+   "model_load_s_per_worker": [
+    13.4,
+    14.6
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 3.319,
+    "1": 3.357
+   },
+   "passes_phase_wall_h": 3.8012314580546485,
+   "notebook_total_h": 3.935388888888889
+  },
+  "llava_med_7b": {
+   "rows": 8112,
+   "mean_latency_s_all": 0.8374496794871794,
+   "mean_latency_s_masked": 0.8167111842105262,
+   "masked_rows": 152,
+   "weights_download_s": 83.2,
+   "model_load_s_per_worker": [
+    58.2,
+    39.1
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 0.8,
+    "1": 0.905
+   },
+   "passes_phase_wall_h": 1.0559128553999795,
+   "notebook_total_h": 1.176388888888889
+  }
+ },
+ "pilots": {
+  "qwen3_vl_8b": {
+   "rows": 76,
+   "mean_latency_s_all": 0.42068684210526314,
+   "mean_latency_s_masked": 0.42068684210526314,
+   "masked_rows": 76,
+   "weights_download_s": 83.3,
+   "model_load_s_per_worker": [
+    56.6,
+    45.0
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 0.684,
+    "1": 2.375
+   },
+   "passes_phase_wall_h": 0.06276979294088152,
+   "notebook_total_h": 0.16025
+  },
+  "medgemma_4b": {
+   "rows": 76,
+   "mean_latency_s_all": 2.9540434210526314,
+   "mean_latency_s_masked": 2.9540434210526314,
+   "masked_rows": 76,
+   "weights_download_s": 44.5,
+   "model_load_s_per_worker": [
+    12.7,
+    13.4
+   ],
+   "wall_s_per_pass_per_worker": {
+    "0": 3.102,
+    "1": 3.795
+   },
+   "passes_phase_wall_h": 0.057700518700811596,
+   "notebook_total_h": 0.16141666666666668
+  }
+ },
+ "fixed_session_h_by_run": {
+  "qwen3_vl_8b": 0.161,
+  "internvl3_8b": 0.162,
+  "llava_next_7b": 0.297,
+  "medgemma_4b": 0.153,
+  "llava_med_7b": 0.157,
+  "qwen3_vl_8b_pilot": 0.135,
+  "medgemma_4b_pilot": 0.121
+ },
+ "fixed_session_h_max": 0.297,
+ "estimate_by_new_items": {
+  "0": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.161
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.161
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.162
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.162
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.297
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.297
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.153
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.153
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.157
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 0,
+      "passes_h_two_gpus": 0.0,
+      "session_h_with_fixed_cost": 0.157
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 0.93,
+    "masked_plus_twins_rerun": 0.93
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 1.86,
+    "masked_plus_twins_rerun": 1.86
+   },
+   "kaggle_sessions": 5
+  },
+  "3": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 12,
+      "passes_h_two_gpus": 0.0014,
+      "session_h_with_fixed_cost": 0.162
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 24,
+      "passes_h_two_gpus": 0.0028,
+      "session_h_with_fixed_cost": 0.164
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 12,
+      "passes_h_two_gpus": 0.0023,
+      "session_h_with_fixed_cost": 0.164
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 24,
+      "passes_h_two_gpus": 0.0046,
+      "session_h_with_fixed_cost": 0.167
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 12,
+      "passes_h_two_gpus": 0.0039,
+      "session_h_with_fixed_cost": 0.301
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 24,
+      "passes_h_two_gpus": 0.0079,
+      "session_h_with_fixed_cost": 0.305
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 12,
+      "passes_h_two_gpus": 0.0056,
+      "session_h_with_fixed_cost": 0.159
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 24,
+      "passes_h_two_gpus": 0.0112,
+      "session_h_with_fixed_cost": 0.164
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 12,
+      "passes_h_two_gpus": 0.0015,
+      "session_h_with_fixed_cost": 0.158
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 24,
+      "passes_h_two_gpus": 0.003,
+      "session_h_with_fixed_cost": 0.16
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 0.944,
+    "masked_plus_twins_rerun": 0.96
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 1.888,
+    "masked_plus_twins_rerun": 1.92
+   },
+   "kaggle_sessions": 5
+  },
+  "8": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 32,
+      "passes_h_two_gpus": 0.0037,
+      "session_h_with_fixed_cost": 0.165
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 64,
+      "passes_h_two_gpus": 0.0075,
+      "session_h_with_fixed_cost": 0.168
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 32,
+      "passes_h_two_gpus": 0.0061,
+      "session_h_with_fixed_cost": 0.168
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 64,
+      "passes_h_two_gpus": 0.0121,
+      "session_h_with_fixed_cost": 0.174
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 32,
+      "passes_h_two_gpus": 0.0105,
+      "session_h_with_fixed_cost": 0.308
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 64,
+      "passes_h_two_gpus": 0.021,
+      "session_h_with_fixed_cost": 0.318
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 32,
+      "passes_h_two_gpus": 0.0149,
+      "session_h_with_fixed_cost": 0.168
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 64,
+      "passes_h_two_gpus": 0.0298,
+      "session_h_with_fixed_cost": 0.183
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 32,
+      "passes_h_two_gpus": 0.004,
+      "session_h_with_fixed_cost": 0.161
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 64,
+      "passes_h_two_gpus": 0.008,
+      "session_h_with_fixed_cost": 0.165
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 0.97,
+    "masked_plus_twins_rerun": 1.008
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 1.94,
+    "masked_plus_twins_rerun": 2.016
+   },
+   "kaggle_sessions": 5
+  },
+  "26": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 104,
+      "passes_h_two_gpus": 0.0121,
+      "session_h_with_fixed_cost": 0.173
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 208,
+      "passes_h_two_gpus": 0.0242,
+      "session_h_with_fixed_cost": 0.185
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 104,
+      "passes_h_two_gpus": 0.0197,
+      "session_h_with_fixed_cost": 0.182
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 208,
+      "passes_h_two_gpus": 0.0395,
+      "session_h_with_fixed_cost": 0.201
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 104,
+      "passes_h_two_gpus": 0.0342,
+      "session_h_with_fixed_cost": 0.331
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 208,
+      "passes_h_two_gpus": 0.0683,
+      "session_h_with_fixed_cost": 0.366
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 104,
+      "passes_h_two_gpus": 0.0485,
+      "session_h_with_fixed_cost": 0.202
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 208,
+      "passes_h_two_gpus": 0.097,
+      "session_h_with_fixed_cost": 0.25
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 104,
+      "passes_h_two_gpus": 0.0131,
+      "session_h_with_fixed_cost": 0.17
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 208,
+      "passes_h_two_gpus": 0.0261,
+      "session_h_with_fixed_cost": 0.183
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.058,
+    "masked_plus_twins_rerun": 1.185
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.116,
+    "masked_plus_twins_rerun": 2.37
+   },
+   "kaggle_sessions": 5
+  },
+  "28": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 112,
+      "passes_h_two_gpus": 0.0131,
+      "session_h_with_fixed_cost": 0.174
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 224,
+      "passes_h_two_gpus": 0.0261,
+      "session_h_with_fixed_cost": 0.187
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 112,
+      "passes_h_two_gpus": 0.0212,
+      "session_h_with_fixed_cost": 0.183
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 224,
+      "passes_h_two_gpus": 0.0425,
+      "session_h_with_fixed_cost": 0.205
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 112,
+      "passes_h_two_gpus": 0.0368,
+      "session_h_with_fixed_cost": 0.334
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 224,
+      "passes_h_two_gpus": 0.0736,
+      "session_h_with_fixed_cost": 0.371
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 112,
+      "passes_h_two_gpus": 0.0522,
+      "session_h_with_fixed_cost": 0.205
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 224,
+      "passes_h_two_gpus": 0.1044,
+      "session_h_with_fixed_cost": 0.258
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 112,
+      "passes_h_two_gpus": 0.0141,
+      "session_h_with_fixed_cost": 0.171
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 224,
+      "passes_h_two_gpus": 0.0282,
+      "session_h_with_fixed_cost": 0.185
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.067,
+    "masked_plus_twins_rerun": 1.206
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.134,
+    "masked_plus_twins_rerun": 2.412
+   },
+   "kaggle_sessions": 5
+  },
+  "48": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 192,
+      "passes_h_two_gpus": 0.0224,
+      "session_h_with_fixed_cost": 0.183
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 384,
+      "passes_h_two_gpus": 0.0447,
+      "session_h_with_fixed_cost": 0.206
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 192,
+      "passes_h_two_gpus": 0.0364,
+      "session_h_with_fixed_cost": 0.198
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 384,
+      "passes_h_two_gpus": 0.0729,
+      "session_h_with_fixed_cost": 0.235
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 192,
+      "passes_h_two_gpus": 0.0631,
+      "session_h_with_fixed_cost": 0.36
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 384,
+      "passes_h_two_gpus": 0.1261,
+      "session_h_with_fixed_cost": 0.423
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 192,
+      "passes_h_two_gpus": 0.0895,
+      "session_h_with_fixed_cost": 0.243
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 384,
+      "passes_h_two_gpus": 0.179,
+      "session_h_with_fixed_cost": 0.332
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 192,
+      "passes_h_two_gpus": 0.0241,
+      "session_h_with_fixed_cost": 0.181
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 384,
+      "passes_h_two_gpus": 0.0483,
+      "session_h_with_fixed_cost": 0.205
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.165,
+    "masked_plus_twins_rerun": 1.401
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.33,
+    "masked_plus_twins_rerun": 2.802
+   },
+   "kaggle_sessions": 5
+  },
+  "51": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 204,
+      "passes_h_two_gpus": 0.0238,
+      "session_h_with_fixed_cost": 0.185
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 408,
+      "passes_h_two_gpus": 0.0475,
+      "session_h_with_fixed_cost": 0.208
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 204,
+      "passes_h_two_gpus": 0.0387,
+      "session_h_with_fixed_cost": 0.201
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 408,
+      "passes_h_two_gpus": 0.0774,
+      "session_h_with_fixed_cost": 0.239
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 204,
+      "passes_h_two_gpus": 0.067,
+      "session_h_with_fixed_cost": 0.364
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 408,
+      "passes_h_two_gpus": 0.134,
+      "session_h_with_fixed_cost": 0.431
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 204,
+      "passes_h_two_gpus": 0.0951,
+      "session_h_with_fixed_cost": 0.248
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 408,
+      "passes_h_two_gpus": 0.1902,
+      "session_h_with_fixed_cost": 0.343
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 204,
+      "passes_h_two_gpus": 0.0256,
+      "session_h_with_fixed_cost": 0.182
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 408,
+      "passes_h_two_gpus": 0.0513,
+      "session_h_with_fixed_cost": 0.208
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.18,
+    "masked_plus_twins_rerun": 1.429
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.36,
+    "masked_plus_twins_rerun": 2.858
+   },
+   "kaggle_sessions": 5
+  },
+  "77": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 308,
+      "passes_h_two_gpus": 0.0359,
+      "session_h_with_fixed_cost": 0.197
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 616,
+      "passes_h_two_gpus": 0.0718,
+      "session_h_with_fixed_cost": 0.233
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 308,
+      "passes_h_two_gpus": 0.0584,
+      "session_h_with_fixed_cost": 0.22
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 616,
+      "passes_h_two_gpus": 0.1169,
+      "session_h_with_fixed_cost": 0.279
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 308,
+      "passes_h_two_gpus": 0.1012,
+      "session_h_with_fixed_cost": 0.398
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 616,
+      "passes_h_two_gpus": 0.2023,
+      "session_h_with_fixed_cost": 0.5
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 308,
+      "passes_h_two_gpus": 0.1436,
+      "session_h_with_fixed_cost": 0.297
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 616,
+      "passes_h_two_gpus": 0.2872,
+      "session_h_with_fixed_cost": 0.44
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 308,
+      "passes_h_two_gpus": 0.0387,
+      "session_h_with_fixed_cost": 0.195
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 616,
+      "passes_h_two_gpus": 0.0774,
+      "session_h_with_fixed_cost": 0.234
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.307,
+    "masked_plus_twins_rerun": 1.686
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.614,
+    "masked_plus_twins_rerun": 3.372
+   },
+   "kaggle_sessions": 5
+  },
+  "91": {
+   "per_model": {
+    "qwen3_vl_8b": {
+     "masked_only": {
+      "passes": 364,
+      "passes_h_two_gpus": 0.0424,
+      "session_h_with_fixed_cost": 0.203
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 728,
+      "passes_h_two_gpus": 0.0848,
+      "session_h_with_fixed_cost": 0.246
+     }
+    },
+    "internvl3_8b": {
+     "masked_only": {
+      "passes": 364,
+      "passes_h_two_gpus": 0.0691,
+      "session_h_with_fixed_cost": 0.231
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 728,
+      "passes_h_two_gpus": 0.1381,
+      "session_h_with_fixed_cost": 0.3
+     }
+    },
+    "llava_next_7b": {
+     "masked_only": {
+      "passes": 364,
+      "passes_h_two_gpus": 0.1196,
+      "session_h_with_fixed_cost": 0.417
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 728,
+      "passes_h_two_gpus": 0.2391,
+      "session_h_with_fixed_cost": 0.536
+     }
+    },
+    "medgemma_4b": {
+     "masked_only": {
+      "passes": 364,
+      "passes_h_two_gpus": 0.1697,
+      "session_h_with_fixed_cost": 0.323
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 728,
+      "passes_h_two_gpus": 0.3394,
+      "session_h_with_fixed_cost": 0.493
+     }
+    },
+    "llava_med_7b": {
+     "masked_only": {
+      "passes": 364,
+      "passes_h_two_gpus": 0.0458,
+      "session_h_with_fixed_cost": 0.203
+     },
+     "masked_plus_twins_rerun": {
+      "passes": 728,
+      "passes_h_two_gpus": 0.0915,
+      "session_h_with_fixed_cost": 0.248
+     }
+    }
+   },
+   "total_session_h_5_models": {
+    "masked_only": 1.377,
+    "masked_plus_twins_rerun": 1.823
+   },
+   "total_T4_gpu_h_5_models (2 GPUs x session)": {
+    "masked_only": 2.754,
+    "masked_plus_twins_rerun": 3.646
+   },
+   "kaggle_sessions": 5
+  }
+ }
+}

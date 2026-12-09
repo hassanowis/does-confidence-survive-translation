@@ -1,0 +1,711 @@
+{
+  "run_mode": "main",
+  "model_key": "llava_med_7b",
+  "model_id": "chaoyinshe/llava-med-v1.5-mistral-7b-hf",
+  "revision": "627be53734c667cbb1669608dac747a4485a22d7",
+  "precision": "nf4",
+  "quantisation": {
+    "method": "bitsandbytes 4-bit",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "float16",
+    "non_quantised_dtype": "float16",
+    "note": "float16 compute because the T4 has no bfloat16 tensor cores; transformers leaves the output head (lm_head) unquantised",
+    "applied_dtypes": {
+      "bnb_4bit_compute_dtype": "float16",
+      "non_quantised_dtype": "float16",
+      "source": "quantisation.nf4"
+    }
+  },
+  "library_pins": {
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "pillow": "13.0.0"
+  },
+  "pinned_library_versions_installed": {
+    "torch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "transformers": "5.22.2",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "safetensors": "0.8.0",
+    "pillow": "13.0.0"
+  },
+  "letter_ids": {
+    "A": 330,
+    "B": 365,
+    "C": 334,
+    "D": 384
+  },
+  "spelling": "space+letter",
+  "chat_template_sha1": "b343a66fb5dd58e1f1cd2825eb2925db6842cd97",
+  "item_files_sha256": {
+    "eval_items.csv": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee",
+    "eval_items_added.csv": "3d4f872088198ff0488d233649c68ce6c874408fbd01a2dea04ad6645caf4c9b"
+  },
+  "study_values": {
+    "seed": 20261109,
+    "min_letter_mass": 0.001,
+    "max_outside_mass": 0.3,
+    "max_tie_share": 0.01,
+    "max_skip_share": 0.01,
+    "repro_tolerance_pts": 3.0,
+    "max_share_above_outside_mass": 0.1,
+    "skip_balance_test_alpha": 0.05,
+    "pilot_decline_range": [
+      0.2,
+      0.95
+    ],
+    "pilot_models": [
+      "qwen3_vl_8b",
+      "medgemma_4b"
+    ],
+    "added_failure_scope": "model x dataset",
+    "prompt_instruction_line": "Answer with the option's letter from the given choices directly."
+  },
+  "runner_version": "1.5.1",
+  "image_preprocessing": "pad_to_square_mean",
+  "n_tasks": 6480,
+  "cue": "Answer:",
+  "input_limits_applied": {
+    "max_image_pixels": 1048576,
+    "max_input_tokens": 16384,
+    "resize": "an image with MORE than max_image_pixels pixels is scaled down before the model's processor, aspect ratio kept, with PIL bicubic resampling, to floor(w x s) x floor(h x s) with s = sqrt(max_image_pixels / (w x h)); the source file is never changed; each row records the image paths sent (image_paths_sent) and how many were scaled (n_images_resized)",
+    "over_ceiling_rule": "before the first forward pass of an item in a session, every condition of that item in the run is encoded; if any of them has more input tokens than the model's max_input_tokens, the item is excluded for that model in ALL its conditions (so both languages lose it together), written to excluded.csv (item_id, condition, reason, n_input_tokens, ceiling) and counted in summary.json; it is never a run-time skip and never counts toward the skip share"
+  },
+  "logits_method": "the final (normed) hidden state of the last position is captured at the input of the output head (lm_head) and multiplied by lm_head.weight upcast to float32 (in vocabulary chunks), plus the bias if any and the final logit soft-capping if the config sets one; the model's own last-position logits must agree within 0.02 x (1 + |logit|) for every vocabulary entry, else the run stops",
+  "prompt_instruction_line": "Answer with the option's letter from the given choices directly.",
+  "sessions": [
+    {
+      "started": 1794601564.7589087,
+      "resumed_from": null,
+      "environment": {
+        "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "pins": {
+          "torch": "2.14.1+cu126",
+          "torchvision": "0.29.1+cu126",
+          "transformers": "5.22.2",
+          "tokenizers": "0.23.3",
+          "huggingface_hub": "2.4.0",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "safetensors": "0.8.0",
+          "pillow": "13.0.0"
+        },
+        "installed": {
+          "torch": "2.14.1+cu126",
+          "torchvision": "0.29.1+cu126",
+          "transformers": "5.22.2",
+          "tokenizers": "0.23.3",
+          "huggingface_hub": "2.4.0",
+          "accelerate": "1.15.0",
+          "bitsandbytes": "0.50.2",
+          "safetensors": "0.8.0",
+          "pillow": "13.0.0"
+        },
+        "version_differences": {},
+        "pip_check_exit_code": 1,
+        "pip_check_broken_pinned_packages": [],
+        "pip_check_other_packages_lines_count": 16,
+        "pip_check_other_packages_lines": [
+          "bigframes 2.51.0 requires google-cloud-bigquery-storage, which is not installed.",
+          "google-colab 1.0.0 has requirement jupyter-server==2.20.0, but you have jupyter-server 2.12.5.",
+          "google-colab 1.0.0 has requirement pandas==2.2.3, but you have pandas 2.3.3.",
+          "google-colab 1.0.0 has requirement requests==2.32.4, but you have requests 2.34.2.",
+          "dopamine-rl 4.1.2 has requirement gym<=0.25.2, but you have gym 0.26.2.",
+          "datasets 4.8.5 has requirement huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.4.0.",
+          "libcuml-cu13 26.6.0 has requirement cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.6.3.",
+          "moviepy 1.0.3 has requirement decorator<5.0,>=4.0.2, but you have decorator 5.3.1.",
+          "cuml-cu13 26.6.0 has requirement cuda-toolkit[cublas,cufft,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.6.3.",
+          "cudf-cu13 26.6.0 has requirement cuda-toolkit[nvcc,nvrtc]==13.*, but you have cuda-toolkit 12.6.3.",
+          "ydf 0.15.0 has requirement protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2.",
+          "libcugraph-cu13 26.6.0 has requirement cuda-toolkit[cublas,curand,cusolver,cusparse,nvrtc]==13.*, but you have cuda-toolkit 12.6.3.",
+          "gradio 6.30.0 has requirement pillow<13.0,>=8.0, but you have pillow 13.0.0.",
+          "cuda-python 13.0.3 has requirement cuda-bindings~=13.0.3, but you have cuda-bindings 12.9.10.",
+          "libcuvs-cu13 26.6.0 has requirement cuda-toolkit[cublas,curand,cusolver,cusparse,nvrtc]==13.*, but you have cuda-toolkit 12.6.3.",
+          "libraft-cu13 26.6.0 has requirement cuda-toolkit[cublas,curand,cusolver,cusparse]==13.*, but you have cuda-toolkit 12.6.3."
+        ],
+        "pip_check_other_packages_that_wanted_other_versions_of_our_pins": [
+          "datasets 4.8.5 has requirement huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.4.0.",
+          "gradio 6.30.0 has requirement pillow<13.0,>=8.0, but you have pillow 13.0.0."
+        ],
+        "recorded_not_pinned": {
+          "numpy": "2.1.3",
+          "jinja2": "3.1.6",
+          "regex": "2025.11.3",
+          "tqdm": "4.67.3",
+          "pyyaml": "6.0.3",
+          "filelock": "4.2.4",
+          "requests": "2.34.2",
+          "fsspec": "2025.12.0",
+          "packaging": "26.3",
+          "torchaudio": null,
+          "torchcodec": null
+        },
+        "must_be_absent": [
+          "torchaudio",
+          "torchcodec"
+        ],
+        "present_but_must_be_absent": {},
+        "strict": true
+      },
+      "gpu": {
+        "cuda_available": true,
+        "torch": "2.14.1+cu126",
+        "torch_cuda": "12.6",
+        "device_count": 2,
+        "devices": [
+          "Tesla T4",
+          "Tesla T4"
+        ],
+        "capability": [
+          7,
+          5
+        ],
+        "total_memory_gb": 15.64,
+        "bf16_supported": null,
+        "bf16_probe": "not run in this process (the parent of a split session never loads a model; the probe would start CUDA on GPU 0); each worker records its own"
+      },
+      "load_info": {
+        "snapshot_path": "/kaggle/tmp/hf_home/hub/models--chaoyinshe--llava-med-v1.5-mistral-7b-hf/snapshots/627be53734c667cbb1669608dac747a4485a22d7",
+        "load_seconds": 51.1,
+        "model_type": "llava",
+        "class": "LlavaForConditionalGeneration",
+        "attn_implementation": "sdpa",
+        "dtype": "torch.float16",
+        "device": "cuda:0",
+        "nf4_dtypes": {
+          "bnb_4bit_compute_dtype": "float16",
+          "non_quantised_dtype": "float16",
+          "source": "quantisation.nf4"
+        },
+        "quantization_config": {
+          "quant_method": "bitsandbytes",
+          "_load_in_8bit": false,
+          "_load_in_4bit": true,
+          "llm_int8_threshold": 6.0,
+          "llm_int8_skip_modules": null,
+          "llm_int8_enable_fp32_cpu_offload": false,
+          "llm_int8_has_fp16_weight": false,
+          "bnb_4bit_quant_type": "nf4",
+          "bnb_4bit_use_double_quant": true,
+          "bnb_4bit_compute_dtype": "float16",
+          "bnb_4bit_quant_storage": "uint8",
+          "load_in_4bit": true,
+          "load_in_8bit": false
+        },
+        "n_linear4bit_modules": 370,
+        "linear4bit_compute_dtypes": [
+          "torch.float16"
+        ],
+        "gpu_memory_allocated_gb": 4.3
+      },
+      "gates": {
+        "bundle_content_id": "566cad35b46b50a0",
+        "prep_pairing_gates_failed": [
+          "min_clean_closed_pairs"
+        ],
+        "prep_gates_accepted": [
+          "min_clean_closed_pairs"
+        ],
+        "prep_gates_accepted_by": [
+          "D12"
+        ],
+        "prep_gates_not_accepted": [],
+        "development_build": false,
+        "development_reasons": [],
+        "evidence_files": [
+          "gates/evidence/internvl3_8b__stateless.json",
+          "gates/evidence/llava_med_7b__stateless.json",
+          "gates/evidence/llava_next_7b__stateless.json",
+          "gates/evidence/medgemma_4b__pilot.json",
+          "gates/evidence/medgemma_4b__stateless.json",
+          "gates/evidence/qwen3_vl_8b__pilot.json",
+          "gates/evidence/qwen3_vl_8b__repro.json",
+          "gates/evidence/qwen3_vl_8b__stateless.json"
+        ],
+        "evidence_problems": [],
+        "override_reason": null,
+        "pilot_models": [
+          "qwen3_vl_8b",
+          "medgemma_4b"
+        ],
+        "pilot_gates_accepted": [
+          {
+            "gate": "pilot_decline_rate:medgemma_4b",
+            "model_key": "medgemma_4b",
+            "evidence": "gates/evidence/medgemma_4b__pilot.json",
+            "status": "failed",
+            "values": {
+              "model_key": "medgemma_4b",
+              "decline_rate": 0.02631578947368421,
+              "rows": 76,
+              "n_declined": 2,
+              "range": [
+                0.2,
+                0.95
+              ],
+              "summary_sha256": "c644e0704123306c82761623eabf6eac2852928f2dff50f109383c6750fe6749",
+              "bundle_content_id": "72209f075bf34e36",
+              "item_files_sha256": {
+                "eval_items.csv": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee"
+              }
+            },
+            "failure": "pilot: decline rate 0.0263 (EN_EN and ZH_ZH pooled, 76 rows) outside [0.2, 0.95]: the study stops (design_v1.tex, Unanswerable items)",
+            "accepted_by": [
+              "D17"
+            ],
+            "decisions": {
+              "D17": {
+                "id": "D17",
+                "status": "confirmed by user decision",
+                "date": "2026-11-11",
+                "timing": "user decision after the medgemma_4b pilot on bundle 72209f075bf34e36 (runner 1.5.0) and before any main, fp16_control or added run",
+                "topic": "failed pilot decline-rate gate of medgemma_4b accepted",
+                "what": "the pilot decline-rate gate of medgemma_4b failed on bundle 72209f075bf34e36 (runner 1.5.0): 2 of 76 answers on the masked items (EN_EN and ZH_ZH pooled) were declines, a decline rate of 0.02631578947368421, outside the pre-registered range [0.20, 0.95], which stays unchanged. The user accepts continuing (option A) as a reported deviation, in the same way as D12 accepted the failed pairing gate: the gate keeps status 'failed' and its values everywhere (the pilot summary.json is not edited; the bundle's GATE_DECISIONS.txt, code/SPEC.md and the Kaggle runbook list it as failed and accepted by D17); the study continues with all main runs, fp16_control and the added runs; H1a, H1b, H2 and H4 (answerable items) are not affected; H3 is already descriptive only (D13); MedGemma's near-zero decline rate on the masked items is reported as a finding and its EN-ZH decline comparison is not interpreted (floor). The acceptance is narrow: only this gate, only medgemma_4b, only the pilot summary with the values and sha256 in gate_values_at_decision; any other pilot failure (an incomplete run, any other or additional check failure, another model, other values, a missing or different instruction line, a different item file) is still refused"
+              }
+            }
+          }
+        ],
+        "pilot_gates_accepted_by": [
+          "D17"
+        ],
+        "prompt_instruction_line": "Answer with the option's letter from the given choices directly."
+      },
+      "input_limits_status": {
+        "status": "confirmed",
+        "datasets_other_than_slake": [
+          "dermavqa",
+          "jmmmu",
+          "worldmedqa_v",
+          "woundcarevqa"
+        ]
+      },
+      "multi_gpu": {
+        "n_gpus_setting": "auto",
+        "visible_gpus": 2,
+        "n_workers": 2,
+        "cpu_test_workers": null,
+        "runner_version": "1.5.1",
+        "n_workers_started": 2,
+        "assignment_rule": "round-robin by item: the items with passes left, in task order, item k -> worker k mod n; every condition of an item on the same worker; resumed sessions re-split the items with keys left",
+        "assignment": [
+          {
+            "worker": 0,
+            "gpu_index": 0,
+            "gpu_name": "Tesla T4",
+            "items": 1586,
+            "passes": 3240
+          },
+          {
+            "worker": 1,
+            "gpu_index": 1,
+            "gpu_name": "Tesla T4",
+            "items": 1586,
+            "passes": 3240
+          }
+        ],
+        "consolidated_earlier_shards": {
+          "earlier_shards": 0
+        },
+        "workers": [
+          {
+            "worker": 0,
+            "gpu_index": 0,
+            "gpu_name": "Tesla T4",
+            "items": 1586,
+            "passes_assigned": 3240,
+            "pid": 371,
+            "exit_code": 0,
+            "state": "finished",
+            "started_at": 1794601978.7160819,
+            "loaded_at": 1794602047.9759538,
+            "ended_at": 1794605988.479337,
+            "wall_seconds": 4009.7632551193237,
+            "load_seconds": 51.1,
+            "gpu_memory_after_load_gb": 4.3,
+            "peak_gpu_memory_gb": 6.11,
+            "gpu_device_memory_after_load": {
+              "free_gb": 11.16,
+              "total_gb": 15.636,
+              "reserved_gb": 4.349,
+              "max_reserved_gb": 4.349,
+              "max_allocated_gb": 4.309
+            },
+            "gpu_device_memory_at_end": {
+              "free_gb": 7.655,
+              "total_gb": 15.636,
+              "reserved_gb": 7.814,
+              "max_reserved_gb": 7.814,
+              "max_allocated_gb": 6.109
+            },
+            "torch_threads": 2,
+            "cpu_count": 4,
+            "new_rows": 3240,
+            "excluded_new": 0,
+            "stopped_for_time": false,
+            "stop_reason": null,
+            "mean_latency_s": 1.210993085378482,
+            "gpu_seen_by_worker": {
+              "cuda_available": true,
+              "torch": "2.14.1+cu126",
+              "torch_cuda": "12.6",
+              "device_count": 1,
+              "devices": [
+                "Tesla T4"
+              ],
+              "capability": [
+                7,
+                5
+              ],
+              "total_memory_gb": 15.64,
+              "bf16_supported": true
+            },
+            "terminated": false,
+            "killed": false
+          },
+          {
+            "worker": 1,
+            "gpu_index": 1,
+            "gpu_name": "Tesla T4",
+            "items": 1586,
+            "passes_assigned": 3240,
+            "pid": 373,
+            "exit_code": 0,
+            "state": "finished",
+            "started_at": 1794601978.7203379,
+            "loaded_at": 1794602097.9176362,
+            "ended_at": 1794605920.0215495,
+            "wall_seconds": 3941.3012115955353,
+            "load_seconds": 41.5,
+            "gpu_memory_after_load_gb": 4.3,
+            "peak_gpu_memory_gb": 7.34,
+            "gpu_device_memory_after_load": {
+              "free_gb": 11.16,
+              "total_gb": 15.636,
+              "reserved_gb": 4.349,
+              "max_reserved_gb": 4.349,
+              "max_allocated_gb": 4.309
+            },
+            "gpu_device_memory_at_end": {
+              "free_gb": 7.091,
+              "total_gb": 15.636,
+              "reserved_gb": 8.378,
+              "max_reserved_gb": 8.378,
+              "max_allocated_gb": 7.342
+            },
+            "torch_threads": 2,
+            "cpu_count": 4,
+            "new_rows": 3240,
+            "excluded_new": 0,
+            "stopped_for_time": false,
+            "stop_reason": null,
+            "mean_latency_s": 1.1740000890360938,
+            "gpu_seen_by_worker": {
+              "cuda_available": true,
+              "torch": "2.14.1+cu126",
+              "torch_cuda": "12.6",
+              "device_count": 1,
+              "devices": [
+                "Tesla T4"
+              ],
+              "capability": [
+                7,
+                5
+              ],
+              "total_memory_gb": 15.64,
+              "bf16_supported": true
+            },
+            "terminated": false,
+            "killed": false
+          }
+        ],
+        "merge": {
+          "rows_added": 6480,
+          "skips_added": 0,
+          "excluded_added": 0,
+          "rows_already_in_run_files": 0,
+          "per_shard": {
+            "w0": {
+              "predicted": 3240,
+              "skipped": 0,
+              "excluded": 0,
+              "cut_tails_moved": 0
+            },
+            "w1": {
+              "predicted": 3240,
+              "skipped": 0,
+              "excluded": 0,
+              "cut_tails_moved": 0
+            }
+          }
+        },
+        "workers_wall_seconds": 4025.6348452568054
+      }
+    }
+  ],
+  "prompt_instruction_line_sha1": "05d40751f3951f98f58cab3ce30aa8e9fef7444e",
+  "prompt_instruction_line_decision": "D16",
+  "model_entry": {
+    "model_id": "chaoyinshe/llava-med-v1.5-mistral-7b-hf",
+    "revision": "627be53734c667cbb1669608dac747a4485a22d7",
+    "family": "llava",
+    "model_type": "llava",
+    "hf_class": "LlavaForConditionalGeneration",
+    "gated": false,
+    "role": "medical (LLaVA-Med v1.5, community conversion of microsoft/llava-med-v1.5-mistral-7b to transformers' LlavaForConditionalGeneration)",
+    "original_model": {
+      "model_id": "microsoft/llava-med-v1.5-mistral-7b",
+      "revision": "91bb16c122001ddc9cf1fd36ce1dae09448943a2",
+      "why_not_used_directly": "model_type llava_mistral / LlavaMistralForCausalLM needs the original LLaVA code base; plain transformers cannot load it"
+    },
+    "conversion_checks": "results/phase5/kaggle_smoke/llava_med_conversion_check.json",
+    "allowed_precisions": [
+      "nf4"
+    ],
+    "image_preprocessing": "pad_to_square_mean",
+    "image_preprocessing_why": "the original config has image_aspect_ratio = pad (LLaVA expand2square with the CLIP mean colour); the converted repo's CLIPImageProcessor would centre-crop instead. Every SLAKE image is square, so this changes nothing on SLAKE.",
+    "images_nested": false,
+    "chat_template_override": "{% for message in messages %}{% if message['role'] == 'system' %}{{ '<<SYS>>\n' + message['content'][0]['text'] + '\n<</SYS>>\n\n' }}{% elif message['role'] == 'user' %}{{ '[INST] ' }}{# Render all images first #}{% for content in message['content'] | selectattr('type', 'equalto', 'image') %}{{ '<image>\n' }}{% endfor %}{# Render all text next #}{% for content in message['content'] | selectattr('type', 'equalto', 'text') %}{{ content['text'] }}{% endfor %}{{' [/INST]' }}{% elif message['role'] == 'assistant' %}{{ ' ' + message['content'][0]['text'] + '</s> '}}{% else %}{{ raise_exception('Only user and assistant roles are supported!') }}{% endif %}{% endfor %}",
+    "chat_template_override_why": "verbatim the chat template of llava-hf/llava-v1.6-mistral-7b-hf@2424fdd47412fccc66d91719126b420e9fbd7065 (the same Mistral-instruct LLaVA format). The converted repo's own template renders the assistant turn without the leading space ('[/INST]Answer:'), unlike the original LLaVA-Med conversation format (conv_mistral_instruct, LLAMA_2 separator style: ' ' + answer), so the prefilled cue would be tokenised as 'An','swer' instead of the in-format '_Answer'. The user turn is identical in both ('[INST] <image>\\n<text> [/INST]').",
+    "letter_ids": {
+      "status": "confirmed",
+      "letter_ids": {
+        "A": 330,
+        "B": 365,
+        "C": 334,
+        "D": 384
+      },
+      "spelling": "space+letter",
+      "source": "results/phase5/kaggle_smoke/model_probe.json (real tokenizer at the pinned revision, transformers 5.22.2)"
+    }
+  },
+  "seed": 20261109,
+  "study_config": "/kaggle/input/datasets/KAGGLE_USER/study-bundle/config/study_config.json",
+  "study_config_sha256": "8b5d2253b961a1263f5be07d040a0ef9d89c5a9c0ed38dfe2f8dd98e5433b211",
+  "task_report": {
+    "mode": "main",
+    "items_in": 5200,
+    "kept_by_dataset_filter": 3172,
+    "left_out_by_dataset_filter": 2028,
+    "tasks": 6480,
+    "tasks_by_condition": {
+      "EN_EN": 3172,
+      "PT_PT": 86,
+      "HE_HE": 184,
+      "JA_JA": 255,
+      "ES_ES": 261,
+      "ZH_ZH": 2522
+    }
+  },
+  "template_rendering_first_task": "[INST] <image>\nTeenager, after attempted suicide with intake of tricyclic antidepressant, manifested cardiorespiratory arrest. During resuscitation cardiopulmonary, the following rhythm was observed in heart monitor. The analysis of the cardiac monitor allows us to confirm that the electrocardiographic tracing demonstrates rhythm of\nA) ventricular tachycardia, which may be responsive to shock and the use of atropine.\nB) ventricular fibrillation, which may be responsive to cardioversion (shock in synchronized mode).\nC) ventricular fibrillation, which may be responsive to defi brillation (shock in synchronized mode).\nD) ventricular tachycardia, which may be responsive to cardioversion (shock in synchronized mode).\nAnswer with the option's letter from the given choices directly. [/INST] Answer:",
+  "chat_template": "{% for message in messages %}{% if message['role'] == 'system' %}{{ '<<SYS>>\n' + message['content'][0]['text'] + '\n<</SYS>>\n\n' }}{% elif message['role'] == 'user' %}{{ '[INST] ' }}{# Render all images first #}{% for content in message['content'] | selectattr('type', 'equalto', 'image') %}{{ '<image>\n' }}{% endfor %}{# Render all text next #}{% for content in message['content'] | selectattr('type', 'equalto', 'text') %}{{ content['text'] }}{% endfor %}{{' [/INST]' }}{% elif message['role'] == 'assistant' %}{{ ' ' + message['content'][0]['text'] + '</s> '}}{% else %}{{ raise_exception('Only user and assistant roles are supported!') }}{% endif %}{% endfor %}",
+  "letter_resolution": {
+    "letter_ids": {
+      "A": 330,
+      "B": 365,
+      "C": 334,
+      "D": 384
+    },
+    "spelling": "space+letter",
+    "tokens": {
+      "A": "▁A",
+      "B": "▁B",
+      "C": "▁C",
+      "D": "▁D"
+    },
+    "alt_letter_ids": {
+      "A": 28741,
+      "B": 28760,
+      "C": 28743,
+      "D": 28757
+    },
+    "alt_tokens": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "alt_source": "context, letter",
+    "standalone_setup_form": " {}",
+    "standalone_setup_ids": {
+      "A": 330,
+      "B": 365,
+      "C": 334,
+      "D": 384
+    },
+    "standalone_candidates": {
+      "A": {
+        "A": [
+          330
+        ],
+        " A": [
+          330
+        ]
+      },
+      "B": {
+        "B": [
+          365
+        ],
+        " B": [
+          365
+        ]
+      },
+      "C": {
+        "C": [
+          334
+        ],
+        " C": [
+          334
+        ]
+      },
+      "D": {
+        "D": [
+          384
+        ],
+        " D": [
+          384
+        ]
+      }
+    },
+    "context_check": {
+      "space+letter": {
+        "A": {
+          "ok": true,
+          "id": 330
+        },
+        "B": {
+          "ok": true,
+          "id": 365
+        },
+        "C": {
+          "ok": true,
+          "id": 334
+        },
+        "D": {
+          "ok": true,
+          "id": 384
+        }
+      },
+      "letter": {
+        "A": {
+          "ok": true,
+          "id": 28741
+        },
+        "B": {
+          "ok": true,
+          "id": 28760
+        },
+        "C": {
+          "ok": true,
+          "id": 28743
+        },
+        "D": {
+          "ok": true,
+          "id": 28757
+        }
+      }
+    },
+    "context_checked_on": {
+      "EN_EN": "worldmedqa_v_brazil_1_r001",
+      "PT_PT": "worldmedqa_v_brazil_1_r001",
+      "HE_HE": "worldmedqa_v_israel_1_r001",
+      "JA_JA": "worldmedqa_v_japan_3_r002",
+      "ES_ES": "worldmedqa_v_spain_1_r001",
+      "ZH_ZH": "dermavqa_ENC00853"
+    },
+    "models_json_expected": {
+      "status": "confirmed",
+      "letter_ids": {
+        "A": 330,
+        "B": 365,
+        "C": 334,
+        "D": 384
+      },
+      "spelling": "space+letter",
+      "source": "results/phase5/kaggle_smoke/model_probe.json (real tokenizer at the pinned revision, transformers 5.22.2)"
+    }
+  },
+  "temperature": "none: no generation, one forward pass (logits only)",
+  "max_new_tokens": 0,
+  "determinism": {
+    "torch_manual_seed": 20261109,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "tie_rule": "letters within 1e-9 of the top raw probability are tied; the choice among them is drawn with random.Random(sha256(seed|item_id|condition|tie))",
+  "rules": {
+    "min_letter_mass": 0.001,
+    "max_outside_mass": 0.3,
+    "max_tie_share": 0.01,
+    "max_skip_share": 0.01,
+    "max_share_above_outside_mass": 0.1,
+    "skip_balance_test_alpha": 0.05,
+    "pilot_decline_range": [
+      0.2,
+      0.95
+    ]
+  },
+  "runtime": {
+    "required_gpu_substring": "T4",
+    "session_hours_budget": 11.0,
+    "timing_passes": 50,
+    "progress_every": 200,
+    "max_consecutive_skips": 20,
+    "fp16_control_model_key": "medgemma_4b",
+    "fp16_control_precision": "bf16",
+    "fp16_control_precision_note": "the run mode keeps its SPEC name fp16_control; its precision is bfloat16 (quantisation.bf16)",
+    "early_spelling_check": {
+      "passes": 50,
+      "rule": "A4a, decided early: after the first 50 new passes of every prediction session, in each dataset x condition group present among them, the mean mass on the other spelling of the letters must not exceed the mean mass on the frozen spelling; otherwise the run stops before more GPU time is used. stateless_check applies the same comparison to its first separate calls (EN_EN and ZH_ZH). The comparison on the complete run stays as a second check.",
+      "d7": "since 2026-11-10 (user decision D7 applied to the early check): a failure confined to the groups of one ADDED dataset drops that model x dataset at once; it is written to early_dropped_datasets.json (kept across sessions) and early_spelling_check.json and listed in summary.json dropped_model_datasets with stage early_spelling_check; its remaining passes are not run and the run continues with the other datasets, whose completeness and checks decide the run. A failure in a SLAKE group, or any failure while D7 is not confirmed, still stops the run."
+    },
+    "resume": "RESUME_FROM = 'auto' continues the one earlier session found under /kaggle/input and prints '[resume] no earlier session found, starting fresh' when there is none; 'require' raises when none is found; '' starts fresh",
+    "note": "a Kaggle session lasts at most 12 hours; the runner stops cleanly after 11.0 hours of the session (model download and loading included) and the next session resumes by item x condition keys"
+  },
+  "input_limits": {
+    "status": "confirmed",
+    "confirmed_by": "user decision D3, 2026-11-09 (after the pairing counts were seen, before any model output): the 1,048,576-pixel cap and the 16,384-token ceiling confirmed as proposed; recorded in code/config/study_config.json user_decisions D3, whose values the runner cross-checks against these",
+    "status_note": "Proposed by the kaggle module before any run (review round 1), confirmed by the user (D3). The runner applies these values to every run; before the confirmation it refused items of datasets other than SLAKE. SLAKE is unaffected: its largest image has exactly 1,048,576 pixels (1024 x 1024, checked on the 642 source images) and its longest prompt has 3,037 input tokens (LLaVA-NeXT; tools/count_tokens.py on all 8,112 SLAKE passes of the config-version-3 item file, 2026-11-09; round 1: 3,030 on 5,072 passes). On the current added item file (3,172 items, 6,480 passes per model) the 16,384 ceiling would exclude 1 item for qwen3_vl_8b, 19 for internvl3_8b, 9 for llava_next_7b and 0 for medgemma_4b and llava_med_7b (results/phase5/kaggle_smoke/added_token_counts_summary.json). These token counts were measured on 2026-11-09 with the prompt before user decision D16, i.e. without the instruction line that runner 1.5.0 appends to every study prompt; every pass is now a few text tokens longer, so an item just under the ceiling may now cross it. The runner decides the ceiling from its own encoding of the real prompt at run time and lists every excluded item in excluded.csv, so the runs are correct; only these written counts may be slightly low.",
+    "max_image_pixels": 1048576,
+    "resize": "an image with MORE than max_image_pixels pixels is scaled down before the model's processor, aspect ratio kept, with PIL bicubic resampling, to floor(w x s) x floor(h x s) with s = sqrt(max_image_pixels / (w x h)); the source file is never changed; each row records the image paths sent (image_paths_sent) and how many were scaled (n_images_resized)",
+    "processor_settings": "every processor keeps its own default resizing after the cap (Qwen3-VL dynamic resolution, at most about 1,024 visual tokens per capped image; InternVL3 tiles of 448 px; LLaVA-NeXT any-resolution grid; MedGemma 896 px; LLaVA-Med 336 px)",
+    "max_input_tokens": {
+      "qwen3_vl_8b": 16384,
+      "internvl3_8b": 16384,
+      "llava_next_7b": 16384,
+      "medgemma_4b": 16384,
+      "llava_med_7b": 16384,
+      "tiny_qwen3_vl": 16384,
+      "tiny_internvl": 16384,
+      "tiny_llava_next": 16384,
+      "tiny_gemma3": 16384,
+      "tiny_llava": 16384
+    },
+    "context_lengths": {
+      "qwen3_vl_8b": 262144,
+      "internvl3_8b": 32768,
+      "llava_next_7b": 32768,
+      "medgemma_4b": 131072,
+      "llava_med_7b": 32768,
+      "source": "max_position_embeddings of each pinned config.json (LLaVA-NeXT: the Mistral default, its config omits it)"
+    },
+    "over_ceiling_rule": "before the first forward pass of an item in a session, every condition of that item in the run is encoded; if any of them has more input tokens than the model's max_input_tokens, the item is excluded for that model in ALL its conditions (so both languages lose it together), written to excluded.csv (item_id, condition, reason, n_input_tokens, ceiling) and counted in summary.json; it is never a run-time skip and never counts toward the skip share",
+    "why": "added items reach 92k-156k Qwen3-VL tokens without a pixel cap (DermaVQA, up to 16 images of several megapixels), which cannot run on a 16 GB T4; a run-time out-of-memory skip would be counted as a skip and the item retried, and any other error would stop the run. 16,384 tokens is below every model's context length and leaves room on the T4; the counts of items over the ceiling per model are in results/phase5/kaggle_smoke/added_token_counts_summary.json for the user's decision."
+  },
+  "logits": {
+    "dtype": "float32",
+    "method": "the final (normed) hidden state of the last position is captured at the input of the output head (lm_head) and multiplied by lm_head.weight upcast to float32 (in vocabulary chunks), plus the bias if any and the final logit soft-capping if the config sets one; the model's own last-position logits must agree within 0.02 x (1 + |logit|) for every vocabulary entry, else the run stops",
+    "why": "with float16 compute the output head returns float16 logits, whose rounding step is 0.0156 for logits in [16, 32) and 0.031 in [32, 64); two letters closer than one step would get exactly equal probabilities and count as ties (ceiling 1% per group). Computing the head in float32 removes ties caused only by rounding; the tie rule itself (within 1e-9) is unchanged."
+  }
+}

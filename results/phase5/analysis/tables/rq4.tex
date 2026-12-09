@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\textit{A. H4: agreement against the confidence threshold in each language, matched to its coverage}\par\smallskip
+\begin{tabular}{@{}lrrrrlrlrl@{}}
+\toprule
+Model & $k/n$ & Cov. (\%) & Risk agr. & Risk EN & $\Delta$ EN [95\% CI] & Risk ZH & $\Delta$ ZH [95\% CI] & $p$ & Holm \\
+\midrule
+Qwen3-VL-8B & 1464/1866 & 78.5 & 0.099 & 0.103 & $-$0.004 [$-$0.012, 0.004] & 0.098 & 0.001 [$-$0.008, 0.010] & 0.5914 & no (0.0125) \\
+InternVL3-8B & 1616/1866 & 86.6 & 0.116 & 0.109 & 0.007 [$-$0.001, 0.017] & 0.120 & $-$0.004 [$-$0.012, 0.007] & 0.9661 & no (0.0167) \\
+LLaVA-NeXT-7B & 648/1866 & 34.7 & 0.116 & 0.066 & 0.049 [0.023, 0.073] & 0.142 & $-$0.026 [$-$0.056, $-$0.002] & 1.0000 & no (0.0250) \\
+MedGemma-4B & 1613/1866 & 86.4 & 0.113 & 0.113 & 0.000 [$-$0.008, 0.010] & 0.134 & $-$0.021 [$-$0.031, $-$0.011] & 0.5870 & no (0.0100) \\
+LLaVA-Med & 1175/1866 & 63.0 & 0.402 & 0.323 & 0.079 [0.060, 0.098] & 0.473 & $-$0.071 [$-$0.089, $-$0.055] & 1.0000 & no (0.0500) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\textit{B. Secondary signals at the same coverage: risk ($\Delta$ = agreement minus signal, 95\% CI)}\par\smallskip
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Mean confidence & Entropy EN & Entropy ZH \\
+\midrule
+Qwen3-VL-8B & 0.094 (0.005 [0.001, 0.011]) & 0.096 (0.003 [$-$0.004, 0.012]) & 0.089 (0.010 [0.000, 0.018]) \\
+InternVL3-8B & 0.110 (0.007 [0.002, 0.013]) & 0.109 (0.007 [$-$0.001, 0.016]) & 0.115 (0.001 [$-$0.007, 0.010]) \\
+LLaVA-NeXT-7B & 0.082 (0.034 [0.014, 0.052]) & 0.065 (0.051 [0.026, 0.075]) & 0.134 ($-$0.019 [$-$0.047, 0.006]) \\
+MedGemma-4B & 0.112 (0.001 [0.000, 0.003]) & 0.113 ($-$0.001 [$-$0.008, 0.010]) & 0.135 ($-$0.022 [$-$0.031, $-$0.011]) \\
+LLaVA-Med & 0.351 (0.051 [0.034, 0.068]) & 0.329 (0.072 [0.053, 0.092]) & 0.474 ($-$0.072 [$-$0.091, $-$0.055]) \\
+\bottomrule
+\end{tabular}
+\caption{RQ4: cross-lingual agreement as an abstention signal on the answerable main-set items ($n = 1{,}866$ items on $J = 302$ images for every model; $k$ is the number of items agreement answers). $\Delta$ is the risk of agreement minus the risk of the baseline at agreement's coverage, with ties at the threshold averaged exactly and the coverage re-matched in every bootstrap resample of whole images; $p$ is the larger of the two one-sided p-values (share of resampled differences at or above zero; $<$0.0001 means none of 10,000), and \emph{Holm} gives the decision over the models with the level in brackets. The threshold is set on the evaluation items, so it compares signals and is not a deployable rule.}
+\label{tab:res-rq4}
+\end{table*}

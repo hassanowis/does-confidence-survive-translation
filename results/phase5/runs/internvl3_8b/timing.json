@@ -1,0 +1,41 @@
+{
+  "n_workers": 2,
+  "workers": {
+    "w0": {
+      "passes_timed": 50,
+      "mean_forward_latency_s": 0.4730712652206421,
+      "max_forward_latency_s": 1.7309024333953857,
+      "mean_wall_s_per_task": 0.4647668981552124,
+      "passes_left": 4006,
+      "projected_hours_left": 0.517182276113828,
+      "session_hours_left": 10.839393472009235,
+      "sessions_needed_estimate": 0.04701657055580255,
+      "first_passes_instrument_preview": {
+        "note": "informational; the A4a spelling check is decided on these passes, every other check on the complete run",
+        "outside_mass_mean": 0.015036458192385591,
+        "share_above_outside_mass_ceiling": 0.0,
+        "letter_mass_mean": 0.9849635418076145,
+        "alt_spelling_mass_mean": 1.602119227401941e-05
+      }
+    },
+    "w1": {
+      "passes_timed": 50,
+      "mean_forward_latency_s": 0.4531750822067261,
+      "max_forward_latency_s": 1.2845280170440674,
+      "mean_wall_s_per_task": 0.44743698120117187,
+      "passes_left": 4006,
+      "projected_hours_left": 0.49789792963663737,
+      "session_hours_left": 10.826715525918537,
+      "sessions_needed_estimate": 0.04526344814878522,
+      "first_passes_instrument_preview": {
+        "note": "informational; the A4a spelling check is decided on these passes, every other check on the complete run",
+        "outside_mass_mean": 0.014912727232663535,
+        "share_above_outside_mass_ceiling": 0.0,
+        "letter_mass_mean": 0.9850872727673365,
+        "alt_spelling_mass_mean": 4.0249351686697275e-05
+      }
+    }
+  },
+  "projected_hours_left": 0.517182276113828,
+  "note": "each worker timed its own first passes; the workers run at the same time, so the session ends with the slower one"
+}

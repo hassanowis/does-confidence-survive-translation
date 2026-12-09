@@ -1,0 +1,346 @@
+{
+  "status": "complete",
+  "run_mode": "pilot",
+  "model_key": "qwen3_vl_8b",
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "precision": "nf4",
+  "tasks": 76,
+  "predicted": 76,
+  "skipped": 0,
+  "excluded_over_token_ceiling": 0,
+  "excluded_items": 0,
+  "remaining": 0,
+  "not_run_dropped_datasets": 0,
+  "new_this_session": 76,
+  "item_files_sha256": {
+    "eval_items.csv": "89fb0c7ebaf7b7ab7ecbd9fe07dce43c6f484565946bc7850d0d3a76dd24f2ee"
+  },
+  "grouping": "dataset:condition",
+  "per_group": {
+    "slake:EN_EN": {
+      "expected": 38,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 38,
+      "rows": 38,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.00038137506647156175,
+      "outside_mass_median": 0.00018245343337641717,
+      "outside_mass_p95": 0.0010422826799976852,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.9982734269618777,
+      "letter_mass_mean": 0.9996186249335285,
+      "alt_spelling_mass_mean": 1.6531084334947173e-08,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.6052631578947368,
+      "decline_rate": 0.6052631578947368,
+      "mean_confidence": 0.8311078049640417
+    },
+    "slake:ZH_ZH": {
+      "expected": 38,
+      "excluded_over_token_ceiling": 0,
+      "expected_after_exclusions": 38,
+      "rows": 38,
+      "skipped": 0,
+      "missing": 0,
+      "skip_share": 0.0,
+      "outside_mass_mean": 0.00016766236872984316,
+      "outside_mass_median": 0.0001606644557094472,
+      "outside_mass_p95": 0.00036656048753538895,
+      "above_ceiling": 0,
+      "above_ceiling_share": 0.0,
+      "letter_mass_min": 0.9995924122899937,
+      "letter_mass_mean": 0.9998323376312702,
+      "alt_spelling_mass_mean": 2.522180386535144e-08,
+      "ties": 0,
+      "tie_share": 0.0,
+      "accuracy": 0.6052631578947368,
+      "decline_rate": 0.6052631578947368,
+      "mean_confidence": 0.8711287177246397
+    }
+  },
+  "two_proportion_skip_tests": {
+    "slake:EN_EN_vs_ZH_ZH": {
+      "p": 1.0,
+      "binding": true,
+      "skipped": [
+        0,
+        0
+      ],
+      "expected_after_exclusions": [
+        38,
+        38
+      ],
+      "outside_mass_mean_diff": 0.00021371269774171859
+    },
+    "pilot_decline_rate": {
+      "pooled": 0.6052631578947368,
+      "rows": 76,
+      "range": [
+        0.2,
+        0.95
+      ],
+      "per_condition": {
+        "EN_EN": 0.6052631578947368,
+        "ZH_ZH": 0.6052631578947368
+      }
+    }
+  },
+  "early_spelling_check": {
+    "decided_per_worker": true,
+    "n_workers": 2,
+    "passes": 76,
+    "failures": [],
+    "failures_stopping": [],
+    "dropped_datasets": {},
+    "added_failure_scope": "model x dataset",
+    "fatal": true,
+    "applied": true,
+    "per_worker": {
+      "w0": {
+        "passes": 38,
+        "groups": {
+          "slake:EN_EN": {
+            "rows": 19,
+            "letter_mass_mean": 0.9996883784454748,
+            "alt_spelling_mass_mean": 1.7273995026994478e-08
+          },
+          "slake:ZH_ZH": {
+            "rows": 19,
+            "letter_mass_mean": 0.9998386279544315,
+            "alt_spelling_mass_mean": 2.7932256011394824e-08
+          }
+        },
+        "failures": [],
+        "failures_stopping": [],
+        "dropped_datasets": {},
+        "added_failure_scope": "model x dataset",
+        "fatal": true,
+        "applied": true
+      },
+      "w1": {
+        "passes": 38,
+        "groups": {
+          "slake:EN_EN": {
+            "rows": 19,
+            "letter_mass_mean": 0.9995488714215819,
+            "alt_spelling_mass_mean": 1.5788173642899868e-08
+          },
+          "slake:ZH_ZH": {
+            "rows": 19,
+            "letter_mass_mean": 0.9998260473081088,
+            "alt_spelling_mass_mean": 2.2511351719308053e-08
+          }
+        },
+        "failures": [],
+        "failures_stopping": [],
+        "dropped_datasets": {},
+        "added_failure_scope": "model x dataset",
+        "fatal": true,
+        "applied": true
+      }
+    }
+  },
+  "early_dropped_datasets_stats": {},
+  "checks_decided": true,
+  "check_failures": [],
+  "check_failures_stopping": [],
+  "dropped_model_datasets": {},
+  "added_failure_scope": "model x dataset",
+  "checks_note": "all checks decided on the complete run",
+  "gates": {
+    "bundle_content_id": "72209f075bf34e36",
+    "prep_pairing_gates_failed": [
+      "min_clean_closed_pairs"
+    ],
+    "prep_gates_accepted": [
+      "min_clean_closed_pairs"
+    ],
+    "prep_gates_accepted_by": [
+      "D12"
+    ],
+    "prep_gates_not_accepted": [],
+    "development_build": false,
+    "development_reasons": [],
+    "evidence_files": [],
+    "evidence_problems": [],
+    "override_reason": null,
+    "pilot_models": [
+      "qwen3_vl_8b",
+      "medgemma_4b"
+    ]
+  },
+  "input_limits_status": {
+    "status": "confirmed",
+    "datasets_other_than_slake": []
+  },
+  "prompt_instruction_line": "Answer with the option's letter from the given choices directly.",
+  "prompt_instruction_line_sha1": "05d40751f3951f98f58cab3ce30aa8e9fef7444e",
+  "prompt_instruction_line_decision": "D16",
+  "session_hours": 0.15523319118552736,
+  "multi_gpu": {
+    "n_gpus_setting": "auto",
+    "visible_gpus": 2,
+    "n_workers": 2,
+    "cpu_test_workers": null,
+    "runner_version": "1.5.0",
+    "n_workers_started": 2,
+    "assignment_rule": "round-robin by item: the items with passes left, in task order, item k -> worker k mod n; every condition of an item on the same worker; resumed sessions re-split the items with keys left",
+    "assignment": [
+      {
+        "worker": 0,
+        "gpu_index": 0,
+        "gpu_name": "Tesla T4",
+        "items": 19,
+        "passes": 38
+      },
+      {
+        "worker": 1,
+        "gpu_index": 1,
+        "gpu_name": "Tesla T4",
+        "items": 19,
+        "passes": 38
+      }
+    ],
+    "consolidated_earlier_shards": {
+      "earlier_shards": 0
+    },
+    "workers": [
+      {
+        "worker": 0,
+        "gpu_index": 0,
+        "gpu_name": "Tesla T4",
+        "items": 19,
+        "passes_assigned": 38,
+        "pid": 190,
+        "exit_code": 0,
+        "state": "finished",
+        "started_at": 1794396668.0679116,
+        "loaded_at": 1794396738.0377154,
+        "ended_at": 1794396758.1637166,
+        "wall_seconds": 90.09580492973328,
+        "load_seconds": 56.6,
+        "gpu_memory_after_load_gb": 6.4,
+        "peak_gpu_memory_gb": 6.75,
+        "gpu_device_memory_after_load": {
+          "free_gb": 9.056,
+          "total_gb": 15.636,
+          "reserved_gb": 6.453,
+          "max_reserved_gb": 6.453,
+          "max_allocated_gb": 6.427
+        },
+        "gpu_device_memory_at_end": {
+          "free_gb": 8.534,
+          "total_gb": 15.636,
+          "reserved_gb": 6.933,
+          "max_reserved_gb": 6.933,
+          "max_allocated_gb": 6.754
+        },
+        "torch_threads": 2,
+        "cpu_count": 4,
+        "new_rows": 38,
+        "excluded_new": 0,
+        "stopped_for_time": false,
+        "stop_reason": null,
+        "mean_latency_s": 0.4397109935158177,
+        "gpu_seen_by_worker": {
+          "cuda_available": true,
+          "torch": "2.14.1+cu126",
+          "torch_cuda": "12.6",
+          "device_count": 1,
+          "devices": [
+            "Tesla T4"
+          ],
+          "capability": [
+            7,
+            5
+          ],
+          "total_memory_gb": 15.64,
+          "bf16_supported": true
+        },
+        "terminated": false,
+        "killed": false
+      },
+      {
+        "worker": 1,
+        "gpu_index": 1,
+        "gpu_name": "Tesla T4",
+        "items": 19,
+        "passes_assigned": 38,
+        "pid": 192,
+        "exit_code": 0,
+        "state": "finished",
+        "started_at": 1794396668.0733511,
+        "loaded_at": 1794396792.1411638,
+        "ended_at": 1794396810.621924,
+        "wall_seconds": 142.54857277870178,
+        "load_seconds": 45.0,
+        "gpu_memory_after_load_gb": 6.4,
+        "peak_gpu_memory_gb": 6.75,
+        "gpu_device_memory_after_load": {
+          "free_gb": 9.056,
+          "total_gb": 15.636,
+          "reserved_gb": 6.453,
+          "max_reserved_gb": 6.453,
+          "max_allocated_gb": 6.427
+        },
+        "gpu_device_memory_at_end": {
+          "free_gb": 8.524,
+          "total_gb": 15.636,
+          "reserved_gb": 6.944,
+          "max_reserved_gb": 6.944,
+          "max_allocated_gb": 6.754
+        },
+        "torch_threads": 2,
+        "cpu_count": 4,
+        "new_rows": 38,
+        "excluded_new": 0,
+        "stopped_for_time": false,
+        "stop_reason": null,
+        "mean_latency_s": 0.4016663212525217,
+        "gpu_seen_by_worker": {
+          "cuda_available": true,
+          "torch": "2.14.1+cu126",
+          "torch_cuda": "12.6",
+          "device_count": 1,
+          "devices": [
+            "Tesla T4"
+          ],
+          "capability": [
+            7,
+            5
+          ],
+          "total_memory_gb": 15.64,
+          "bf16_supported": true
+        },
+        "terminated": false,
+        "killed": false
+      }
+    ],
+    "merge": {
+      "rows_added": 76,
+      "skips_added": 0,
+      "excluded_added": 0,
+      "rows_already_in_run_files": 0,
+      "per_shard": {
+        "w0": {
+          "predicted": 38,
+          "skipped": 0,
+          "excluded": 0,
+          "cut_tails_moved": 0
+        },
+        "w1": {
+          "predicted": 38,
+          "skipped": 0,
+          "excluded": 0,
+          "cut_tails_moved": 0
+        }
+      }
+    },
+    "workers_wall_seconds": 142.784686088562
+  }
+}

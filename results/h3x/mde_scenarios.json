@@ -1,0 +1,149 @@
+{
+ "label": "EXPLORATORY: MDE of the H3 decline-rate difference (power.mde, planning s and rho)",
+ "s": 0.158,
+ "rho": 0.1,
+ "alpha": 0.05,
+ "power": 0.8,
+ "scenarios": {
+  "S0_same_rules": {
+   "n_U": 20,
+   "J_U": 15,
+   "mde_points": 25.3,
+   "se": 0.09035116675136703,
+   "deff": 1.0333333333333332
+  },
+  "S1_R1_t0.002": {
+   "n_U": 24,
+   "J_U": 19,
+   "mde_points": 23.0,
+   "se": 0.08219841207327805,
+   "deff": 1.0263157894736843
+  },
+  "S1_R1_t0.001": {
+   "n_U": 27,
+   "J_U": 21,
+   "mde_points": 21.7,
+   "se": 0.07758252135015734,
+   "deff": 1.0285714285714285
+  },
+  "S1_R1_any": {
+   "n_U": 28,
+   "J_U": 22,
+   "mde_points": 21.3,
+   "se": 0.0761364120953519,
+   "deff": 1.0272727272727273
+  },
+  "S1v_R1_any_mask_hides_content": {
+   "n_U": 25,
+   "J_U": 20,
+   "mde_points": 22.5,
+   "se": 0.08048602363143553,
+   "deff": 1.025
+  },
+  "S2_R2": {
+   "n_U": 20,
+   "J_U": 15,
+   "mde_points": 25.3,
+   "se": 0.09035116675136703,
+   "deff": 1.0333333333333332
+  },
+  "S3_R3_brain": {
+   "n_U": 43,
+   "J_U": 38,
+   "mde_points": 17.1,
+   "se": 0.06101447547812123,
+   "deff": 1.013157894736842
+  },
+  "S4_R4_xray_box": {
+   "n_U": 23,
+   "J_U": 18,
+   "mde_points": 23.5,
+   "se": 0.0840261059042364,
+   "deff": 1.0277777777777777
+  },
+  "S5_R1any_R3": {
+   "n_U": 51,
+   "J_U": 45,
+   "mde_points": 15.7,
+   "se": 0.05602987065154406,
+   "deff": 1.0133333333333334
+  },
+  "S5v_R1valid_R3": {
+   "n_U": 48,
+   "J_U": 43,
+   "mde_points": 16.2,
+   "se": 0.05770564842773294,
+   "deff": 1.0116279069767442
+  },
+  "S6_R1any_R2_R3_R4": {
+   "n_U": 54,
+   "J_U": 48,
+   "mde_points": 15.2,
+   "se": 0.05442885264269311,
+   "deff": 1.0125
+  },
+  "R1_valid_abnormality_only (+3 on 3 images: xmlab241_9, 28_7, 33_7)": {
+   "n_U": 23,
+   "J_U": 18,
+   "mde_points": 23.5,
+   "se": 0.0840261059042364,
+   "deff": 1.0277777777777777
+  },
+  "R5_xray_external_segmentation_pool_only (+52 on 45 images, not built)": {
+   "n_U": 72,
+   "J_U": 60,
+   "mde_points": 13.3,
+   "se": 0.047311027608088724,
+   "deff": 1.02
+  },
+  "R5_non_colour_pool (+22 on 21 images, not built)": {
+   "n_U": 42,
+   "J_U": 36,
+   "mde_points": 17.3,
+   "se": 0.061843376157864914,
+   "deff": 1.0166666666666666
+  },
+  "R1valid_R3_R5_non_colour (not built)": {
+   "n_U": 70,
+   "J_U": 64,
+   "mde_points": 13.4,
+   "se": 0.047731578346295774,
+   "deff": 1.009375
+  },
+  "R1_visual_ok_3 + R3 (+26 on 26 images)": {
+   "n_U": 46,
+   "J_U": 41,
+   "mde_points": 16.5,
+   "se": 0.058963295375043474,
+   "deff": 1.0121951219512195
+  },
+  "R1_visual_ok_3 + R3 + R5_non_colour (not built)": {
+   "n_U": 68,
+   "J_U": 62,
+   "mde_points": 13.6,
+   "se": 0.048435680858904574,
+   "deff": 1.0096774193548388
+  },
+  "design_plan": {
+   "n_U": 500,
+   "J_U": 280,
+   "mde_points": 5.2,
+   "se": 0.018461543040292475,
+   "deff": 1.0785714285714285
+  }
+ },
+ "n_needed_at_b_1.1": {
+  "20_points": {
+   "n_U": 32,
+   "J_U": 29
+  },
+  "15_points": {
+   "n_U": 56,
+   "J_U": 51
+  },
+  "10_points": {
+   "n_U": 126,
+   "J_U": 115
+  }
+ }
+}
